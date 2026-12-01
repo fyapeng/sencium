@@ -1,0 +1,26 @@
+:root { color-scheme: light; color: #202d2a; background: #f8f7f2; font: 16px/1.65 "Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif; }
+* { box-sizing: border-box; }
+body { max-width: 65rem; margin: auto; padding: 0 clamp(1.25rem,5vw,4.5rem); }
+a { color: #245851; text-underline-offset: .22em; }
+a:hover { color: #843f27; }
+a:focus-visible { outline: 2px solid #843f27; outline-offset: 4px; }
+header, footer, nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.2rem; }
+header, footer { padding: 1.15rem 0; font-size: .93rem; }
+header { border-bottom: 1px solid #c6cdc2; }
+header > a { font: 1.5rem Georgia,serif; text-decoration: none; }
+nav a { text-decoration: none; }
+.intro { padding: clamp(2rem,6vw,4.5rem) 0 2.5rem; }
+h1,h2 { font-family: Georgia,"Songti SC","SimSun",serif; font-weight: 500; }
+h1 { font-size: clamp(2.8rem,7vw,5.2rem); line-height: 1.12; margin: 0; }
+h1 span { color: #4d635e; font-size: .72em; }
+.intro p { color: #57615b; }
+section { border-top: 1px solid #bbc6bb; padding: 1.2rem 0 2rem; }
+h2 { font-size: 1.7rem; margin: 0 0 1.1rem; }
+h2 small { color: #5f7066; font-size: .68em; margin-left: .25em; }
+ul { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem 2rem; padding: 0; margin: 0; }
+li a { font-size: 1.15rem; font-weight: 600; }
+li p, .wechat p { margin: .25rem 0; }
+.wechat { display: flex; gap: 1.3rem; align-items: center; flex-wrap: wrap; }
+.wechat img { width: min(18rem,100%); height: auto; }
+footer { border-top: 1px solid #c6cdc2; }
+@media (max-width: 36rem) { ul { grid-template-columns: 1fr; } header,nav { gap: .55rem .8rem; } }
