@@ -3,33 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="申椿的开放经济学教材、文献导读、阅读清单和公众号排版工具。">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="申椿 Sencium 的开放经济学教材、中文文献导读与阅读工具。在线阅读《结构估计导论》《最优运输理论》，追踪经济学研究。">
+  <meta name="theme-color" content="#0c202b">
+  <meta property="og:title" content="申椿 Sencium · 经济学的书与文献">
+  <meta property="og:description" content="开放教材、中文文献导读与研究工具">
+  <meta property="og:url" content="https://sencium.org/">
+  <meta property="og:image" content="https://sencium.org/assets/transport-set.webp">
   <link rel="canonical" href="https://sencium.org/">
-  <link rel="stylesheet" href="/style.css">
-  <title>申椿 · Sencium</title>
+  <link rel="icon" href="/assets/mark.webp" type="image/webp">
+  <link rel="stylesheet" href="/style.css?v=edition1">
+  <title>申椿 Sencium · 经济学的书与文献</title>
 </head>
 <body>
-  <header><a href="/" lang="en">Sencium</a><nav aria-label="主导航"><a href="#books">阅读与教材</a><a href="#library">文献</a><a href="#wechat">公众号</a></nav></header>
-  <main>
-    <div class="intro"><h1>申椿 <span lang="en">Sencium</span></h1><p>纵浪大化中，应尽便须尽。</p></div>
-    <section id="books"><h2>阅读与教材 <small lang="en">SenEcon</small></h2>
-      <ul>
-        <li><a href="https://senecon-see.sencium.org/">结构估计导论</a><p>方法、案例、配套程序与分章 PDF。</p></li>
-        <li><a href="https://senecon-ote.sencium.org/">最优运输理论</a><p>从数理基础、微观经济基础到经济学应用的三卷本教材。</p></li>
-        <li><a href="https://ume.sencium.org/">理解现代经济学</a><p>按 28 周编排的阅读清单，附原文入口和阅读进度记录。</p></li>
-      </ul>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="wrap masthead">
+    <a class="brand" href="/" aria-label="申椿 Sencium 首页"><img src="/assets/mark.webp" width="15" height="46" alt=""><strong lang="en">Sencium</strong><span>申椿</span></a>
+    <nav aria-label="主导航"><a href="#books">开放教材</a><a href="#library">文献导读</a><a href="#contact">联系申椿</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">经济学的<br>书与文献<span class="stop">。</span></h1>
+          <p>申椿编写开放教材，整理研究文献，<br class="wide">为中文读者提供经济学导读。</p>
+          <a class="action" href="#books">浏览开放教材</a>
+        </div>
+        <a class="hero-art" href="https://senecon-ote.sencium.org/" aria-label="阅读《最优运输理论》三卷本">
+          <img src="/assets/transport-set.webp" width="1440" height="790" fetchpriority="high" alt="《最优运输理论》三卷套书封面">
+          <span><strong>最优运输理论</strong><span>三卷本开放教材</span></span>
+        </a>
+      </div>
     </section>
-    <section id="library"><h2>文献与导读 <small lang="en">SenLab</small></h2>
-      <ul>
-        <li><a href="https://senlab.sencium.org/">申椿文献库</a><p>按主题探索文献星图，阅读中文简介和笔记。</p></li>
-        <li><a href="https://nber.sencium.org/">NBER 周报</a><p>每周新发工作论文的中文导读。</p></li>
-        <li><a href="https://top5papers.sencium.org/">五大期刊</a><p>追踪五大经济学期刊的新论文。</p></li>
-        <li><a href="https://healthecon.sencium.org/">健康经济学研究观察</a><p>查阅论文、年度趋势与研究主题。</p></li>
-      </ul>
+    <section class="wrap section" id="books" aria-labelledby="books-title">
+      <div class="section-head"><h2 id="books-title">开放教材</h2><span lang="en">SenEcon</span></div>
+      <div class="books">
+        <a class="book" href="https://senecon-see.sencium.org/">
+          <div class="cover cover-green"><img src="/assets/structural-cover.webp" width="660" height="933" alt="" loading="lazy"></div>
+          <div class="book-copy"><p class="meta">上下两册 · 27 章</p><h3>结构估计导论</h3><p>从模型、识别与估计出发，在论文案例和配套程序中对照方法与应用。</p><span class="text-link">阅读教材</span></div>
+        </a>
+        <a class="book" href="https://senecon-ote.sencium.org/">
+          <div class="cover cover-blue"><img src="/assets/transport-cover.webp" width="660" height="933" alt="" loading="lazy"></div>
+          <div class="book-copy"><p class="meta">三卷本 · 25 章</p><h3>最优运输理论</h3><p>从数理基础到微观经济基础，再到经济学应用。按卷阅读正文，下载配套代码。</p><span class="text-link">查看三卷本</span></div>
+        </a>
+      </div>
+      <a class="reading" href="https://ume.sencium.org/"><strong>理解现代经济学</strong><span>28 周阅读清单，附原文入口与阅读进度记录。</span><b class="text-link">打开清单</b></a>
     </section>
-    <section id="wechat"><h2>微信公众号</h2><div class="wechat"><img src="/wechat-sencium.png" alt="申椿 Sencium 微信公众号二维码" width="1774" height="887" loading="lazy"><div><p>微信扫码关注「申椿 Sencium」。</p><a href="https://wechat-editor.sencium.org/">打开公众号排版编辑器 ↗</a></div></div></section>
+    <section class="library" id="library" aria-labelledby="library-title"><div class="wrap library-inner">
+      <div class="library-title"><span lang="en">SenLab</span><h2 id="library-title">文献与导读</h2><p>按题目寻找文献，或从本周的新论文读起。</p></div>
+      <div class="journal-list">
+        <a href="https://senlab.sencium.org/"><h3>申椿文献库</h3><p>按研究主题浏览文献星图、中文简介与阅读笔记。</p></a>
+        <a href="https://nber.sencium.org/"><h3>NBER 周报</h3><p>每周新发工作论文的中文导读。</p></a>
+        <a href="https://top5papers.sencium.org/"><h3>五大期刊</h3><p>跟进五大经济学期刊的新论文。</p></a>
+        <a href="https://healthecon.sencium.org/"><h3>健康经济学研究观察</h3><p>按主题、年份和期刊查找健康经济学研究。</p></a>
+      </div>
+    </div></section>
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy"><h2 id="contact-title">联系申椿</h2>
+        <p>教材勘误、文献推荐与内容合作，欢迎通过微信公众号「申椿 Sencium」联系。</p>
+        <a class="text-link" href="https://wechat-editor.sencium.org/">公众号排版工具</a>
+      </div>
+      <a id="wechat" class="wechat-card" href="/wechat-sencium.png" aria-label="查看申椿微信公众号二维码原图"><img src="/wechat-sencium.png" width="1774" height="887" alt="申椿 Sencium 微信公众号二维码" loading="lazy"></a>
+    </section>
   </main>
-  <footer><span>申椿 · Sencium</span><a href="https://fyapeng.com/">付亚鹏的学术主页 ↗</a></footer>
+  <footer><div class="wrap footer-inner"><div><strong lang="en">Sencium</strong><span>纵浪大化中，应尽便须尽。</span></div><a href="https://fyapeng.com/">付亚鹏的学术主页</a></div></footer>
 </body>
 </html>
