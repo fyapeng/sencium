@@ -188,7 +188,7 @@ export function ResearchPage() {
             </span>
             <h2 className="font-editorial text-[32px] font-bold">实证研究方法与写作</h2>
             <p className="text-[15px] leading-[1.8] text-[#575652]">
-              整合计量方法、因果推断（2.8 万字异质性 DID）、AI 时代实证研究规范（4.2 万字 NBER Methods 综述）以及实证论文的写作与表达经验。
+              涵盖计量方法、因果推断（2.8 万字异质性 DID）、AI 时代实证研究规范（4.2 万字 NBER Methods 综述）以及实证论文的写作与表达经验。
             </p>
           </div>
 
@@ -236,7 +236,7 @@ export function ResearchPage() {
                 </span>
                 <h2 className="font-editorial text-[34px] font-bold">申椿学堂</h2>
                 <p className="text-[16px] leading-[1.8] text-[#B8B4AA]">
-                  统一承载《结构估计导论》《最优运输理论》《健康经济学教材》以及各类专题讲义、Slides 与可复现代码网页。
+                  包含《结构估计导论》《最优运输理论》《健康经济学教材》以及各类专题讲义、Slides 与可复现代码网页。
                 </p>
               </div>
               <a

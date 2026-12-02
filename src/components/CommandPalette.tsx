@@ -8,6 +8,7 @@ import {
   RESEARCH_NAV_GROUP,
   type ArticleEntry,
 } from '../data/senciumData';
+import crossSiteArticles from '../data/crossSiteArticles.json';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -21,6 +22,7 @@ interface SearchRow {
   subtitle: string;
   badge: string;
   to?: string;
+  externalUrl?: string;
   entry?: ArticleEntry;
 }
 
@@ -46,7 +48,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
         to: item.to,
       })),
       { id: 'nav-notes', title: '阅读札记 · 书评、书单与人文随笔', subtitle: '《医生是如何思考的》《默克诊疗手册》与阅读方法', badge: '栏目', to: '/notes' },
-      { id: 'nav-inprogress', title: '正在做 · 近期项目进度', subtitle: '申椿学堂、结构估计第三版与子域重构快照', badge: '关于', to: '/about#in-progress' },
+      { id: 'nav-inprogress', title: '正在做 · 近期研究与写作进度', subtitle: '申椿学堂、结构估计第三版与临床阅读笔记', badge: '关于', to: '/about#in-progress' },
       { id: 'nav-about', title: '关于申椿 · 理念与联络', subtitle: '椿、纵浪大化与 .org 公共介绍', badge: '栏目', to: '/about' },
     ];
 
@@ -58,7 +60,23 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
       entry,
     }));
 
-    return [...channelRows, ...articleRows];
+    const subSiteRows: SearchRow[] = (
+      crossSiteArticles as Array<{
+        slug: string;
+        title: string;
+        summary: string;
+        siteTitle: string;
+        url: string;
+      }>
+    ).map((item) => ({
+      id: 'sub-' + item.slug,
+      title: item.title,
+      subtitle: item.summary,
+      badge: item.siteTitle.replace('申椿 · ', ''),
+      externalUrl: item.url,
+    }));
+
+    return [...channelRows, ...subSiteRows, ...articleRows];
   }, []);
 
   const filtered = useMemo(() => {
@@ -89,6 +107,8 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
     onClose();
     if (row.entry) {
       onOpenArticle(row.entry);
+    } else if (row.externalUrl) {
+      window.open(row.externalUrl, '_blank', 'noopener,noreferrer');
     } else if (row.to) {
       navigate(row.to);
     }

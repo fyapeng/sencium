@@ -107,7 +107,7 @@ export function AboutPage({ onOpenWechat }: AboutPageProps) {
           </div>
           <h2 className="font-editorial text-[32px] font-bold">最近在推进的事</h2>
           <p className="text-[15px] leading-[1.75] text-[#575652]">
-            不追求高频推送新闻，把正在写的教材、重构中的子域与长期阅读笔记放在这里。
+            把正在编写的教材、开放研究专题与长期临床阅读笔记放在这里。
           </p>
         </div>
 
