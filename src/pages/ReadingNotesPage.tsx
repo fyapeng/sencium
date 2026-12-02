@@ -23,7 +23,7 @@ export function ReadingNotesPage() {
           <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
             READING NOTES &amp; BOOKSHELF
           </div>
-          <h1 className="font-editorial text-[38px] sm:text-[52px] font-bold leading-[1.16] tracking-[-0.02em]">
+          <h1 className="font-editorial text-[28px] sm:text-[36px] [text-wrap:balance] font-bold leading-[1.16] tracking-[-0.02em]">
             阅读札记
           </h1>
           <p className="text-[16px] leading-[1.78] text-[#575652]">

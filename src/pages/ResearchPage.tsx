@@ -31,22 +31,22 @@ export function ResearchPage() {
 
   const empiricalStages = [
     {
-      name: '01 · 测度 (Measurement)',
+      name: '测度 (Measurement)',
       focus: '代理变量与真实概念的距离',
       note: '剖析《Science》观鸟文章争议与大模型文本分类：当观测积极性或 AI 预测误差随政策系统变化时，非经典测量误差会直接扭曲后续回归。',
     },
     {
-      name: '02 · 识别 (Identification)',
+      name: '识别 (Identification)',
       focus: '目标估计量与洁净比较组',
       note: '《理解异质性 DID：现代观点》明确区分 Estimand 与 Estimator，严防“坏控制变量”及交错设计中以已处理组为对照的禁忌比较。',
     },
     {
-      name: '03 · 估计 (Estimation)',
+      name: '估计 (Estimation)',
       focus: 'CS / SA / BJS / ETWFE 与结构估计',
       note: '对比静态 TWFE 负权重问题与现代组别-时期估计量，结合连续处理与神经网络摊销推断为动态结构模型求解提速。',
     },
     {
-      name: '04 · 推断 (Inference)',
+      name: '推断 (Inference)',
       focus: '标准误纠偏与假说分离',
       note: '总结 Dell & Rambachan (2026) NBER 讲座：使用非结构化预测值进入回归必须引入纠偏统计推断，且严格分离假说生成与检验样本。',
     },
@@ -60,7 +60,7 @@ export function ResearchPage() {
           <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
             ECONOMIC RESEARCH &amp; MONOGRAPHS
           </div>
-          <h1 className="font-editorial text-[38px] sm:text-[52px] font-bold leading-[1.16] tracking-[-0.02em]">
+          <h1 className="font-editorial text-[28px] sm:text-[36px] [text-wrap:balance] font-bold leading-[1.16] tracking-[-0.02em]">
             经济学研究
           </h1>
           <p className="text-[16px] leading-[1.78] text-[#575652]">
@@ -92,7 +92,7 @@ export function ResearchPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-4">
             <span className="font-mono-tab text-[12px] tracking-[0.14em] uppercase text-[#C96442]">
-              01 · UNDERSTANDING MODERN ECONOMICS
+              UNDERSTANDING MODERN ECONOMICS
             </span>
             <h2 className="font-editorial text-[32px] font-bold">理解现代经济学</h2>
             <p className="text-[15px] leading-[1.8] text-[#575652]">
@@ -131,7 +131,7 @@ export function ResearchPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
               <span className="font-mono-tab text-[12px] tracking-[0.14em] uppercase text-[#C96442]">
-                02 · HEALTH ECONOMICS · HEALTHECON-TEXTBOOK
+                HEALTH ECONOMICS · HEALTHECON-TEXTBOOK
               </span>
               <h2 className="font-editorial text-[32px] sm:text-[38px] font-bold">
                 健康经济学与《如此健康三十年》
@@ -184,7 +184,7 @@ export function ResearchPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-4">
             <span className="font-mono-tab text-[12px] tracking-[0.14em] uppercase text-[#C96442]">
-              03 · EMPIRICAL METHODS &amp; WRITING
+              EMPIRICAL METHODS &amp; WRITING
             </span>
             <h2 className="font-editorial text-[32px] font-bold">实证研究方法与写作</h2>
             <p className="text-[15px] leading-[1.8] text-[#575652]">
@@ -232,7 +232,7 @@ export function ResearchPage() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
                 <span className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#C96442]">
-                  04 · SENECON · 教材、讲义与配套代码
+                  SENECON · 教材、讲义与配套代码
                 </span>
                 <h2 className="font-editorial text-[34px] font-bold">申椿学堂</h2>
                 <p className="text-[16px] leading-[1.8] text-[#B8B4AA]">
@@ -294,7 +294,7 @@ export function ResearchPage() {
           <div id="frontiers" className="space-y-8 pb-16 border-b border-white/10">
             <div className="max-w-2xl space-y-2">
               <span className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#C96442]">
-                05 · WORKING PAPERS &amp; TOP 5
+                WORKING PAPERS &amp; TOP 5
               </span>
               <h2 className="font-editorial text-[32px] font-bold">NBER 与 Top5 最新论文</h2>
               <p className="text-[15px] leading-[1.75] text-[#B8B4AA]">

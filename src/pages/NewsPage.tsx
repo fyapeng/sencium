@@ -33,7 +33,7 @@ export function NewsPage({ onOpenArticle }: NewsPageProps) {
           <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
             NEWSROOM &amp; STATUS
           </div>
-          <h1 className="font-editorial text-[38px] sm:text-[50px] font-bold tracking-[-0.02em]">
+          <h1 className="font-editorial text-[28px] sm:text-[36px] [text-wrap:balance] font-bold tracking-[-0.02em]">
             新闻与近期动态
           </h1>
           <p className="text-[16px] leading-[1.75] text-[#575652]">

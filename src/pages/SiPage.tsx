@@ -23,22 +23,21 @@ export function SiPage() {
           }}
         />
         <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-10 pb-16 pt-28 space-y-5">
-          <div className="flex items-center gap-3">
-            <div className="font-art text-[46px] text-[#C96442] leading-none">
-              <strong className="font-bold">死</strong>
-              <span className="text-[28px] opacity-65 font-editorial ml-0.5">亡</span>
-            </div>
-            <span className="font-mono-tab text-[12px] tracking-[0.22em] uppercase text-[#9E9B93]">
-              CHAPTER IV · FINITUDE, RISK &amp; CHOICE
+          <div className="inline-flex items-center gap-2.5">
+            <span className="font-editorial text-[14px] font-bold px-2.5 py-0.5 rounded-full bg-[#C96442]/20 text-[#C96442]">
+              死亡
+            </span>
+            <span className="font-mono-tab text-[11px] tracking-[0.22em] uppercase text-[#9E9B93]">
+              FINITUDE, RISK &amp; CHOICE
             </span>
           </div>
-          <h1 className="font-editorial text-[36px] sm:text-[52px] font-bold leading-[1.18] tracking-[-0.02em] max-w-3xl">
+          <h1 className="font-editorial text-[26px] sm:text-[36px] font-bold leading-[1.3] tracking-[-0.02em] max-w-3xl [text-wrap:balance]">
             凝视有限的边界，<br />然后不再被“影子”和后悔追赶。
           </h1>
           <div className="flex flex-wrap gap-5 pt-2 text-[13px] text-[#B8B4AA]">
-            <a href="#finitude" className="underline underline-offset-4 hover:text-[#EDECE7]">01 有限与告别（《形影神》）</a>
-            <a href="#scale-of-mortality" className="underline underline-offset-4 hover:text-[#EDECE7]">02 风险、稀缺与抉择</a>
-            <a href="#dahua-reading" className="underline underline-offset-4 hover:text-[#EDECE7]">03 大化书单</a>
+            <a href="#finitude" className="underline underline-offset-4 hover:text-[#EDECE7]">有限与告别（《形影神》）</a>
+            <a href="#scale-of-mortality" className="underline underline-offset-4 hover:text-[#EDECE7]">风险、稀缺与抉择</a>
+            <a href="#dahua-reading" className="underline underline-offset-4 hover:text-[#EDECE7]">大化书单</a>
           </div>
         </div>
       </section>
@@ -47,9 +46,9 @@ export function SiPage() {
       <section id="finitude" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-24 border-b border-white/10">
         <div className="max-w-2xl mb-12 space-y-3">
           <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-            01 · 有限与告别
+            有限与告别
           </div>
-          <h2 className="font-editorial text-[32px] sm:text-[40px] font-bold">
+          <h2 className="font-editorial text-[26px] sm:text-[32px] font-bold">
             陶渊明《形影神》三声部读解
           </h2>
           <p className="text-[15px] leading-[1.75] text-[#9E9B93]">
@@ -112,7 +111,7 @@ export function SiPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
             <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-              02 · 风险、稀缺与抉择
+              风险、稀缺与抉择
             </div>
             <h2 className="font-editorial text-[32px] font-bold leading-snug">
               有限性与选择：为什么我们总为没选的路后悔？
@@ -148,7 +147,7 @@ export function SiPage() {
       <section id="dahua-reading" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-24">
         <div className="mb-12 space-y-2">
           <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-            03 · 大化书单
+            大化书单
           </div>
           <h2 className="font-editorial text-[32px] font-bold">教人清醒、也教人温和告别的四本书</h2>
         </div>

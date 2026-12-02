@@ -32,26 +32,25 @@ export function ShengPage() {
       {/* Kinfolk-style Asymmetrical Editorial Opening */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pt-14 pb-20 border-b border-[#141413]/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="font-art text-[46px] text-[#4E6B58] leading-none">
-                <strong className="font-bold">生</strong>
-                <span className="text-[28px] opacity-55 font-editorial ml-0.5">活</span>
-              </div>
-              <span className="font-mono-tab text-[12px] tracking-[0.2em] uppercase text-[#7A7872]">
-                CHAPTER I · LIFE, CRAFT &amp; VITALITY
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="font-editorial text-[14px] font-bold px-2.5 py-0.5 rounded-full bg-[#4E6B58]/10 text-[#4E6B58]">
+                生活
+              </span>
+              <span className="font-mono-tab text-[11px] tracking-[0.2em] uppercase text-[#7A7872]">
+                LIFE, CRAFT &amp; VITALITY
               </span>
             </div>
-            <h1 className="font-editorial text-[36px] sm:text-[50px] font-bold leading-[1.18] tracking-[-0.02em]">
+            <h1 className="font-editorial text-[26px] sm:text-[34px] lg:text-[38px] font-bold leading-[1.28] tracking-[-0.02em] [text-wrap:balance]">
               在成为有用之材以前，<br />先像椿木一样生长。
             </h1>
-            <p className="text-[16px] leading-[1.8] text-[#575652]">
+            <p className="text-[15.5px] leading-[1.85] text-[#575652]">
               这一卷关乎一切“展开”：青年学者在早春的好奇心、练就安身立命的手艺与谋生探索，以及四季风物和具体日常里那些不求回报的热爱。
             </p>
-            <div className="flex flex-wrap gap-4 pt-2 text-[13px] font-medium text-[#4E6B58]">
-              <a href="#youth" className="underline underline-offset-4">01 青年与手艺</a>
-              <a href="#early-life" className="underline underline-offset-4">02 生育与早年</a>
-              <a href="#everyday" className="underline underline-offset-4">03 风物与日常</a>
+            <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#4E6B58]">
+              <a href="#youth" className="underline underline-offset-4">青年与手艺</a>
+              <a href="#early-life" className="underline underline-offset-4">生育与早年</a>
+              <a href="#everyday" className="underline underline-offset-4">风物与日常</a>
             </div>
           </div>
 
@@ -77,7 +76,7 @@ export function ShengPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-4">
             <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#4E6B58]">
-              01 · 青年与生长
+              青年与生长
             </div>
             <h2 className="font-editorial text-[30px] font-bold leading-snug">
               致早春的备忘录
@@ -141,7 +140,7 @@ export function ShengPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
               <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#4E6B58]">
-                02 · 生育与早年
+                生育与早年
               </div>
               <h2 className="font-editorial text-[30px] font-bold">代际起点的变迁</h2>
               <p className="text-[15px] leading-[1.75] text-[#575652]">
@@ -191,14 +190,14 @@ export function ShengPage() {
       <section id="everyday" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20">
         <div className="max-w-xl mb-12 space-y-3">
           <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#4E6B58]">
-            03 · 风物与日常
+            风物与日常
           </div>
           <h2 className="font-editorial text-[30px] font-bold">研究之外的人间草木</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <article className="space-y-3 pt-4 border-t border-[#141413]/15">
-            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 01 · 植物志</span>
+            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 植物志</span>
             <h3 className="font-editorial text-[20px] font-bold">校园里的臭椿与香椿</h3>
             <p className="text-[14px] leading-[1.75] text-[#575652]">
               北方院墙外最常见的是臭椿，木质疏松，木匠不爱用，却极耐贫瘠，一个夏天就能蹿起一人高。庄子拿它作比，原是替一切不合世俗尺度的旺盛生命力留一席之地。
@@ -206,7 +205,7 @@ export function ShengPage() {
           </article>
 
           <article className="space-y-3 pt-4 border-t border-[#141413]/15">
-            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 02 · 书桌</span>
+            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 书桌</span>
             <h3 className="font-editorial text-[20px] font-bold">傍晚七点的散步</h3>
             <p className="text-[14px] leading-[1.75] text-[#575652]">
               很多卡了一整天的识别问题，并不是在屏幕前死磕出来的，而是在合上电脑出门走两公里、看菜摊收摊和晚霞落下去的时候，忽然松动了一点。
@@ -214,7 +213,7 @@ export function ShengPage() {
           </article>
 
           <article className="space-y-3 pt-4 border-t border-[#141413]/15">
-            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 03 · 阅读</span>
+            <span className="font-mono-tab text-[12px] text-[#7A7872]">NOTE 阅读</span>
             <h3 className="font-editorial text-[20px] font-bold">汪曾祺的“生活是很好玩的”</h3>
             <p className="text-[14px] leading-[1.75] text-[#575652]">
               好的文字不一定要苦大仇深。能把一碟咸鸭蛋、一场雨、一位老先生的脾气写得清朗可亲，本身就是对生活最深的敬意。

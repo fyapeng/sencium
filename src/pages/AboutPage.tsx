@@ -20,7 +20,7 @@ export function AboutPage({ onOpenWechat }: AboutPageProps) {
               </span>
             </div>
 
-            <h1 className="font-editorial text-[36px] sm:text-[48px] font-bold leading-[1.2] tracking-[-0.02em]">
+            <h1 className="font-editorial text-[28px] sm:text-[36px] [text-wrap:balance] font-bold leading-[1.2] tracking-[-0.02em]">
               椿，一种生长迅速而无用的树木。
             </h1>
 

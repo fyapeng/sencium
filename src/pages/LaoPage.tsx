@@ -15,25 +15,24 @@ export function LaoPage() {
       <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pt-14 pb-20 border-b border-[#1C1915]/12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="font-art text-[46px] text-[#9A6F3E] leading-none">
-                <span className="text-[28px] opacity-55 font-editorial mr-0.5">衰</span>
-                <strong className="font-bold">老</strong>
-              </div>
-              <span className="font-mono-tab text-[12px] tracking-[0.2em] uppercase text-[#7A6E5D]">
-                CHAPTER II · AGING, TIME &amp; RENEWAL
+            <div className="inline-flex items-center gap-2.5">
+              <span className="font-editorial text-[14px] font-bold px-2.5 py-0.5 rounded-full bg-[#9A6F3E]/12 text-[#9A6F3E]">
+                衰老
+              </span>
+              <span className="font-mono-tab text-[11px] tracking-[0.2em] uppercase text-[#7A6E5D]">
+                AGING, TIME &amp; RENEWAL
               </span>
             </div>
-            <h1 className="font-editorial text-[36px] sm:text-[50px] font-bold leading-[1.18] tracking-[-0.02em]">
+            <h1 className="font-editorial text-[26px] sm:text-[34px] lg:text-[36px] font-bold leading-[1.3] tracking-[-0.02em] [text-wrap:balance]">
               对抗时间的两种方式：<br />看清长寿社会，也保持头脑年轻。
             </h1>
-            <p className="text-[16px] leading-[1.8] text-[#5C5346] max-w-2xl">
+            <p className="text-[15.5px] leading-[1.85] text-[#5C5346] max-w-2xl">
               衰老不只是皱纹与养老金报表，也发生在人因路径依赖而“跟不上时代”、拒绝做回新手的那一刻。这一卷既观测百年人口跃迁，也讨论如何在剧变时代接纳新事物。
             </p>
             <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#9A6F3E]">
-              <a href="#era-shift" className="underline underline-offset-4">01 时代与新事物</a>
-              <a href="#longevity" className="underline underline-offset-4">02 长寿社会</a>
-              <a href="#care" className="underline underline-offset-4">03 照护与岁月书影</a>
+              <a href="#era-shift" className="underline underline-offset-4">时代与新事物</a>
+              <a href="#longevity" className="underline underline-offset-4">长寿社会</a>
+              <a href="#care" className="underline underline-offset-4">照护与岁月书影</a>
             </div>
           </div>
 
@@ -53,7 +52,7 @@ export function LaoPage() {
       <section id="era-shift" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 border-b border-[#1C1915]/12">
         <div className="max-w-2xl mb-10 space-y-2">
           <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#9A6F3E]">
-            01 · 时代与新事物（对抗认知衰老）
+            时代与新事物（对抗认知衰老）
           </div>
           <h2 className="font-editorial text-[30px] sm:text-[36px] font-bold">
             在剧变时代，人怎样才算“没有变老”？
@@ -108,7 +107,7 @@ export function LaoPage() {
       <section id="longevity" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 border-b border-[#1C1915]/12">
         <div className="max-w-2xl mb-12 space-y-2">
           <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#9A6F3E]">
-            02 · 长寿社会（互动时间轴）
+            长寿社会（互动时间轴）
           </div>
           <h2 className="font-editorial text-[30px] sm:text-[36px] font-bold">
             1900 → 2050：百年寿命跃迁图谱
@@ -190,7 +189,7 @@ export function LaoPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#1C1915]/12">
           <div className="lg:col-span-4 space-y-3">
             <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#9A6F3E]">
-              03 · 照护与尊严
+              照护与尊严
             </div>
             <h2 className="font-editorial text-[30px] font-bold">家庭、市场与长期照护</h2>
           </div>

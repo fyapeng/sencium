@@ -75,10 +75,10 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
       <section className="max-w-[1340px] mx-auto px-5 sm:px-8 py-20 sm:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-              FOUR CHAPTERS · 生 · 老 · 病 · 死
+            <div className="font-mono-tab text-[11px] tracking-[0.2em] uppercase text-[#C96442]">
+              LIFE &amp; LETTERS · 生 · 老 · 病 · 死
             </div>
-            <h2 className="font-editorial text-[32px] sm:text-[42px] font-bold tracking-[-0.02em] mt-2">
+            <h2 className="font-editorial text-[26px] sm:text-[34px] font-bold tracking-[-0.02em] mt-2">
               生活 · 衰老 · 病痛 · 死亡
             </h2>
           </div>
@@ -119,19 +119,19 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
                 />
 
                 <div className="relative z-10 flex items-center justify-between text-[#FAF9F5]">
-                  <span className="font-mono-tab text-[12px] tracking-[0.16em] opacity-80">
-                    0{idx + 1} · {pillar.en}
+                  <span className="font-mono-tab text-[11px] tracking-[0.16em] opacity-80">
+                    {pillar.en}
                   </span>
                 </div>
 
                 <div className="relative z-10 text-[#FAF9F5] space-y-4">
-                  <div className="font-art text-[46px] sm:text-[52px] leading-none">
+                  <div className="font-art text-[34px] sm:text-[38px] leading-none">
                     {pillar.word.prefix && (
-                      <span className="text-[28px] opacity-60 font-editorial mr-0.5">{pillar.word.prefix}</span>
+                      <span className="text-[20px] opacity-65 font-editorial mr-0.5">{pillar.word.prefix}</span>
                     )}
                     <span className="font-bold">{pillar.word.bold}</span>
                     {pillar.word.suffix && (
-                      <span className="text-[28px] opacity-60 font-editorial ml-0.5">{pillar.word.suffix}</span>
+                      <span className="text-[20px] opacity-65 font-editorial ml-0.5">{pillar.word.suffix}</span>
                     )}
                   </div>
 
@@ -226,7 +226,7 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
               <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
                 ECONOMIC RESEARCH &amp; OPEN TEXTBOOKS
               </div>
-              <h2 className="font-editorial text-[32px] sm:text-[42px] font-bold tracking-[-0.02em] mt-2">
+              <h2 className="font-editorial text-[26px] sm:text-[34px] font-bold tracking-[-0.02em] mt-2">
                 经济学研究与开放书架
               </h2>
             </div>
@@ -253,12 +253,10 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2.5">
                         <span
-                          className={`font-mono-tab text-[12px] ${
-                            active ? 'text-[#C96442]' : 'text-[#7A7872]'
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            active ? 'bg-[#C96442]' : 'bg-[#7A7872]/50'
                           }`}
-                        >
-                          0{idx + 1}
-                        </span>
+                        />
                         <h3
                           className={`font-editorial text-[20px] font-bold transition-colors ${
                             active ? 'text-[#EDECE7]' : 'text-[#9E9B93] group-hover:text-[#EDECE7]'

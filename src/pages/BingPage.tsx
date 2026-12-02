@@ -13,30 +13,29 @@ export function BingPage() {
       {/* Clinical Clarity + Human Tenderness Header */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pt-14 pb-20 border-b border-[#102024]/10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="font-art text-[46px] text-[#2B5962] leading-none">
-                <strong className="font-bold">病</strong>
-                <span className="text-[28px] opacity-55 font-editorial ml-0.5">痛</span>
-              </div>
-              <span className="font-mono-tab text-[12px] tracking-[0.2em] uppercase text-[#536E74]">
-                CHAPTER III · ILLNESS, MEDICINE &amp; MERCK NOTES
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="font-editorial text-[14px] font-bold px-2.5 py-0.5 rounded-full bg-[#2B5962]/10 text-[#2B5962]">
+                病痛
+              </span>
+              <span className="font-mono-tab text-[11px] tracking-[0.2em] uppercase text-[#536E74]">
+                ILLNESS, MEDICINE &amp; HEALTH ECONOMICS
               </span>
             </div>
-            <h1 className="font-editorial text-[36px] sm:text-[50px] font-bold leading-[1.18] tracking-[-0.02em]">
+            <h1 className="font-editorial text-[26px] sm:text-[34px] lg:text-[36px] font-bold leading-[1.3] tracking-[-0.02em] [text-wrap:balance]">
               读懂人体与疾病机制，<br />也看见诊室里的制度与温度。
             </h1>
-            <p className="text-[16px] leading-[1.8] text-[#455C62]">
+            <p className="text-[15.5px] leading-[1.85] text-[#455C62] max-w-2xl">
               围绕正在研读的《默克诊疗手册》（Merck Manual）与健康经济学研究，建立“临床医学常识 × 医疗制度经济学”的双语笔记（仅作知识学习与公共观察，不作临床诊疗建议）。
             </p>
             <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#2B5962]">
-              <a href="#healthcare-public" className="underline underline-offset-4">01 公共医疗双重视角</a>
-              <a href="#medical-history" className="underline underline-offset-4">02 默克手册临床笔记</a>
-              <a href="#mind-body" className="underline underline-offset-4">03 身心与自宽</a>
+              <a href="#healthcare-public" className="underline underline-offset-4">公共医疗双重视角</a>
+              <a href="#medical-history" className="underline underline-offset-4">默克手册临床笔记</a>
+              <a href="#mind-body" className="underline underline-offset-4">身心与自宽</a>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <div className="aspect-[4/4.2] max-h-[560px] w-full rounded-2xl overflow-hidden border border-[#102024]/10">
               <img
                 src="/images/life-bing.jpg"
@@ -53,7 +52,7 @@ export function BingPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="space-y-2">
             <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#2B5962]">
-              01 · 医院与公共医疗（双重视角实验台）
+              医院与公共医疗（双重视角实验台）
             </div>
             <h2 className="font-editorial text-[30px] sm:text-[36px] font-bold">
               同一个医疗议题的两种观看方式
@@ -152,7 +151,7 @@ export function BingPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#2B5962]">
-                02 · MERCK MANUAL STUDY NOTES
+                MERCK MANUAL STUDY NOTES
               </div>
               <h2 className="font-editorial text-[30px] sm:text-[36px] font-bold">
                 《默克诊疗手册》研读笔记：临床路径 × 经济学对照
@@ -198,7 +197,7 @@ export function BingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-3">
             <div className="font-mono-tab text-[12px] tracking-[0.16em] uppercase text-[#2B5962]">
-              03 · 身心与自宽
+              身心与自宽
             </div>
             <h2 className="font-editorial text-[30px] font-bold">蒙田、桑塔格与内在的病灶</h2>
             <p className="text-[15px] leading-[1.8] text-[#455C62]">
