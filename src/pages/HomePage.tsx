@@ -324,6 +324,38 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
         </div>
       </section>
 
+      {/* Featured Monograph: 如此健康三十年 */}
+      <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pt-16 pb-4">
+        <a
+          href="https://bing.sencium.org/article/2026-11-29-health-economics-thirty-years"
+          target="_blank"
+          rel="noreferrer"
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 hover:border-[#141413]/25 p-5 sm:p-7 transition-all duration-300 hover:shadow-xl"
+        >
+          <div className="lg:col-span-6 rounded-xl overflow-hidden aspect-[2.35/1] bg-[#141413]">
+            <img
+              src="/images/health-30-cover.jpg"
+              alt="如此健康三十年：健康经济学的发展"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="lg:col-span-6 space-y-3">
+            <div className="font-mono-tab text-[11px] tracking-[0.18em] uppercase text-[#C96442]">
+              HEALTH ECONOMICS · 长篇综述
+            </div>
+            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold leading-[1.3] group-hover:text-[#C96442] transition-colors">
+              如此健康三十年：健康经济学的发展
+            </h2>
+            <p className="text-[14.5px] leading-[1.8] text-[#575652]">
+              以两版《健康经济学手册》与近十五年研究进展为主线，从 Arrow (1963) 与 Grossman 健康资本出发，梳理可信度革命、选择市场、医疗供给者激励与中国医改前沿。
+            </p>
+            <div className="pt-1 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#141413]">
+              阅读全文 <ArrowUpRight className="w-4 h-4 text-[#C96442] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </div>
+        </a>
+      </section>
+
       {/* 4. Dispatches & In-Progress Strip */}
       <section className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 sm:py-24 border-b border-[#141413]/10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
