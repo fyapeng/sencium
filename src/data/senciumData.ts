@@ -267,6 +267,12 @@ export const ECOSYSTEM_PLATFORMS = [
     url: 'https://senecon.sencium.org/',
   },
   {
+    name: '实证研究方法',
+    en: 'Methods',
+    desc: '测度、识别、估计、推断，异质性 DID、Bunching 与研究工具箱',
+    url: 'https://methods.sencium.org/',
+  },
+  {
     name: '健康经济学',
     en: 'HealthEcon',
     desc: '五大刊与 NBER 健康论文库、年度趋势图表及《如此健康三十年》专题',
@@ -295,6 +301,12 @@ export const ECOSYSTEM_PLATFORMS = [
     en: 'Top 5 Papers',
     desc: 'AER / JPE / QJE / REStud / Econometrica 最新论文速览',
     url: 'https://top5papers.sencium.org/',
+  },
+  {
+    name: '生 · 老 · 病 · 死',
+    en: 'Four Subdomains',
+    desc: 'sheng / lao / bing / si 四个独立专题子站，各自承载完整图文与笔记',
+    url: 'https://bing.sencium.org/',
   },
 ];
 
