@@ -250,7 +250,7 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
                 pathname === '/notes' || pathname === '/blog' ? activePill : pillBase
               }`}
             >
-              博客 · 札记
+              随笔
             </Link>
             {renderDropdownGroup(ABOUT_NAV_GROUP, 'right')}
           </nav>
@@ -332,7 +332,7 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
                       pathname === '/notes' || pathname === '/blog' ? activePill : pillBase
                     }`}
                   >
-                    博客 · 札记
+                    随笔
                   </Link>
                   <Link
                     to="/about"
