@@ -303,10 +303,28 @@ export const ECOSYSTEM_PLATFORMS = [
     url: 'https://top5papers.sencium.org/',
   },
   {
-    name: '生 · 老 · 病 · 死',
-    en: 'Four Subdomains',
-    desc: 'sheng / lao / bing / si 四个独立专题子站，各自承载完整图文与笔记',
+    name: '申椿 · 生活',
+    en: 'Sheng',
+    desc: '青年手艺、早春好奇心与具体日常里的生命随笔',
+    url: 'https://sheng.sencium.org/',
+  },
+  {
+    name: '申椿 · 衰老',
+    en: 'Lao',
+    desc: '时间、长寿变迁与对抗认知衰老的阅读笔记',
+    url: 'https://lao.sencium.org/',
+  },
+  {
+    name: '申椿 · 病痛',
+    en: 'Bing',
+    desc: '健康经济学专题长文、医疗制度与临床观察笔记',
     url: 'https://bing.sencium.org/',
+  },
+  {
+    name: '申椿 · 死亡',
+    en: 'Si',
+    desc: '有限性、死亡率研究与《纵浪大化》生命读本',
+    url: 'https://si.sencium.org/',
   },
 ];
 

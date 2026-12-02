@@ -28,7 +28,15 @@ export function BingPage() {
             <p className="text-[15.5px] leading-[1.85] text-[#455C62] max-w-2xl">
               围绕正在研读的《默克诊疗手册》（Merck Manual）与健康经济学研究，建立“临床医学常识 × 医疗制度经济学”的双语笔记（仅作知识学习与公共观察，不作临床诊疗建议）。
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#2B5962]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-medium text-[#2B5962]">
+              <a
+                href="https://bing.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2B5962] text-[#F4F6F5] hover:opacity-90 transition-opacity"
+              >
+                阅读「病痛」与健康经济学文稿 ↗
+              </a>
               <a href="#healthcare-public" className="underline underline-offset-4">公共医疗双重视角</a>
               <a href="#medical-history" className="underline underline-offset-4">默克手册临床笔记</a>
               <a href="#mind-body" className="underline underline-offset-4">身心与自宽</a>

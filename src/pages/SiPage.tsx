@@ -34,7 +34,15 @@ export function SiPage() {
           <h1 className="font-editorial text-[26px] sm:text-[36px] font-bold leading-[1.3] tracking-[-0.02em] max-w-3xl [text-wrap:balance]">
             凝视有限的边界，<br />然后不再被“影子”和后悔追赶。
           </h1>
-          <div className="flex flex-wrap gap-5 pt-2 text-[13px] text-[#B8B4AA]">
+          <div className="flex flex-wrap items-center gap-5 pt-2 text-[13px] text-[#B8B4AA]">
+            <a
+              href="https://si.sencium.org/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C96442] text-[#0B0F14] font-medium hover:opacity-90 transition-opacity"
+            >
+              阅读「死亡」专栏文稿 ↗
+            </a>
             <a href="#finitude" className="underline underline-offset-4 hover:text-[#EDECE7]">有限与告别（《形影神》）</a>
             <a href="#scale-of-mortality" className="underline underline-offset-4 hover:text-[#EDECE7]">风险、稀缺与抉择</a>
             <a href="#dahua-reading" className="underline underline-offset-4 hover:text-[#EDECE7]">大化书单</a>

@@ -140,14 +140,32 @@ export function ResearchPage() {
                 以 46,297 字长文《如此健康三十年：健康经济学的发展》为总纲，持续构建开放教材、中国医改专题与 NBER / ASSA 健康经济学论文索引。
               </p>
             </div>
-            <a
-              href="https://healthecon.sencium.org/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium self-start shrink-0"
-            >
-              访问 healthecon.sencium.org <ArrowUpRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap gap-3 self-start shrink-0">
+              <a
+                href="https://bing.sencium.org/article/2026-11-29-health-economics-thirty-years"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium hover:opacity-88 transition-opacity"
+              >
+                阅读《如此健康三十年》 <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://bing.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#141413]/20 bg-[#FAF9F5] text-[#141413] text-[13px] font-medium hover:border-[#141413] transition-colors"
+              >
+                健康经济学文稿专栏 <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://healthecon.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#141413]/20 bg-[#FAF9F5] text-[#141413] text-[13px] font-medium hover:border-[#141413] transition-colors"
+              >
+                healthecon 研究观察 <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -190,6 +208,24 @@ export function ResearchPage() {
             <p className="text-[15px] leading-[1.8] text-[#575652]">
               涵盖计量方法、因果推断（2.8 万字异质性 DID）、AI 时代实证研究规范（4.2 万字 NBER Methods 综述）以及实证论文的写作与表达经验。
             </p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <a
+                href="https://methods.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium hover:opacity-88 transition-opacity"
+              >
+                打开实证研究方法 (methods.sencium.org) <ArrowUpRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://methods.sencium.org/article/2026-08-24-measurement-identification-inference"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F0EFEA] text-[#141413] text-[13px] font-medium hover:bg-[#E5E2DA] transition-colors"
+              >
+                测度、识别、估计、推断 <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-7 space-y-4">

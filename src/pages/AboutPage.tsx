@@ -168,7 +168,7 @@ export function AboutPage({ onOpenWechat }: AboutPageProps) {
             </div>
             <h2 className="font-editorial text-[32px] font-bold">联系与同行</h2>
             <p className="text-[15px] leading-[1.8] text-[#575652]">
-              教材勘误、文献荐读、协作者投稿与日常交流，欢迎通过微信公众号「申椿」（ID：<span className="font-mono-tab text-[#141413]">sencium</span>）联络，目前已汇聚 6,132 位订阅者。
+              教材勘误、文献荐读、协作者投稿与日常交流，欢迎通过微信公众号「申椿」（ID：<span className="font-mono-tab text-[#141413]">sencium</span>）联络。
             </p>
             <div className="pt-2 flex flex-wrap gap-4 text-[14px]">
               <button

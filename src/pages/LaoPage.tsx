@@ -29,7 +29,15 @@ export function LaoPage() {
             <p className="text-[15.5px] leading-[1.85] text-[#5C5346] max-w-2xl">
               衰老不只是皱纹与养老金报表，也发生在人因路径依赖而“跟不上时代”、拒绝做回新手的那一刻。这一卷既观测百年人口跃迁，也讨论如何在剧变时代接纳新事物。
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#9A6F3E]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-medium text-[#9A6F3E]">
+              <a
+                href="https://lao.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#9A6F3E] text-[#F4F0E6] hover:opacity-90 transition-opacity"
+              >
+                阅读「衰老」专栏文稿 ↗
+              </a>
               <a href="#era-shift" className="underline underline-offset-4">时代与新事物</a>
               <a href="#longevity" className="underline underline-offset-4">长寿社会</a>
               <a href="#care" className="underline underline-offset-4">照护与岁月书影</a>

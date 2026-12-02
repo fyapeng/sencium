@@ -47,7 +47,15 @@ export function ShengPage() {
             <p className="text-[15.5px] leading-[1.85] text-[#575652]">
               这一卷关乎一切“展开”：青年学者在早春的好奇心、练就安身立命的手艺与谋生探索，以及四季风物和具体日常里那些不求回报的热爱。
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-[13px] font-medium text-[#4E6B58]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-medium text-[#4E6B58]">
+              <a
+                href="https://sheng.sencium.org/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4E6B58] text-[#FAF8F3] hover:opacity-90 transition-opacity"
+              >
+                阅读「生活」专栏文稿 ↗
+              </a>
               <a href="#youth" className="underline underline-offset-4">青年与手艺</a>
               <a href="#early-life" className="underline underline-offset-4">生育与早年</a>
               <a href="#everyday" className="underline underline-offset-4">风物与日常</a>
