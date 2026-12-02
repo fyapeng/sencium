@@ -6,7 +6,6 @@ import { ChunBreezeCanvas } from '../components/ChunBreezeCanvas';
 import {
   LIFE_PILLARS,
   NEWS_ENTRIES,
-  RESEARCH_PRODUCTS,
   type ArticleEntry,
 } from '../data/senciumData';
 
@@ -16,9 +15,7 @@ interface HomePageProps {
 
 export function HomePage({ onOpenArticle }: HomePageProps) {
   const [activeLifeIdx, setActiveLifeIdx] = useState(0);
-  const [activeBookIdx, setActiveBookIdx] = useState(0);
 
-  const activeBook = RESEARCH_PRODUCTS[activeBookIdx];
   const topNews = NEWS_ENTRIES.slice(0, 4);
 
   return (
@@ -218,114 +215,8 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. Matte Obsidian Showcase: 经济学研究 (Real Book Covers & Subdomains) */}
-      <section className="bg-[#0B0F14] text-[#EDECE7] py-20 sm:py-24">
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-              <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-                ECONOMIC RESEARCH &amp; OPEN TEXTBOOKS
-              </div>
-              <h2 className="font-editorial text-[26px] sm:text-[34px] font-bold tracking-[-0.02em] mt-2">
-                经济学研究与开放书架
-              </h2>
-            </div>
-            <Link
-              to="/research"
-              className="inline-flex items-center gap-1.5 text-[14px] text-[#B8B4AA] hover:text-[#EDECE7] transition-colors"
-            >
-              进入完整研究频道 <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Selector List */}
-            <div className="lg:col-span-5 divide-y divide-white/10 border-y border-white/10">
-              {RESEARCH_PRODUCTS.map((prod, idx) => {
-                const active = activeBookIdx === idx;
-                return (
-                  <button
-                    key={prod.id}
-                    type="button"
-                    onClick={() => setActiveBookIdx(idx)}
-                    className="w-full text-left py-5 px-2 flex items-start justify-between gap-4 cursor-pointer group"
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            active ? 'bg-[#C96442]' : 'bg-[#7A7872]/50'
-                          }`}
-                        />
-                        <h3
-                          className={`font-editorial text-[20px] font-bold transition-colors ${
-                            active ? 'text-[#EDECE7]' : 'text-[#9E9B93] group-hover:text-[#EDECE7]'
-                          }`}
-                        >
-                          {prod.title}
-                        </h3>
-                      </div>
-                      <p className="text-[13px] text-[#8B8881] pl-6">{prod.badge}</p>
-                    </div>
-                    <span
-                      className={`text-[14px] mt-1 transition-transform ${
-                        active ? 'text-[#C96442] translate-x-1' : 'text-[#7A7872]'
-                      }`}
-                    >
-                      →
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Interactive Book Stage */}
-            <div className="lg:col-span-7 bg-[#121821] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
-              <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[#080C11] flex items-center justify-center relative">
-                <img
-                  src={activeBook.cover}
-                  alt={activeBook.title}
-                  className={
-                    activeBook.coverType === 'book'
-                      ? 'h-full w-auto object-contain py-3'
-                      : 'w-full h-full object-cover'
-                  }
-                />
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-tab text-[12px] tracking-[0.14em] uppercase text-[#C96442]">
-                    {activeBook.en}
-                  </span>
-                  <span className="font-mono-tab text-[12px] text-[#9E9B93]">{activeBook.badge}</span>
-                </div>
-                <h3 className="font-editorial text-[26px] font-bold">{activeBook.title}</h3>
-                <p className="text-[15px] leading-[1.7] text-[#B8B4AA]">{activeBook.summary}</p>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <a
-                    href={activeBook.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EDECE7] text-[#0B0F14] text-[13px] font-medium hover:bg-white transition-colors"
-                  >
-                    {activeBook.actionLabel} <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                  <Link
-                    to={`/research#${activeBook.anchor}`}
-                    className="text-[13px] text-[#B8B4AA] hover:text-[#EDECE7] underline underline-offset-4"
-                  >
-                    在站内查看体系说明
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Featured Monograph: 如此健康三十年 */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pt-16 pb-4">
+      <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pb-20">
         <a
           href="https://bing.sencium.org/article/2026-11-29-health-economics-thirty-years"
           target="_blank"
@@ -354,6 +245,88 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
             </div>
           </div>
         </a>
+      </section>
+
+      {/* 3. Matte Obsidian Showcase: 经济学研究（按当前六大栏目组织） */}
+      <section className="bg-[#0B0F14] text-[#EDECE7] py-20 sm:py-24">
+        <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <div className="font-mono-tab text-[11px] tracking-[0.18em] uppercase text-[#C96442]">
+                ECONOMIC RESEARCH · 经济学研究
+              </div>
+              <h2 className="font-editorial text-[26px] sm:text-[34px] font-bold tracking-[-0.02em] mt-2">
+                经济学研究与专栏矩阵
+              </h2>
+            </div>
+            <Link
+              to="/research"
+              className="inline-flex items-center gap-1.5 text-[14px] text-[#B8B4AA] hover:text-[#EDECE7] transition-colors"
+            >
+              进入完整研究频道 <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                en: 'UNDERSTANDING MODERN ECONOMICS',
+                title: '理解现代经济学',
+                desc: '科斯、萨缪尔森、凯恩斯、Solow 与 Arrow 原典精读与思想史脉络。',
+                url: 'https://ume.sencium.org/',
+              },
+              {
+                en: 'HEALTH ECONOMICS',
+                title: '健康经济学',
+                desc: '《如此健康三十年》、healthecon 研究观察与五大刊/NBER 健康论文库。',
+                url: 'https://healthecon.sencium.org/',
+              },
+              {
+                en: 'EMPIRICAL METHODS',
+                title: '实证研究方法',
+                desc: '测度、识别、估计、推断，异质性 DID、Bunching 与实证计算工具。',
+                url: 'https://methods.sencium.org/',
+              },
+              {
+                en: 'SENECON ACADEMY',
+                title: '申椿学堂',
+                desc: '《结构估计导论》《最优运输理论》等开放教材、课堂讲义与复现代码。',
+                url: 'https://senecon.sencium.org/',
+              },
+              {
+                en: 'NBER WEEKLY',
+                title: 'NBER 最新论文',
+                desc: '每周新发 NBER 工作论文的中文导读、摘要翻译与研究前沿追踪。',
+                url: 'https://nber.sencium.org/',
+              },
+              {
+                en: 'TOP 5 JOURNALS',
+                title: 'Top5 最新论文',
+                desc: 'AER、JPE、QJE、REStud 与 Econometrica 最新上线论文中文导览。',
+                url: 'https://top5papers.sencium.org/',
+              },
+            ].map((col) => (
+              <a
+                key={col.title}
+                href={col.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-2xl bg-[#121821] border border-white/10 hover:border-[#C96442] p-6 sm:p-7 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-1"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tab text-[11px] tracking-[0.14em] text-[#C96442]">
+                      {col.en}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-[#7A7872] group-hover:text-[#EDECE7] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                  </div>
+                  <h3 className="font-editorial text-[21px] font-bold text-[#EDECE7]">{col.title}</h3>
+                  <p className="text-[13.5px] leading-[1.75] text-[#9E9B93]">{col.desc}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 4. Dispatches & In-Progress Strip */}
