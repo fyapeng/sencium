@@ -41,7 +41,7 @@ export function SiPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C96442] text-[#0B0F14] font-medium hover:opacity-90 transition-opacity"
             >
-              阅读「死亡」专栏文稿 ↗
+              进入「死亡教育」专题 ↗
             </a>
             <a href="#finitude" className="underline underline-offset-4 hover:text-[#EDECE7]">有限与告别（《形影神》）</a>
             <a href="#scale-of-mortality" className="underline underline-offset-4 hover:text-[#EDECE7]">风险、稀缺与抉择</a>

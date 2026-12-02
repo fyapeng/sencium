@@ -112,34 +112,57 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
               }`}
             >
               <div className="space-y-0.5">
-                {group.items.map((sub) => (
-                  <Link
-                    key={`${sub.label}-${sub.to}`}
-                    to={sub.to}
-                    onClick={() => setOpenKey(null)}
-                    className={`block rounded-xl px-3.5 py-2.5 transition-colors ${
-                      isNocturnal ? 'hover:bg-white/[0.06]' : 'hover:bg-[#F0EFEA]'
-                    }`}
-                  >
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-editorial text-[14px] font-semibold whitespace-nowrap">{sub.label}</span>
-                      <span
-                        className={`font-mono-tab text-[11px] uppercase tracking-wider truncate ${
-                          isNocturnal ? 'text-[#9E9B93]' : 'text-[#7A7872]'
+                {group.items.map((sub) => {
+                  const isExternal = sub.to.startsWith('http');
+                  const itemClass = `block rounded-xl px-3.5 py-2.5 transition-colors ${
+                    isNocturnal ? 'hover:bg-white/[0.06]' : 'hover:bg-[#F0EFEA]'
+                  }`;
+                  const inner = (
+                    <>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="font-editorial text-[14px] font-semibold whitespace-nowrap">
+                          {sub.label}
+                          {isExternal && <span className="ml-1 text-[11px] opacity-55">↗</span>}
+                        </span>
+                        <span
+                          className={`font-mono-tab text-[11px] uppercase tracking-wider truncate ${
+                            isNocturnal ? 'text-[#9E9B93]' : 'text-[#7A7872]'
+                          }`}
+                        >
+                          {sub.en}
+                        </span>
+                      </div>
+                      <p
+                        className={`text-[12px] leading-relaxed mt-0.5 ${
+                          isNocturnal ? 'text-[#B8B4AA]' : 'text-[#575652]'
                         }`}
                       >
-                        {sub.en}
-                      </span>
-                    </div>
-                    <p
-                      className={`text-[12px] leading-relaxed mt-0.5 ${
-                        isNocturnal ? 'text-[#B8B4AA]' : 'text-[#575652]'
-                      }`}
+                        {sub.desc}
+                      </p>
+                    </>
+                  );
+                  return isExternal ? (
+                    <a
+                      key={`${sub.label}-${sub.to}`}
+                      href={sub.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpenKey(null)}
+                      className={itemClass}
                     >
-                      {sub.desc}
-                    </p>
-                  </Link>
-                ))}
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link
+                      key={`${sub.label}-${sub.to}`}
+                      to={sub.to}
+                      onClick={() => setOpenKey(null)}
+                      className={itemClass}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                })}
               </div>
               <div
                 className={`mt-1.5 pt-2 px-3.5 pb-1.5 border-t flex items-center justify-between text-[12px] ${
@@ -224,10 +247,10 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
             <Link
               to="/notes"
               className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors ${
-                pathname === '/notes' ? activePill : pillBase
+                pathname === '/notes' || pathname === '/blog' ? activePill : pillBase
               }`}
             >
-              阅读札记
+              博客 · 札记
             </Link>
             {renderDropdownGroup(ABOUT_NAV_GROUP, 'right')}
           </nav>
@@ -306,10 +329,10 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
                   <Link
                     to="/notes"
                     className={`py-2.5 px-3 rounded-xl text-center font-medium ${
-                      pathname === '/notes' ? activePill : pillBase
+                      pathname === '/notes' || pathname === '/blog' ? activePill : pillBase
                     }`}
                   >
-                    阅读札记
+                    博客 · 札记
                   </Link>
                   <Link
                     to="/about"

@@ -42,9 +42,9 @@ export const LEFT_NAV_GROUPS: NavGroup[] = [
     splitLabel: { prefix: '', bold: '生', suffix: '活' },
     to: '/sheng',
     items: [
+      { label: '风物摄影集', en: 'Visual Journal', desc: '光影、街巷、草木与日常瞬间里的生活质感', to: 'https://sheng.sencium.org/' },
       { label: '青年与手艺', en: 'Craft & Youth', desc: '给早期探索者的减压备忘、手艺习得与谋生思考', to: '/sheng#youth' },
-      { label: '生育与早年', en: 'Beginnings & Cohorts', desc: '人口趋势、早年环境与人力资本演进的公共观察', to: '/sheng#early-life' },
-      { label: '风物与日常', en: 'Seasonal Notes', desc: '草木、行旅、食物与具体日子里的温和热爱', to: '/sheng#everyday' },
+      { label: '生活节律与哲学', en: 'Rhythms of Living', desc: '在效率与漫游之间，重构具体日子里的温和秩序', to: '/sheng#everyday' },
     ],
   },
   {
@@ -53,9 +53,9 @@ export const LEFT_NAV_GROUPS: NavGroup[] = [
     splitLabel: { prefix: '衰', bold: '老', suffix: '' },
     to: '/lao',
     items: [
-      { label: '时代与新事物', en: 'Cognitive Agility', desc: '面对快速变化的世界，如何避免观念衰老并接纳新工具', to: '/lao#era-shift' },
-      { label: '长寿社会', en: 'Longevity Transition', desc: '跨越百年的预期寿命跃迁、退休制度与老龄化图景', to: '/lao#longevity' },
-      { label: '照护与岁月书影', en: 'Care & Cinema', desc: '长期照护、代际契约与关于时间的电影和书信', to: '/lao#care' },
+      { label: '阿尔茨海默专题', en: 'Alzheimer’s & Brain', desc: '淀粉样蛋白、记忆退行机制与照护者的支持网络', to: 'https://lao.sencium.org/' },
+      { label: '时代洪流的印记', en: 'Era & Generational Shift', desc: '代际认知落差、技术变迁与百年人口结构跃迁', to: '/lao#longevity' },
+      { label: '适应新事物 · AI', en: 'Adapting with AI', desc: '如何对抗认知惯性，以新手心态与人工智能共处', to: '/lao#era-shift' },
     ],
   },
   {
@@ -64,9 +64,9 @@ export const LEFT_NAV_GROUPS: NavGroup[] = [
     splitLabel: { prefix: '', bold: '病', suffix: '痛' },
     to: '/bing',
     items: [
-      { label: '临床笔记·默克手册', en: 'Merck Manual Notes', desc: '从《默克诊疗手册》出发，系统学习常见疾病的病理与诊疗逻辑', to: '/bing#medical-history' },
-      { label: '医院与公共医疗', en: 'Public Healthcare', desc: '人文体验与健康经济学识别对照：看病、医改与医生决策', to: '/bing#healthcare-public' },
-      { label: '身心与自宽', en: 'Body & Equanimity', desc: '蒙田《论经验》、精神健康与应对完美主义内耗', to: '/bing#mind-body' },
+      { label: '全身系统疾病查询', en: 'Body Systems Atlas', desc: '参考《默克诊疗手册》，按人体器官系统检索疾病机制', to: 'https://bing.sencium.org/' },
+      { label: '生物化学与病理', en: 'Pathophysiology', desc: '从分子、代谢与免疫反应理解身体发出的预警信号', to: '/bing#medical-history' },
+      { label: '公共医疗与制度', en: 'Healthcare Systems', desc: '医院运行、医保支付与临床决策背后的人文与制度', to: '/bing#healthcare-public' },
     ],
   },
   {
@@ -75,9 +75,9 @@ export const LEFT_NAV_GROUPS: NavGroup[] = [
     splitLabel: { prefix: '', bold: '死', suffix: '亡' },
     to: '/si',
     items: [
-      { label: '有限与告别', en: 'Finitude & Farewell', desc: '陶渊明《形影神》三声部读解、安宁疗护与医疗边界', to: '/si#finitude' },
-      { label: '风险、稀缺与抉择', en: 'Mortality & Choice', desc: '死亡尺度、生命统计价值，以及如何面对选择的代价与后悔', to: '/si#scale-of-mortality' },
-      { label: '大化书单', en: 'Library of Release', desc: '庄子、蒙田、加缪与阿图·葛文德的生命读本策展', to: '/si#dahua-reading' },
+      { label: '死亡教育专题', en: 'Death Education', desc: '直面生命有限性：从死亡认知、临终沟通到哀伤抚慰', to: 'https://si.sencium.org/' },
+      { label: '安宁疗护与预嘱', en: 'Hospice & Directives', desc: '疼痛管理、医疗边界与生前预嘱（Advance Directives）', to: '/si#finitude' },
+      { label: '告别仪式与书影', en: 'Rituals & Philosophy', desc: '跨文化告别礼仪、死亡瞬间与庄子蒙田的大化书单', to: '/si#dahua-reading' },
     ],
   },
 ];
@@ -87,12 +87,13 @@ export const RESEARCH_NAV_GROUP: NavGroup = {
   label: '经济学研究',
   to: '/research',
   items: [
-    { label: '理解现代经济学', en: 'Understanding Modern Economics', desc: '科斯、萨缪尔森、凯恩斯、Solow 与 Arrow 原典导读与理论脉络', to: '/research#ume' },
-    { label: '健康经济学', en: 'Health Economics', desc: '《如此健康三十年》、healthecon.sencium.org 与专题长文', to: '/research#healthecon' },
-    { label: '实证研究方法', en: 'Empirical Methods', desc: '测度、识别、估计、推断，异质性 DID、Bunching 与研究工具', to: '/research#empirical' },
-    { label: '申椿学堂', en: 'SenEcon · 教材与讲义', desc: '《结构估计导论》《最优运输理论》《健康经济学教材》及课程讲义', to: '/research#senecon' },
-    { label: 'NBER 最新论文', en: 'NBER Weekly', desc: '每周新发 NBER 工作论文的中文导读与前沿追踪', to: '/research#frontiers' },
-    { label: 'Top5 最新论文', en: 'Top 5 Papers', desc: 'AER / JPE / QJE / REStud / Econometrica 最新论文速览', to: '/research#frontiers' },
+    { label: '申椿学堂 SenEcon', en: 'Textbooks & Notes', desc: '《结构估计导论》《最优运输理论》《健康经济学教材》在线讲义', to: 'https://senecon.sencium.org/' },
+    { label: '健康经济学观察', en: 'HealthEcon', desc: '五大刊与 NBER 健康经济学文献计量、主题图谱与研究观察平台', to: 'https://healthecon.sencium.org/' },
+    { label: '实证研究方法', en: 'Empirical Toolbox', desc: '实证方法年度趋势、计量与写作指南，以及 Stata / R / Python / Julia', to: 'https://methods.sencium.org/' },
+    { label: '理解现代经济学', en: 'Modern Economics', desc: '科斯、萨缪尔森、凯恩斯、Solow 与 Arrow 原典导读与理论脉络', to: 'https://ume.sencium.org/' },
+    { label: '经济学前沿', en: 'Frontiers · JMP / ASSA', desc: '名校 JMP、诺贝尔经济学奖、克拉克奖与 ASSA 年会前沿追踪', to: '/frontier' },
+    { label: 'NBER 最新论文', en: 'NBER Weekly', desc: '每周新发 NBER 工作论文的中文导读与前沿追踪', to: 'https://nber.sencium.org/' },
+    { label: 'Top5 最新论文', en: 'Top 5 Papers', desc: 'AER / JPE / QJE / REStud / Econometrica 最新论文速览', to: 'https://top5papers.sencium.org/' },
   ],
 };
 
@@ -234,15 +235,15 @@ export const RESEARCH_PRODUCTS = [
   {
     id: 'healthecon',
     anchor: 'healthecon',
-    badge: '46,297 字底本 · 开源教材',
-    title: '健康经济学与《如此健康三十年》',
-    en: 'Health Economics & Three Decades in Perspective',
+    badge: '开源平台 · 文献计量',
+    title: '健康经济学观察',
+    en: 'Health Economics Observatory',
     cover: '/images/life-bing.jpg',
     coverType: 'editorial' as const,
-    summary: '锚定两版《健康经济学手册》及过去十五年的文献爆发，贯通不确定性、可信度革命、选择市场与市场设计，并专论中国医改与 AI 临床责任。',
+    summary: '面向健康经济学研究者的开源观察站（healthecon.sencium.org），系统追踪五大刊与 NBER 历年健康论文份额、实证方法演进与高频主题图谱。',
     url: 'https://healthecon.sencium.org/',
     actionLabel: '访问健康经济学观察站',
-    volumes: ['如此健康三十年总纲', '中国医改与 DRG/DIP', 'ASSA / NBER SI 专题'],
+    volumes: ['五大刊与 NBER 趋势', '方法构成演变', '研究主题检索'],
   },
   {
     id: 'ume',

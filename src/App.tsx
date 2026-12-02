@@ -12,6 +12,7 @@ import { LaoPage } from './pages/LaoPage';
 import { BingPage } from './pages/BingPage';
 import { SiPage } from './pages/SiPage';
 import { ResearchPage } from './pages/ResearchPage';
+import { FrontierPage } from './pages/FrontierPage';
 import { ReadingNotesPage } from './pages/ReadingNotesPage';
 import { AboutPage } from './pages/AboutPage';
 import type { ArticleEntry } from './data/senciumData';
@@ -77,7 +78,9 @@ function AppShell() {
               <Route path="/bing" element={<BingPage />} />
               <Route path="/si" element={<SiPage />} />
               <Route path="/research" element={<ResearchPage />} />
+              <Route path="/frontier" element={<FrontierPage onOpenArticle={setActiveArticle} />} />
               <Route path="/notes" element={<ReadingNotesPage />} />
+              <Route path="/blog" element={<ReadingNotesPage />} />
               <Route path="/about" element={<AboutPage onOpenWechat={() => setWechatOpen(true)} />} />
               <Route path="*" element={<HomePage onOpenArticle={setActiveArticle} />} />
             </Routes>

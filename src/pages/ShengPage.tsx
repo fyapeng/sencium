@@ -54,7 +54,7 @@ export function ShengPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#4E6B58] text-[#FAF8F3] hover:opacity-90 transition-opacity"
               >
-                阅读「生活」专栏文稿 ↗
+                进入「生活」视觉杂志 ↗
               </a>
               <a href="#youth" className="underline underline-offset-4">青年与手艺</a>
               <a href="#early-life" className="underline underline-offset-4">生育与早年</a>

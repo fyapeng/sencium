@@ -36,7 +36,7 @@ export function LaoPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#9A6F3E] text-[#F4F0E6] hover:opacity-90 transition-opacity"
               >
-                阅读「衰老」专栏文稿 ↗
+                进入「衰老」与时代专题 ↗
               </a>
               <a href="#era-shift" className="underline underline-offset-4">时代与新事物</a>
               <a href="#longevity" className="underline underline-offset-4">长寿社会</a>

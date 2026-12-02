@@ -35,7 +35,7 @@ export function BingPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2B5962] text-[#F4F6F5] hover:opacity-90 transition-opacity"
               >
-                阅读「病痛」与健康经济学文稿 ↗
+                进入全身系统疾病查询 ↗
               </a>
               <a href="#healthcare-public" className="underline underline-offset-4">公共医疗双重视角</a>
               <a href="#medical-history" className="underline underline-offset-4">默克手册临床笔记</a>
