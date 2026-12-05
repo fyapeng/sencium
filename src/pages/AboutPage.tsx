@@ -6,6 +6,41 @@ interface AboutPageProps {
   onOpenWechat: () => void;
 }
 
+export function ProgressSection({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h1' : 'h2';
+  return (
+    <section id="in-progress" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 border-b border-[#141413]/10">
+      <div className="max-w-2xl mb-10 space-y-2">
+        <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
+          IN PROGRESS · 正在做
+        </div>
+        <Heading className="font-editorial text-[32px] font-bold">最近在推进的事</Heading>
+        <p className="text-[15px] leading-[1.75] text-[#575652]">
+          把正在编写的教材、开放研究专题与长期临床阅读笔记放在这里。
+        </p>
+      </div>
+
+      <div className="divide-y divide-[#141413]/10 border-t border-b border-[#141413]/10">
+        {IN_PROGRESS_ITEMS.map((item) => (
+          <div
+            key={item.id}
+            className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
+          >
+            <div className="md:col-span-2 font-mono-tab text-[12px] text-[#C96442] uppercase tracking-wider">
+              {item.stage}
+            </div>
+            <div className="md:col-span-2 text-[13px] text-[#7A7872]">{item.domain}</div>
+            <div className="md:col-span-8 space-y-1">
+              <h3 className="font-editorial text-[19px] font-bold">{item.title}</h3>
+              <p className="text-[14px] leading-[1.75] text-[#575652]">{item.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function AboutPage({ onOpenWechat }: AboutPageProps) {
   return (
     <div className="bg-[#FAF9F5] text-[#141413]">
@@ -100,35 +135,7 @@ export function AboutPage({ onOpenWechat }: AboutPageProps) {
       </section>
 
       {/* In Progress (正在做) */}
-      <section id="in-progress" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 border-b border-[#141413]/10">
-        <div className="max-w-2xl mb-10 space-y-2">
-          <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-            IN PROGRESS · 正在做
-          </div>
-          <h2 className="font-editorial text-[32px] font-bold">最近在推进的事</h2>
-          <p className="text-[15px] leading-[1.75] text-[#575652]">
-            把正在编写的教材、开放研究专题与长期临床阅读笔记放在这里。
-          </p>
-        </div>
-
-        <div className="divide-y divide-[#141413]/10 border-t border-b border-[#141413]/10">
-          {IN_PROGRESS_ITEMS.map((item) => (
-            <div
-              key={item.id}
-              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
-            >
-              <div className="md:col-span-2 font-mono-tab text-[12px] text-[#C96442] uppercase tracking-wider">
-                {item.stage}
-              </div>
-              <div className="md:col-span-2 text-[13px] text-[#7A7872]">{item.domain}</div>
-              <div className="md:col-span-8 space-y-1">
-                <h3 className="font-editorial text-[19px] font-bold">{item.title}</h3>
-                <p className="text-[14px] leading-[1.75] text-[#575652]">{item.detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ProgressSection />
 
       {/* Ecosystem & WeChat Card */}
       <section id="ecosystem" className="max-w-[1280px] mx-auto px-6 sm:px-10 py-20 border-b border-[#141413]/10">

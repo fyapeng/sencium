@@ -110,6 +110,7 @@ export function ResearchPage() {
             { href: 'https://methods.sencium.org/', label: '实证研究方法 ↗', ext: true },
             { href: 'https://ume.sencium.org/', label: '理解现代经济学 ↗', ext: true },
             { href: '/frontier', label: '经济学前沿', ext: false },
+            { href: 'https://senlab.sencium.org/', label: 'SenLab 文献库 ↗', ext: true },
             { href: 'https://nber.sencium.org/', label: 'NBER 最新论文 ↗', ext: true },
             { href: 'https://top5papers.sencium.org/', label: 'Top5 最新论文 ↗', ext: true },
           ].map((item) =>
@@ -144,7 +145,8 @@ export function ResearchPage() {
             return (
               <article
                 key={p.id}
-                className={`rounded-3xl border p-8 sm:p-10 flex flex-col justify-between gap-8 transition-colors ${
+                id={p.id === 'methods' ? 'empirical' : p.id}
+                className={`scroll-mt-24 rounded-3xl border p-8 sm:p-10 flex flex-col justify-between gap-8 transition-colors ${
                   p.featured
                     ? 'bg-[#141413] text-[#FAF9F5] border-[#141413]'
                     : 'bg-[#F0EFEA] text-[#141413] border-[#141413]/10 hover:border-[#141413]/25'

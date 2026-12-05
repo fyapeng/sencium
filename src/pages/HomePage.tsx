@@ -52,7 +52,7 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
 
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <Link
-                to="/sheng"
+                to="https://sheng.sencium.org/"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FAF9F5] text-[#141413] text-[14px] font-medium hover:bg-[#EAE6DC] transition-colors"
               >
                 进入生老病死 <ArrowRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
             </h2>
           </div>
           <p className="text-[15px] text-[#575652] max-w-md leading-[1.7]">
-            不以学科画地为牢，把关于生命境遇的公共事实、人文阅读与岁月随笔放进四座彼此映照的展厅。
+            翻一页图版，读一首旧诗。四厅从自然、艺术、医学与文学里选取作品，细看人怎样生活，怎样老去，又怎样告别。
           </p>
         </div>
 
@@ -215,38 +215,6 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
         </div>
       </section>
 
-      {/* Featured Monograph: 如此健康三十年 */}
-      <section className="max-w-[1280px] mx-auto px-6 sm:px-10 pb-20">
-        <a
-          href="https://bing.sencium.org/article/2026-11-29-health-economics-thirty-years"
-          target="_blank"
-          rel="noreferrer"
-          className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 hover:border-[#141413]/25 p-5 sm:p-7 transition-all duration-300 hover:shadow-xl"
-        >
-          <div className="lg:col-span-6 rounded-xl overflow-hidden aspect-[2.35/1] bg-[#141413]">
-            <img
-              src="/images/health-30-cover.jpg"
-              alt="如此健康三十年：健康经济学的发展"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-          <div className="lg:col-span-6 space-y-3">
-            <div className="font-mono-tab text-[11px] tracking-[0.18em] uppercase text-[#C96442]">
-              HEALTH ECONOMICS · 长篇综述
-            </div>
-            <h2 className="font-editorial text-[24px] sm:text-[28px] font-bold leading-[1.3] group-hover:text-[#C96442] transition-colors">
-              如此健康三十年：健康经济学的发展
-            </h2>
-            <p className="text-[14.5px] leading-[1.8] text-[#575652]">
-              以两版《健康经济学手册》与近十五年研究进展为主线，从 Arrow (1963) 与 Grossman 健康资本出发，梳理可信度革命、选择市场、医疗供给者激励与中国医改前沿。
-            </p>
-            <div className="pt-1 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#141413]">
-              阅读全文 <ArrowUpRight className="w-4 h-4 text-[#C96442] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </div>
-        </a>
-      </section>
-
       {/* 3. Matte Obsidian Showcase: 经济学研究（按当前六大栏目组织） */}
       <section className="bg-[#0B0F14] text-[#EDECE7] py-20 sm:py-24">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-10">
@@ -326,6 +294,10 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
               </a>
             ))}
           </div>
+          <a href="https://senlab.sencium.org/" className="group mt-7 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/20 pt-5 text-[#EDECE7] hover:underline">
+            <span className="font-editorial text-[19px] font-semibold">SenLab 文献库 ↗</span>
+            <span className="text-[14px] text-[#B8B4AA]">按主题、年份与引用关系查找相关文献。</span>
+          </a>
         </div>
       </section>
 
@@ -344,7 +316,7 @@ export function HomePage({ onOpenArticle }: HomePageProps) {
             <Link to="/notes" className="text-[#575652] hover:text-[#141413]">
               进入阅读札记 →
             </Link>
-            <Link to="/about#in-progress" className="text-[#575652] hover:text-[#141413]">
+            <Link to="/progress" className="text-[#575652] hover:text-[#141413]">
               查看「正在做」 →
             </Link>
           </div>

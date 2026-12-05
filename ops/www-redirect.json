@@ -1,0 +1,14 @@
+{
+  "action": "redirect",
+  "expression": "(http.host eq \"www.sencium.org\")",
+  "description": "Redirect www.sencium.org to the canonical host",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 308,
+      "target_url": {
+        "expression": "concat(\"https://sencium.org\", http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  }
+}

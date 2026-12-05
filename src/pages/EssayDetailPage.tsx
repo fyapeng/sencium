@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
+import { setPageMeta } from '../utils/pageMeta';
 import { fetchArchiveArticle, type ArchiveArticle } from '../utils/archiveCache';
 
 export function EssayDetailPage() {
@@ -24,7 +25,7 @@ export function EssayDetailPage() {
       .then((data) => {
         if (!cancelled) {
           setArticle(data);
-          document.title = `${data.title} · 申椿 Sencium`;
+          setPageMeta(window.location.pathname, data);
           setLoading(false);
         }
       })

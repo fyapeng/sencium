@@ -39,10 +39,10 @@ export function Footer({ onOpenWechat }: FooterProps) {
               生命四题
             </div>
             <ul className="space-y-2.5 text-[#B8B4AA]">
-              <li><Link to="/sheng" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">生活</span> · 如椿生长</Link></li>
-              <li><Link to="/lao" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">衰老</span> · 长寿与新知</Link></li>
-              <li><Link to="/bing" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">病痛</span> · 默克与医疗</Link></li>
-              <li><Link to="/si" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">死亡</span> · 纵浪大化</Link></li>
+              <li><Link to="https://sheng.sencium.org/" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">生活</span> · 如椿生长</Link></li>
+              <li><Link to="https://lao.sencium.org/" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">衰老</span> · 长寿与新知</Link></li>
+              <li><Link to="https://bing.sencium.org/" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">病痛</span> · 疾病与照护</Link></li>
+              <li><Link to="https://si.sencium.org/" className="hover:text-[#EDECE7] transition-colors"><span className="font-medium text-[#EDECE7]">死亡</span> · 纵浪大化</Link></li>
             </ul>
           </div>
 
@@ -78,7 +78,7 @@ export function Footer({ onOpenWechat }: FooterProps) {
             </div>
             <ul className="space-y-2.5 text-[#B8B4AA]">
               <li><Link to="/notes" className="hover:text-[#EDECE7] transition-colors">阅读札记</Link></li>
-              <li><Link to="/about#in-progress" className="hover:text-[#EDECE7] transition-colors">正在做</Link></li>
+              <li><Link to="/progress" className="hover:text-[#EDECE7] transition-colors">正在做</Link></li>
               <li><Link to="/about" className="hover:text-[#EDECE7] transition-colors">关于申椿</Link></li>
               <li>
                 <a href="https://senlab.sencium.org/" target="_blank" rel="noreferrer" className="hover:text-[#EDECE7] transition-colors">

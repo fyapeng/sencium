@@ -145,7 +145,7 @@ export function Navbar({ onOpenSearch, onOpenWechat }: NavbarProps) {
                     <a
                       key={`${sub.label}-${sub.to}`}
                       href={sub.to}
-                      target="_blank"
+                      target={LEFT_NAV_GROUPS.includes(group) ? undefined : "_blank"}
                       rel="noopener noreferrer"
                       onClick={() => setOpenKey(null)}
                       className={itemClass}

@@ -8,7 +8,7 @@ import {
   RESEARCH_NAV_GROUP,
   type ArticleEntry,
 } from '../data/senciumData';
-import crossSiteArticles from '../data/crossSiteArticles.json';
+import { fetchArchiveIndex, type ArchiveIndexItem } from '../utils/archiveCache';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -31,6 +31,11 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
   const [selectedIdx, setSelectedIdx] = useState(0);
   const navigate = useNavigate();
 
+  const [archive, setArchive] = useState<ArchiveIndexItem[]>([]);
+  useEffect(() => {
+    if (open) fetchArchiveIndex().then(setArchive).catch(() => {});
+  }, [open]);
+
   const allItems = useMemo<SearchRow[]>(() => {
     const channelRows: SearchRow[] = [
       ...LEFT_NAV_GROUPS.map((g) => ({
@@ -38,7 +43,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
         title: `${g.label} · ${g.items.map((i) => i.label).join(' / ')}`,
         subtitle: g.items[0].desc,
         badge: '栏目',
-        to: g.to,
+        to: '/' + g.key,
       })),
       ...RESEARCH_NAV_GROUP.items.map((item) => ({
         id: 'res-' + item.label,
@@ -60,24 +65,15 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
       entry,
     }));
 
-    const subSiteRows: SearchRow[] = (
-      crossSiteArticles as Array<{
-        slug: string;
-        title: string;
-        summary: string;
-        siteTitle: string;
-        url: string;
-      }>
-    ).map((item) => ({
-      id: 'sub-' + item.slug,
+    const noteRows: SearchRow[] = archive.map(item => ({
+      id: 'note-' + item.slug,
       title: item.title,
       subtitle: item.summary,
-      badge: item.siteTitle.replace('申椿 · ', ''),
-      externalUrl: item.url,
+      badge: '随笔',
+      to: '/notes/' + encodeURIComponent(item.slug),
     }));
-
-    return [...channelRows, ...subSiteRows, ...articleRows];
-  }, []);
+    return [...channelRows, ...noteRows, ...articleRows];
+  }, [archive]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

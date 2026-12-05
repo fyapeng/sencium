@@ -30,7 +30,7 @@ export function BingPage() {
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-medium text-[#2B5962]">
               <a
-                href="https://bing.sencium.org/"
+                href="https://bing.sencium.org/manual"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2B5962] text-[#F4F6F5] hover:opacity-90 transition-opacity"
