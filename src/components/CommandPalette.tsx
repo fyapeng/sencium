@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import {
-  LEFT_NAV_GROUPS,
-  NEWS_ENTRIES,
-  RESEARCH_NAV_GROUP,
+  JMP_ENTRIES,
+  SENECON_PRODUCTS,
+  SENLIFE_PRODUCTS,
   type ArticleEntry,
 } from '../data/senciumData';
 import { fetchArchiveIndex, type ArchiveIndexItem } from '../utils/archiveCache';
@@ -38,41 +38,53 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
 
   const allItems = useMemo<SearchRow[]>(() => {
     const channelRows: SearchRow[] = [
-      ...LEFT_NAV_GROUPS.map((g) => ({
-        id: 'nav-' + g.key,
-        title: `${g.label} · ${g.items.map((i) => i.label).join(' / ')}`,
-        subtitle: g.items[0].desc,
-        badge: '栏目',
-        to: '/' + g.key,
+      ...SENLIFE_PRODUCTS.map((p) => ({
+        id: 'life-' + p.name,
+        title: p.name,
+        subtitle: p.desc,
+        badge: '岁年春秋',
+        ...(p.external ? { externalUrl: p.href } : { to: p.href }),
       })),
-      ...RESEARCH_NAV_GROUP.items.map((item) => ({
-        id: 'res-' + item.label,
-        title: item.label,
-        subtitle: item.desc,
+      ...SENECON_PRODUCTS.map((p) => ({
+        id: 'econ-' + p.name,
+        title: p.name,
+        subtitle: p.desc,
         badge: '经济学研究',
-        to: item.to,
+        ...(p.external ? { externalUrl: p.href } : { to: p.href }),
       })),
-      { id: 'nav-notes', title: '阅读札记 · 书评、书单与人文随笔', subtitle: '《医生是如何思考的》《默克诊疗手册》与阅读方法', badge: '栏目', to: '/notes' },
-      { id: 'nav-inprogress', title: '正在做 · 近期研究与写作进度', subtitle: '申椿学堂、结构估计第三版与临床阅读笔记', badge: '关于', to: '/about#in-progress' },
-      { id: 'nav-about', title: '关于申椿 · 理念与联络', subtitle: '椿、纵浪大化与 .org 公共介绍', badge: '栏目', to: '/about' },
+      {
+        id: 'nav-blogs',
+        title: '随笔 Blogs · 全部文章与专题合集',
+        subtitle: '如此健康三十年、论文精读、理解现代经济学、实证研究方法与书影随想',
+        badge: '随笔',
+        to: '/blogs',
+      },
+      {
+        id: 'nav-about',
+        title: '关于申椿',
+        subtitle: '理念与缘起、近期工作、产品索引与联络方式',
+        badge: '关于',
+        to: '/about',
+      },
     ];
 
-    const articleRows: SearchRow[] = NEWS_ENTRIES.map((entry) => ({
-      id: 'art-' + entry.id,
+    const noteRows: SearchRow[] = archive.map((item) => ({
+      id: 'blog-' + item.slug,
+      title: item.title,
+      subtitle: item.summary,
+      badge: item.category || '随笔',
+      to: '/blogs/' + encodeURIComponent(item.slug),
+    }));
+
+    const jmpRows: SearchRow[] = JMP_ENTRIES.map((entry) => ({
+      id: 'jmp-' + entry.id,
       title: entry.title,
       subtitle: entry.deck,
       badge: entry.catLabel,
       entry,
     }));
 
-    const noteRows: SearchRow[] = archive.map(item => ({
-      id: 'note-' + item.slug,
-      title: item.title,
-      subtitle: item.summary,
-      badge: '随笔',
-      to: '/notes/' + encodeURIComponent(item.slug),
-    }));
-    return [...channelRows, ...noteRows, ...articleRows];
+    return [...channelRows, ...noteRows, ...jmpRows];
   }, [archive]);
 
   const filtered = useMemo(() => {
@@ -83,7 +95,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
         (row) =>
           row.title.toLowerCase().includes(q) ||
           row.subtitle.toLowerCase().includes(q) ||
-          row.badge.toLowerCase().includes(q)
+          row.badge.toLowerCase().includes(q),
       )
       .slice(0, 10);
   }, [allItems, query]);
@@ -138,9 +150,12 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0B0F14]/55 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+          className="fixed inset-0 z-50 bg-[#0B0F14]/50 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="全局内容搜索"
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -155,7 +170,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索栏目、JMP 名校、健康经济学、结构估计或《形影神》..."
+                placeholder="搜索岁年春秋、申椿学堂、诊疗手册、DID、科斯或随笔标题..."
                 className="w-full bg-transparent text-[15px] text-[#141413] placeholder-[#7A7872] focus:outline-none"
               />
               <button
@@ -171,7 +186,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
             <div className="max-h-[55vh] overflow-y-auto divide-y divide-[#141413]/[0.06]">
               {filtered.length === 0 ? (
                 <div className="py-10 text-center text-[14px] text-[#7A7872]">
-                  未找到匹配内容，试试搜索 “健康”、“Harvard”、“DID” 或 “死”。
+                  未找到匹配内容，试试搜索 “健康”、“学堂”、“默克”、“DID” 或 “科斯”。
                 </div>
               ) : (
                 filtered.map((row, idx) => (

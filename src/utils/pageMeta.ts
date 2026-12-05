@@ -1,9 +1,16 @@
 import pages from '../data/routeMeta.json';
 
 export function setPageMeta(path: string, article?: { title: string; summary: string }) {
-  const canonical = path.replace(/^\/blog(?=\/|$)/, '/notes').replace(/\/$/, '') || '/';
-  const meta = (pages as Record<string, string[]>)[canonical] ?? (canonical.startsWith('/notes/') ? pages['/notes'] : pages['/']);
-  const title = article ? article.title + ' · 申椿 Sencium' : meta[0] + (meta === pages['/'] ? '' : ' · 申椿 Sencium');
+  const canonical = path
+    .replace(/^\/(notes|blog)(?=\/|$)/, '/blogs')
+    .replace(/^\/research(?=\/|$)/, '/econ')
+    .replace(/\/$/, '') || '/';
+  const meta =
+    (pages as Record<string, string[]>)[canonical] ??
+    (canonical.startsWith('/blogs/') ? pages['/blogs'] : pages['/']);
+  const title = article
+    ? article.title + ' · 申椿 Sencium'
+    : meta[0] + (meta === pages['/'] ? '' : ' · 申椿 Sencium');
   const description = article?.summary ?? meta[1];
   const url = 'https://sencium.org' + canonical;
   document.title = title;

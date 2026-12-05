@@ -28,7 +28,18 @@ export function ReadingNotesPage() {
   useEffect(() => {
     const slug = searchParams.get('article');
     if (slug) {
-      navigate(`/notes/${encodeURIComponent(slug)}`, { replace: true });
+      navigate(`/blogs/${encodeURIComponent(slug)}`, { replace: true });
+      return;
+    }
+    const catParam = searchParams.get('category');
+    if (catParam && (CATEGORIES as readonly string[]).includes(catParam)) {
+      setCategory(catParam);
+    } else if (!catParam) {
+      setCategory('全部');
+    }
+    const qParam = searchParams.get('q');
+    if (qParam !== null) {
+      setQuery(qParam);
     }
   }, [searchParams, navigate]);
 
@@ -95,13 +106,13 @@ export function ReadingNotesPage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <div className="font-mono-tab text-[12px] tracking-[0.18em] uppercase text-[#C96442]">
-              ESSAYS &amp; NOTES · 申椿随笔
+              BLOGS &amp; MONOGRAPHS · 申椿随笔
             </div>
             <h1 className="font-editorial text-[30px] sm:text-[40px] font-bold leading-[1.16] tracking-[-0.02em]">
               随笔
             </h1>
             <p className="text-[16px] leading-[1.78] text-[#575652]">
-              围绕《如此健康三十年》、论文精读、理解现代经济学、实证研究方法与阅读随想展开的日常写作合集。
+              围绕《如此健康三十年》、论文精读、理解现代经济学、实证研究方法与阅读随想展开的深度写作归档。
             </p>
           </div>
 
@@ -197,7 +208,7 @@ export function ReadingNotesPage() {
         {!loading && spotlight && (
           <section className="space-y-6">
             <Link
-              to={`/notes/${encodeURIComponent(spotlight.slug)}`}
+              to={`/blogs/${encodeURIComponent(spotlight.slug)}`}
               onMouseEnter={() => prefetchArchiveArticle(spotlight.slug)}
               className="group block w-full text-left rounded-3xl bg-[#141413] text-[#FAF9F5] p-8 sm:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-8 hover:opacity-95 transition-opacity"
             >
@@ -226,7 +237,7 @@ export function ReadingNotesPage() {
                 {featuredPair.map((art) => (
                   <Link
                     key={art.slug}
-                    to={`/notes/${encodeURIComponent(art.slug)}`}
+                    to={`/blogs/${encodeURIComponent(art.slug)}`}
                     onMouseEnter={() => prefetchArchiveArticle(art.slug)}
                     className="group rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 p-7 flex flex-col justify-between gap-4 hover:border-[#141413]/30 transition-colors"
                   >
@@ -269,7 +280,7 @@ export function ReadingNotesPage() {
                 {items.map((art) => (
                   <Link
                     key={art.slug}
-                    to={`/notes/${encodeURIComponent(art.slug)}`}
+                    to={`/blogs/${encodeURIComponent(art.slug)}`}
                     onMouseEnter={() => prefetchArchiveArticle(art.slug)}
                     className="group block py-6 px-2 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F0EFEA]/70 transition-colors"
                   >

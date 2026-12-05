@@ -3,21 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>申椿 Sencium</title>
-    <meta name="description" content="生老病死四厅的公共写作，经济学开放教材、研究方法与文献导读。" />
-    <meta property="og:title" content="申椿 Sencium" />
-    <meta property="og:description" content="生老病死四厅的公共写作，经济学开放教材、研究方法与文献导读。" />
+    <title>申椿 · Sencium</title>
+    <meta name="description" content="围绕岁年春秋与现代经济学展开的课程讲义、文献观察与公共写作。" />
+    <meta property="og:site_name" content="申椿 Sencium" />
+    <meta property="og:title" content="申椿 · Sencium" />
+    <meta property="og:description" content="围绕岁年春秋与现代经济学展开的课程讲义、文献观察与公共写作。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sencium.org/" />
     <meta property="og:image" content="https://sencium.org/images/hero-chun-tree.jpg" />
+    <meta name="theme-color" content="#141413" />
     <link rel="canonical" href="https://sencium.org/" />
-    <link rel="icon" href="/brand/favicon.svg?v=jin2" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=ZCOOL+XiaoWei&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://sencium.org/#organization",
+            "name": "申椿",
+            "alternateName": "Sencium",
+            "url": "https://sencium.org/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://sencium.org/brand/icon-512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sencium.org/#website",
+            "url": "https://sencium.org/",
+            "name": "申椿 · Sencium",
+            "inLanguage": "zh-CN",
+            "publisher": { "@id": "https://sencium.org/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://sencium.org/blogs?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": ["岁年春秋 Sencium Life", "经济学研究 Sencium Economics", "随笔 Blogs", "关于申椿 About Sencium"],
+            "url": ["https://sencium.org/life", "https://sencium.org/econ", "https://sencium.org/blogs", "https://sencium.org/about"]
+          }
+        ]
+      }
+    </script>
     <script>
       (function (l) {
         if (l.search[1] === '/') {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Award, BookOpen, Calendar, Compass, Globe, GraduationCap } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { NEWS_ENTRIES, type ArticleEntry } from '../data/senciumData';
+import { JMP_ENTRIES, type ArticleEntry } from '../data/senciumData';
 import { prefetchArchiveArticle } from '../utils/archiveCache';
 
 interface FrontierPageProps {
@@ -115,7 +115,7 @@ const RES_TOUR_ITEMS: FrontierCardItem[] = [
 export function FrontierPage({ onOpenArticle }: FrontierPageProps) {
   const [tab, setTab] = useState<FrontierTab>('all');
 
-  const jmpItems = NEWS_ENTRIES.filter((a: ArticleEntry) => a.category === 'jmp');
+  const jmpItems = JMP_ENTRIES;
 
   const renderCardSection = (
     key: FrontierTab,
@@ -166,7 +166,7 @@ export function FrontierPage({ onOpenArticle }: FrontierPageProps) {
           return item.slug ? (
             <Link
               key={item.id}
-              to={`/notes/${encodeURIComponent(item.slug)}`}
+              to={`/blogs/${encodeURIComponent(item.slug)}`}
               onMouseEnter={() => prefetchArchiveArticle(item.slug!)}
               className={cardClass}
             >
