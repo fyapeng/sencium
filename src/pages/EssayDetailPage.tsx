@@ -51,10 +51,10 @@ export function EssayDetailPage() {
       <div className="max-w-[820px] mx-auto px-6 sm:px-10 pt-10 pb-20">
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-[#141413]/10">
           <Link
-            to="/notes"
+            to="/"
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#575652] hover:text-[#141413] transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> 返回随笔目录
+            <ArrowLeft className="w-4 h-4" /> 返回申椿首页
           </Link>
 
           <button
