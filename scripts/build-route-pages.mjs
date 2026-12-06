@@ -19,7 +19,7 @@ const primaryNav = [
 ];
 
 async function render(path, canonical, [label, summary], article = false) {
-  const title = canonical === '/' ? label : label + ' · 申椿 Sencium';
+  const title = article ? `${label} · 申椿` : label;
   const url = 'https://sencium.org' + canonical;
   const fallback = `<main class="sr-only"><h1>${escape(label)}</h1><p>${escape(summary)}</p><nav>${primaryNav
     .map(([href, text]) => `<a href="${escape(href)}">${escape(text)}</a>`)

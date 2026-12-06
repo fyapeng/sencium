@@ -9,8 +9,8 @@ export function setPageMeta(path: string, article?: { title: string; summary: st
     (pages as Record<string, string[]>)[canonical] ??
     (canonical.startsWith('/blogs/') ? pages['/blogs'] : pages['/']);
   const title = article
-    ? article.title + ' · 申椿 Sencium'
-    : meta[0] + (meta === pages['/'] ? '' : ' · 申椿 Sencium');
+    ? `${article.title} · 申椿`
+    : meta[0];
   const description = article?.summary ?? meta[1];
   const url = 'https://sencium.org' + canonical;
   document.title = title;
