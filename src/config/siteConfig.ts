@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   domain: 'sencium.org',
   wechatName: '申椿',
   wechatId: 'sencium',
-  contactEmail: '',
+  contactEmail: 'contact@sencium.org',
   turnstileSiteKey:
     (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_TURNSTILE_SITE_KEY ||
     '0x4AAAAAAGh6MYH-PBnnSiT1',

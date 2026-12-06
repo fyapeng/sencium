@@ -205,21 +205,40 @@ export default {
     let emailSent = 0;
     let emailNote = '';
     if (env.EMAIL && env.FEEDBACK_TO_EMAIL) {
-      try {
-        const replyTo = looksLikeEmail(item.contact) ? item.contact.trim() : undefined;
+      const replyTo = looksLikeEmail(item.contact) ? item.contact.trim() : undefined;
+      const sendTo = async (recipient: string) => {
         await env.EMAIL.send({
           from: { email: env.FEEDBACK_FROM_EMAIL, name: '申椿 Sencium' },
-          to: env.FEEDBACK_TO_EMAIL,
+          to: recipient,
           ...(replyTo ? { replyTo } : {}),
           subject: `[申椿 · ${item.topicLabel}] ${item.pageRef}`,
           text: buildEmailText(item, referenceId),
           html: buildEmailHtml(item, referenceId),
         });
+      };
+
+      try {
+        await sendTo(env.FEEDBACK_TO_EMAIL);
         emailSent = 1;
-        emailNote = 'sent';
-      } catch (err) {
-        emailNote = (err instanceof Error ? err.message : String(err)).slice(0, 240);
-        console.error(JSON.stringify({ event: 'feedback_email_failed', referenceId, error: emailNote }));
+        emailNote = 'sent:primary';
+      } catch (primaryErr) {
+        const primaryMsg = primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
+        console.error(
+          JSON.stringify({ event: 'feedback_email_primary_failed', referenceId, error: primaryMsg }),
+        );
+        if (env.FEEDBACK_FALLBACK_EMAIL && env.FEEDBACK_FALLBACK_EMAIL !== env.FEEDBACK_TO_EMAIL) {
+          try {
+            await sendTo(env.FEEDBACK_FALLBACK_EMAIL);
+            emailSent = 1;
+            emailNote = 'sent:fallback';
+          } catch (fallbackErr) {
+            const fallbackMsg =
+              fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr);
+            emailNote = `${primaryMsg} | fallback: ${fallbackMsg}`.slice(0, 240);
+          }
+        } else {
+          emailNote = primaryMsg.slice(0, 240);
+        }
       }
 
       await env.DB.prepare(

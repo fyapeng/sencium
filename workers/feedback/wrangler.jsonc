@@ -9,7 +9,8 @@
     { "pattern": "www.sencium.org/api/feedback", "zone_name": "sencium.org" }
   ],
   "vars": {
-    "FEEDBACK_TO_EMAIL": "i@fyapeng.com",
+    "FEEDBACK_TO_EMAIL": "contact@sencium.org",
+    "FEEDBACK_FALLBACK_EMAIL": "i@fyapeng.com",
     "FEEDBACK_FROM_EMAIL": "feedback@sencium.org",
     "TURNSTILE_HOSTNAMES": "sencium.org,www.sencium.org"
   },
