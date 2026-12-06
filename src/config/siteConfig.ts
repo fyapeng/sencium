@@ -5,6 +5,9 @@ export const SITE_CONFIG = {
   wechatName: '申椿',
   wechatId: 'sencium',
   contactEmail: '',
+  turnstileSiteKey:
+    (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_TURNSTILE_SITE_KEY ||
+    '0x4AAAAAAGh6MYH-PBnnSiT1',
 
   currentIssue: {
     season: '冬季选篇',

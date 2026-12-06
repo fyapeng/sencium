@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Mail, MessageSquare, QrCode, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { AlertCircle, Check, Copy, Mail, MessageSquare, QrCode, Send, ShieldCheck, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { SITE_CONFIG } from '../config/siteConfig';
+import { FEEDBACK_TOPICS, type FeedbackTopic } from '../server/feedbackCore';
 
 interface FeedbackModalProps {
   open: boolean;
@@ -9,23 +10,74 @@ interface FeedbackModalProps {
   onOpenWechat: () => void;
 }
 
-const FEEDBACK_TYPES = [
-  { id: 'errata', label: '教材与随笔勘误' },
-  { id: 'product', label: '诊疗手册与工具建议' },
-  { id: 'academic', label: '研究合作与交流' },
-] as const;
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        container: HTMLElement,
+        options: {
+          sitekey: string;
+          action?: string;
+          theme?: 'light' | 'dark' | 'auto';
+          appearance?: 'always' | 'execute' | 'interaction-only';
+          callback?: (token: string) => void;
+          'expired-callback'?: () => void;
+          'error-callback'?: () => void;
+        },
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId?: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_TEST_SITEKEY = '1x00000000000000000000AA';
+const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProps) {
-  const [topic, setTopic] = useState<string>('errata');
+  const [topic, setTopic] = useState<FeedbackTopic>('errata');
   const [pageRef, setPageRef] = useState('');
   const [content, setContent] = useState('');
+  const [contact, setContact] = useState('');
+  const [website, setWebsite] = useState('');
+  const [contentTouched, setContentTouched] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [receipt, setReceipt] = useState<{
+    referenceId: string;
+    topicLabel: string;
+    mode?: string;
+  } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileUnavailable, setTurnstileUnavailable] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
   const [copiedWechat, setCopiedWechat] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
+  const openedAtRef = useRef<number>(Date.now());
+  const contentRef = useRef<HTMLTextAreaElement>(null);
+  const turnstileBoxRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
+  const pageInputId = useId();
+  const contentInputId = useId();
+  const contentErrorId = useId();
+  const contactInputId = useId();
+  const honeypotId = useId();
+
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const activeSiteKey = SITE_CONFIG.turnstileSiteKey || (isLocalHost ? TURNSTILE_TEST_SITEKEY : '');
+
   useEffect(() => {
     if (!open) return;
-    setPageRef(window.location.pathname);
+    openedAtRef.current = Date.now();
+    setPageRef(window.location.pathname + window.location.hash);
+    setSubmitError('');
+    setReceipt(null);
+    setContentTouched(false);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -33,9 +85,145 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  useEffect(() => {
+    if (!open || receipt || !activeSiteKey) return;
+    let cancelled = false;
+
+    const mountWidget = () => {
+      if (cancelled || !turnstileBoxRef.current || !window.turnstile) return;
+      if (widgetIdRef.current) {
+        try {
+          window.turnstile.remove(widgetIdRef.current);
+        } catch {
+          // ignore
+        }
+        widgetIdRef.current = null;
+      }
+      widgetIdRef.current = window.turnstile.render(turnstileBoxRef.current, {
+        sitekey: activeSiteKey,
+        action: 'feedback',
+        theme: 'light',
+        appearance: 'interaction-only',
+        callback: (token) => {
+          if (!cancelled) setTurnstileToken(token);
+        },
+        'expired-callback': () => {
+          if (!cancelled) setTurnstileToken('');
+        },
+        'error-callback': () => {
+          if (!cancelled) {
+            setTurnstileToken('');
+            setTurnstileUnavailable(true);
+          }
+        },
+      });
+    };
+
+    if (window.turnstile) {
+      mountWidget();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(
+        `script[src="${TURNSTILE_SCRIPT_SRC}"]`,
+      );
+      if (!script) {
+        script = document.createElement('script');
+        script.src = TURNSTILE_SCRIPT_SRC;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      const onLoad = () => mountWidget();
+      const onError = () => {
+        if (!cancelled) setTurnstileUnavailable(true);
+      };
+      script.addEventListener('load', onLoad, { once: true });
+      script.addEventListener('error', onError, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      if (widgetIdRef.current && window.turnstile) {
+        try {
+          window.turnstile.remove(widgetIdRef.current);
+        } catch {
+          // ignore
+        }
+        widgetIdRef.current = null;
+      }
+    };
+  }, [open, receipt, activeSiteKey]);
+
+  const trimmedContent = content.trim();
+  const contentError =
+    contentTouched && trimmedContent.length < 4 ? '请至少填写 4 个字的说明或建议。' : '';
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setContentTouched(true);
+    setSubmitError('');
+
+    if (trimmedContent.length < 4) {
+      contentRef.current?.focus();
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic,
+          pageRef: pageRef.trim() || '/',
+          content: trimmedContent,
+          contact: contact.trim(),
+          website,
+          elapsedMs: Date.now() - openedAtRef.current,
+          cfTurnstileResponse: turnstileToken || (turnstileUnavailable && isLocalHost ? 'LOCAL-PREVIEW' : ''),
+        }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        referenceId?: string;
+        mode?: string;
+      };
+
+      if (!response.ok || !payload.ok) {
+        setSubmitError(payload.error || '发送未能成功，你也可以复制文本后通过公众号发送。');
+        if (widgetIdRef.current && window.turnstile) {
+          window.turnstile.reset(widgetIdRef.current);
+          setTurnstileToken('');
+        }
+        return;
+      }
+
+      const topicLabel = FEEDBACK_TOPICS.find((t) => t.id === topic)?.label ?? '反馈';
+      setReceipt({
+        referenceId: payload.referenceId || 'FB-RECEIVED',
+        topicLabel,
+        mode: payload.mode,
+      });
+      setContent('');
+      setContentTouched(false);
+    } catch {
+      setSubmitError('网络连接失败，请稍后重试或复制文本通过公众号发送。');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleTextareaKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      e.currentTarget.form?.requestSubmit();
+    }
+  };
+
   const handleCopyFormatted = () => {
-    const label = FEEDBACK_TYPES.find((t) => t.id === topic)?.label ?? '反馈';
-    const text = `【申椿 Sencium · ${label}】\n涉及页面：${pageRef || '/'}\n具体说明：${content.trim() || '（请补充详情）'}`;
+    const label = FEEDBACK_TOPICS.find((t) => t.id === topic)?.label ?? '反馈';
+    const text = `【申椿 Sencium · ${label}】\n涉及页面：${pageRef || '/'}\n具体说明：${trimmedContent || '（请补充详情）'}${contact.trim() ? `\n回信方式：${contact.trim()}` : ''}`;
     navigator.clipboard?.writeText(text).catch(() => {});
     setCopiedFeedback(true);
     setTimeout(() => setCopiedFeedback(false), 2000);
@@ -64,7 +252,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0B0F14]/50 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0B0F14]/50 flex items-center justify-center p-4"
         >
           <motion.div
             role="dialog"
@@ -73,18 +261,18 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 8 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl bg-[#FAF9F5] text-[#141413] border border-[#141413]/15 shadow-2xl overflow-hidden"
+            className="w-full max-w-xl rounded-2xl bg-[#FAF9F5] text-[#141413] border border-[#141413]/15 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
           >
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-6 sm:p-8 space-y-5">
               <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141413]/10">
                 <div>
                   <h2 id="feedback-modal-title" className="font-editorial text-[24px] font-bold">
                     联系与反馈
                   </h2>
                   <p className="text-[13.5px] text-[#575652] mt-1">
-                    欢迎提交教材勘误、词条补充或研究交流建议。
+                    欢迎直接提交教材勘误、词条补充或研究交流建议。
                   </p>
                 </div>
                 <button
@@ -99,14 +287,17 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
 
               {/* Contact Channels */}
               <div className={`grid grid-cols-1 ${hasEmail ? 'sm:grid-cols-2' : ''} gap-3.5`}>
-                <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-1">
+                <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
                     <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652]">
                       <QrCode className="w-3.5 h-3.5 text-[#C96442]" />
                       <span>微信公众号</span>
                     </div>
-                    <div className="font-editorial text-[16px] font-bold">
-                      {SITE_CONFIG.wechatName} · <span className="font-mono-tab text-[14px] font-normal">{SITE_CONFIG.wechatId}</span>
+                    <div className="font-editorial text-[15.5px] font-bold">
+                      {SITE_CONFIG.wechatName} ·{' '}
+                      <span className="font-mono-tab text-[13.5px] font-normal">
+                        {SITE_CONFIG.wechatId}
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -132,17 +323,17 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                 </div>
 
                 {hasEmail && (
-                  <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-4 flex flex-col justify-between gap-3">
-                    <div className="space-y-1">
+                  <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col justify-between gap-2.5">
+                    <div className="space-y-0.5">
                       <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652]">
                         <Mail className="w-3.5 h-3.5 text-[#C96442]" />
                         <span>电子邮箱</span>
                       </div>
-                      <div className="font-mono-tab text-[14px] font-semibold text-[#141413] break-all">
+                      <div className="font-mono-tab text-[13.5px] font-semibold text-[#141413] break-all">
                         {SITE_CONFIG.contactEmail}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 pt-1">
+                    <div className="flex items-center gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.contactEmail}`}
                         className="px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium"
@@ -161,59 +352,230 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                 )}
               </div>
 
-              {/* Structured Feedback Composer */}
-              <div className="space-y-3 pt-1">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#141413]">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#C96442]" />
-                    填写反馈便签
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {FEEDBACK_TYPES.map((t) => (
+              {receipt ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-xl bg-[#EEF3ED] border border-[#2D6A4F]/25 p-5 space-y-3"
+                >
+                  <div className="flex items-center gap-2 text-[#1B4332] font-editorial text-[19px] font-bold">
+                    <Check className="w-5 h-5" />
+                    <span>反馈已收到</span>
+                  </div>
+                  <p className="text-[13.5px] text-[#2D4A3A] leading-relaxed">
+                    已归档为「{receipt.topicLabel}」（编号{' '}
+                    <span className="font-mono-tab font-semibold">{receipt.referenceId}</span>
+                    ）。感谢你的勘误或建议，若留有回信方式将在阅后回复。
+                  </p>
+                  <div className="flex items-center gap-3 pt-1">
                     <button
-                      key={t.id}
                       type="button"
-                      onClick={() => setTopic(t.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors cursor-pointer ${
-                        topic === t.id
-                          ? 'bg-[#141413] text-[#FAF9F5]'
-                          : 'bg-[#F0EFEA] text-[#575652] hover:text-[#141413]'
-                      }`}
+                      onClick={() => {
+                        setReceipt(null);
+                        openedAtRef.current = Date.now();
+                      }}
+                      className="px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F5] text-[12.5px] font-medium cursor-pointer hover:opacity-88"
                     >
-                      {t.label}
+                      再写一条
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="px-4 py-2 rounded-full border border-[#141413]/20 text-[12.5px] font-medium cursor-pointer hover:bg-black/5"
+                    >
+                      关闭
+                    </button>
+                  </div>
                 </div>
+              ) : (
+                <form
+                  method="POST"
+                  action="/api/feedback"
+                  noValidate
+                  onSubmit={handleSubmit}
+                  className="space-y-4 pt-1"
+                >
+                  <fieldset className="space-y-2 border-0 p-0 m-0">
+                    <legend className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#141413]">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#C96442]" />
+                      <span>反馈类别</span>
+                    </legend>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {FEEDBACK_TOPICS.map((t) => {
+                        const checked = topic === t.id;
+                        return (
+                          <label
+                            key={t.id}
+                            className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors cursor-pointer select-none ${
+                              checked
+                                ? 'bg-[#141413] text-[#FAF9F5]'
+                                : 'bg-[#F0EFEA] text-[#575652] hover:text-[#141413]'
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="topic"
+                              value={t.id}
+                              checked={checked}
+                              onChange={() => setTopic(t.id)}
+                              className="sr-only"
+                            />
+                            {t.label}
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
 
-                <input
-                  type="text"
-                  value={pageRef}
-                  onChange={(e) => setPageRef(e.target.value)}
-                  placeholder="涉及的文章或章节"
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#F0EFEA] border border-[#141413]/10 text-[13.5px] focus:outline-none focus:border-[#141413]/35"
-                />
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor={pageInputId}
+                      className="block text-[12.5px] font-medium text-[#575652]"
+                    >
+                      涉及页面或章节
+                    </label>
+                    <input
+                      id={pageInputId}
+                      name="pageRef"
+                      type="text"
+                      maxLength={240}
+                      value={pageRef}
+                      onChange={(e) => setPageRef(e.target.value)}
+                      placeholder="例如：/blogs 或《结构估计导论》第 14 章"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F0EFEA] border border-[#141413]/12 text-[14px] focus:outline-none focus:border-[#141413]/45"
+                    />
+                  </div>
 
-                <textarea
-                  rows={3}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  placeholder="简要写下你的勘误、建议或想交流的问题..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F0EFEA] border border-[#141413]/10 text-[13.5px] leading-relaxed focus:outline-none focus:border-[#141413]/35 resize-none"
-                />
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor={contentInputId}
+                      className="block text-[12.5px] font-medium text-[#575652]"
+                    >
+                      具体说明 <span aria-hidden="true" className="text-[#C96442]">*</span>
+                    </label>
+                    <textarea
+                      ref={contentRef}
+                      id={contentInputId}
+                      name="content"
+                      required
+                      minLength={4}
+                      maxLength={3000}
+                      rows={4}
+                      value={content}
+                      aria-invalid={contentError ? 'true' : 'false'}
+                      aria-describedby={contentError ? contentErrorId : undefined}
+                      onBlur={() => setContentTouched(true)}
+                      onChange={(e) => {
+                        setContent(e.target.value);
+                        if (submitError) setSubmitError('');
+                      }}
+                      onKeyDown={handleTextareaKeyDown}
+                      placeholder="请简明描述发现的勘误、功能建议或交流事项（至少 4 个字，Ctrl+Enter 可发送）"
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F0EFEA] border text-[14px] leading-relaxed focus:outline-none resize-y ${
+                        contentError
+                          ? 'border-[#B42318] focus:border-[#B42318]'
+                          : 'border-[#141413]/12 focus:border-[#141413]/45'
+                      }`}
+                    />
+                    {contentError && (
+                      <p
+                        id={contentErrorId}
+                        role="alert"
+                        className="flex items-center gap-1.5 text-[12.5px] text-[#B42318]"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{contentError}</span>
+                      </p>
+                    )}
+                  </div>
 
-                <div className="flex items-center justify-end gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleCopyFormatted}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium hover:opacity-88 transition-opacity cursor-pointer"
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor={contactInputId}
+                      className="block text-[12.5px] font-medium text-[#575652]"
+                    >
+                      回信方式（选填）
+                    </label>
+                    <input
+                      id={contactInputId}
+                      name="contact"
+                      type="text"
+                      maxLength={160}
+                      autoComplete="email"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      value={contact}
+                      onChange={(e) => setContact(e.target.value)}
+                      placeholder="邮箱或微信号，仅在需要回复时使用"
+                      className="w-full px-3.5 py-2 rounded-xl bg-[#F0EFEA] border border-[#141413]/12 text-[14px] focus:outline-none focus:border-[#141413]/45"
+                    />
+                  </div>
+
+                  {/* Honeypot field hidden from human visitors & assistive tech */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-[9999px] w-px h-px overflow-hidden"
                   >
-                    {copiedFeedback ? <Check className="w-3.5 h-3.5 text-[#A7D7B8]" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedFeedback ? '已复制，可发送至公众号' : '复制反馈内容'}</span>
-                  </button>
-                </div>
-              </div>
+                    <label htmlFor={honeypotId}>Website</label>
+                    <input
+                      id={honeypotId}
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
+
+                  {activeSiteKey && (
+                    <div className="space-y-1.5">
+                      <div ref={turnstileBoxRef} className="min-h-[2px]" />
+                      <div className="flex items-center gap-1.5 text-[11.5px] text-[#7A7872]">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#575652] shrink-0" />
+                        <span>
+                          已启用无感反垃圾校验（Turnstile + 频次保护）
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl bg-[#FEF3F2] border border-[#FECDCA] px-3.5 py-2.5 text-[13px] text-[#B42318] flex items-start gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={handleCopyFormatted}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#141413]/20 text-[12.5px] font-medium text-[#575652] hover:text-[#141413] hover:bg-black/5 transition-colors cursor-pointer"
+                    >
+                      {copiedFeedback ? (
+                        <Check className="w-3.5 h-3.5 text-[#2D6A4F]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span>{copiedFeedback ? '已复制文本' : '仅复制文本'}</span>
+                    </button>
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium hover:opacity-88 disabled:opacity-55 transition-opacity cursor-pointer"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>{submitting ? '正在发送...' : '发送反馈'}</span>
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </motion.div>
         </motion.div>
