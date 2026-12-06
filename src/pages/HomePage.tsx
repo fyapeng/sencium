@@ -99,6 +99,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
               <img
                 src={issue.cover}
                 alt={issue.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
             </Link>
@@ -170,6 +172,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
               <img
                 src="/images/life-bing.jpg"
                 alt="诊疗手册"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-85"
               />
               <div
@@ -242,6 +246,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                       <img
                         src={activeHall.image}
                         alt={activeHall.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -322,7 +328,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
           <div className="rounded-3xl bg-[#161B22] border border-white/10 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
               <h3 className="font-editorial text-[26px] sm:text-[32px] font-bold">
-                申椿学堂 · Sencium Open Courseware
+                申椿学堂 · Sencium OpenCourseWare
               </h3>
               <p className="text-[15px] leading-[1.82] text-[#B8B4AA] max-w-2xl">
                 整理《结构估计导论》与《最优运输理论》完整讲义文本，支持在线分章阅读与配套 Python、Julia 代码对照。
@@ -344,6 +350,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 <img
                   src="/assets/structural-cover.webp"
                   alt="结构估计导论"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block"
                 />
               </div>
@@ -351,6 +359,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 <img
                   src="/assets/transport-set.webp"
                   alt="最优运输理论"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block"
                 />
               </div>
@@ -477,6 +487,8 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
               <img
                 src="/images/about-study.jpg"
                 alt="申椿书桌"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

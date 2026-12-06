@@ -80,7 +80,7 @@ export const SENLIFE_PRODUCTS: SubProductItem[] = [
 export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '申椿学堂',
-    nameEn: 'Sencium Open Courseware',
+    nameEn: 'Sencium OpenCourseWare',
     desc: '以完整教材文本为主干，收录《结构估计导论》与《最优运输理论》，附交互阅读与配套代码。',
     href: SITE_CONFIG.urls.ocw,
     external: true,

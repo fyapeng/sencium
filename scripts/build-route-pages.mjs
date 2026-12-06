@@ -14,7 +14,7 @@ const primaryNav = [
   ['/econ', '经济学研究 · Sencium Economics'],
   ['/blogs', '随笔 · Blogs'],
   ['/about', '关于 · About Sencium'],
-  ['https://ocw.sencium.org/', '申椿学堂 · Sencium Open Courseware'],
+  ['https://ocw.sencium.org/', '申椿学堂 · Sencium OpenCourseWare'],
   ['https://med.sencium.org/', '申椿诊疗手册 · Sencium Medical Manual'],
 ];
 

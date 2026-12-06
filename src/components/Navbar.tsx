@@ -42,10 +42,17 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
   const [activeCurtain, setActiveCurtain] = useState<CurtainKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => {
+      const next = window.scrollY > 10;
+      if (scrolledRef.current !== next) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -112,13 +119,11 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
             isOpen ? 'rotate-180 opacity-100 text-[#C96442]' : ''
           }`}
         />
-        {(isOpen || isCurrent) && (
-          <motion.span
-            layoutId="navbar-active-indicator"
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#C96442]"
-          />
-        )}
+        <span
+          className={`pointer-events-none absolute bottom-0 left-3.5 right-3.5 h-[2px] origin-center bg-[#C96442] transition-[transform,opacity] duration-150 ${
+            isOpen || isCurrent ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+          }`}
+        />
       </Link>
     );
   };
@@ -130,12 +135,12 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
     <>
       <header
         onMouseLeave={scheduleClose}
-        className={`sticky top-0 z-40 transition-colors duration-200 ${
+        className={`sticky top-0 z-40 bg-[#FAF9F5] transition-colors duration-150 ${
           activeCurtain
-            ? 'bg-[#FAF9F5] border-b border-[#141413]/8'
+            ? 'border-b border-[#141413]/8'
             : scrolled
-            ? 'bg-[#FAF9F5]/95 backdrop-blur-md border-b border-[#141413]/10'
-            : 'bg-[#FAF9F5]/92 backdrop-blur-md border-b border-[#141413]/[0.06]'
+            ? 'border-b border-[#141413]/10'
+            : 'border-b border-[#141413]/[0.06]'
         } text-[#141413]`}
       >
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
@@ -225,13 +230,13 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
           {activeCurtain && (
             <motion.div
               key={activeCurtain}
-              initial={{ opacity: 0, y: -6 }}
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -3 }}
+              transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
-              className="hidden lg:block absolute left-0 right-0 top-full bg-[#FAF9F5] border-b border-[#141413]/12 shadow-[0_28px_64px_rgba(14,16,19,0.12)] z-50"
+              className="hidden lg:block absolute left-0 right-0 top-full bg-[#FAF9F5] border-b border-[#141413]/12 shadow-[0_24px_48px_rgba(14,16,19,0.10)] will-change-transform z-50"
             >
               <div className="max-w-[1360px] mx-auto px-8 py-12">
                 {/* 1. 岁年春秋 Curtain — 3 Clean Columns */}
@@ -634,17 +639,17 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
         </AnimatePresence>
       </header>
 
-      {/* Blurred Dimmed Backdrop when Curtain Mega-Menu is Open */}
+      {/* Dimmed Backdrop when Curtain Mega-Menu is Open */}
       <AnimatePresence>
         {activeCurtain && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.15 }}
             onClick={closeImmediately}
             aria-hidden="true"
-            className="hidden lg:block fixed inset-0 top-[72px] z-30 bg-[#0B0F14]/25 backdrop-blur-[5px]"
+            className="hidden lg:block fixed inset-0 top-[72px] z-30 bg-[#0B0F14]/32"
           />
         )}
       </AnimatePresence>

@@ -145,13 +145,13 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
     const reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
 
     const gl = canvas.getContext('webgl', {
       alpha: false,
-      antialias: true,
+      antialias: false,
       depth: false,
       stencil: false,
+      powerPreference: 'low-power',
       preserveDrawingBuffer: false,
     });
     if (!gl) return;
@@ -194,10 +194,22 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
     let imgWidth = 1920;
     let imgHeight = 1080;
     let rafId = 0;
+    let isInView = true;
+
+    // Cache container page-space bounds to avoid getBoundingClientRect() on pointermove
+    let docLeft = 0;
+    let docTop = 0;
+    let rectW = 0;
+    let rectH = 0;
 
     const syncSize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      docLeft = rect.left + window.scrollX;
+      docTop = rect.top + window.scrollY;
+      rectW = rect.width;
+      rectH = rect.height;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.round(rect.width * dpr));
       const h = Math.max(1, Math.round(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -208,7 +220,7 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
 
     const resizeObs = new ResizeObserver(syncSize);
     resizeObs.observe(container);
-    window.addEventListener('resize', syncSize);
+    window.addEventListener('resize', syncSize, { passive: true });
     syncSize();
 
     // Pointer inertia tracking relative to Hero container
@@ -219,24 +231,95 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
     let mouseStrength = 0;
 
     const handlePointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      if (
-        rect.width <= 0 ||
-        rect.height <= 0 ||
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      ) {
+      if (!isInView || reducedMotion || rectW <= 0 || rectH <= 0) return;
+      const localX = e.pageX - docLeft;
+      const localY = e.pageY - docTop;
+      if (localX < 0 || localX > rectW || localY < 0 || localY > rectH) {
         return;
       }
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = 1.0 - (e.clientY - rect.top) / rect.height;
-      targetMx = nx;
-      targetMy = ny;
+      targetMx = localX / rectW;
+      targetMy = 1.0 - localY / rectH;
       mouseStrength = Math.min(1, mouseStrength + 0.55);
     };
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
+
+    const startTime = performance.now();
+    let prevTs = startTime;
+
+    const drawFrame = (now: number) => {
+      if (!textureLoaded) return;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(program);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+      gl.enableVertexAttribArray(aPosition);
+      gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.uniform1i(uTexture, 0);
+      gl.uniform2f(uResolution, canvas.width, canvas.height);
+      gl.uniform2f(uImageSize, imgWidth, imgHeight);
+      gl.uniform1f(uTime, reducedMotion ? 0 : (now - startTime) / 1000);
+      gl.uniform2f(uMouse, curMx, curMy);
+      gl.uniform1f(uMouseStrength, reducedMotion ? 0 : mouseStrength);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const renderFrame = (now: number) => {
+      if (disposed || !isInView || document.hidden || reducedMotion) {
+        rafId = 0;
+        return;
+      }
+      const dt = Math.min(0.05, (now - prevTs) / 1000);
+      prevTs = now;
+
+      curMx += (targetMx - curMx) * 0.06;
+      curMy += (targetMy - curMy) * 0.06;
+      mouseStrength = Math.max(0, mouseStrength - dt * 0.85);
+
+      drawFrame(now);
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const startLoop = () => {
+      if (disposed || rafId || !textureLoaded || !isInView || document.hidden || reducedMotion) {
+        return;
+      }
+      prevTs = performance.now();
+      rafId = requestAnimationFrame(renderFrame);
+    };
+
+    const visObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInView = Boolean(entry?.isIntersecting);
+        if (isInView) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: '80px' }
+    );
+    visObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isInView) {
+        startLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -253,50 +336,17 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       textureLoaded = true;
+      drawFrame(performance.now());
       setShaderReady(true);
+      startLoop();
     };
     img.src = src;
 
-    const startTime = performance.now();
-    let prevTs = startTime;
-
-    const renderFrame = (now: number) => {
-      if (disposed) return;
-      const dt = Math.min(0.05, (now - prevTs) / 1000);
-      prevTs = now;
-
-      curMx += (targetMx - curMx) * 0.06;
-      curMy += (targetMy - curMy) * 0.06;
-      mouseStrength = Math.max(0, mouseStrength - dt * 0.85);
-
-      if (textureLoaded) {
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.useProgram(program);
-
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
-        gl.enableVertexAttribArray(aPosition);
-        gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
-
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.uniform1i(uTexture, 0);
-        gl.uniform2f(uResolution, canvas.width, canvas.height);
-        gl.uniform2f(uImageSize, imgWidth, imgHeight);
-        gl.uniform1f(uTime, (now - startTime) / 1000);
-        gl.uniform2f(uMouse, curMx, curMy);
-        gl.uniform1f(uMouseStrength, mouseStrength);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
-
-      rafId = requestAnimationFrame(renderFrame);
-    };
-
-    rafId = requestAnimationFrame(renderFrame);
-
     return () => {
       disposed = true;
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      visObserver.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       resizeObs.disconnect();
       window.removeEventListener('resize', syncSize);
       window.removeEventListener('pointermove', handlePointerMove);
@@ -313,6 +363,8 @@ export function ChunBreezeCanvas({ src, alt, className = '' }: ChunBreezeCanvasP
       <img
         src={src}
         alt={alt}
+        fetchPriority="high"
+        decoding="async"
         className="w-full h-full object-cover opacity-65 saturate-[0.76] contrast-[1.06]"
       />
       <canvas
