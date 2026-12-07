@@ -287,24 +287,28 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
 
               {/* Contact Channels */}
               <div className={`grid grid-cols-1 ${hasEmail ? 'sm:grid-cols-2' : ''} gap-3.5`}>
-                <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652]">
-                      <QrCode className="w-3.5 h-3.5 text-[#C96442]" />
+                <div
+                  className={`rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col justify-between gap-2.5 ${
+                    hasEmail ? '' : 'sm:flex-row sm:items-center sm:gap-3'
+                  }`}
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652] whitespace-nowrap">
+                      <QrCode className="w-3.5 h-3.5 text-[#C96442] shrink-0" />
                       <span>微信公众号</span>
                     </div>
-                    <div className="font-editorial text-[15.5px] font-bold">
+                    <div className="font-editorial text-[15px] font-bold leading-snug">
                       {SITE_CONFIG.wechatName} ·{' '}
                       <span className="font-mono-tab text-[13.5px] font-normal">
                         {SITE_CONFIG.wechatId}
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={handleCopyWechat}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium cursor-pointer hover:opacity-88"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium whitespace-nowrap cursor-pointer hover:opacity-88 transition-opacity"
                     >
                       {copiedWechat ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedWechat ? '已复制' : '复制微信号'}</span>
@@ -315,7 +319,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                         onClose();
                         onOpenWechat();
                       }}
-                      className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium hover:bg-black/5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium whitespace-nowrap hover:bg-black/5 transition-colors cursor-pointer"
                     >
                       二维码
                     </button>
@@ -324,26 +328,26 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
 
                 {hasEmail && (
                   <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col justify-between gap-2.5">
-                    <div className="space-y-0.5">
-                      <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652]">
-                        <Mail className="w-3.5 h-3.5 text-[#C96442]" />
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652] whitespace-nowrap">
+                        <Mail className="w-3.5 h-3.5 text-[#C96442] shrink-0" />
                         <span>电子邮箱</span>
                       </div>
-                      <div className="font-mono-tab text-[13.5px] font-semibold text-[#141413] break-all">
+                      <div className="font-mono-tab text-[13.5px] font-semibold leading-snug text-[#141413] break-all">
                         {SITE_CONFIG.contactEmail}
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.contactEmail}`}
-                        className="px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium"
+                        className="px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium whitespace-nowrap hover:opacity-88 transition-opacity"
                       >
                         发送邮件
                       </a>
                       <button
                         type="button"
                         onClick={handleCopyEmail}
-                        className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium cursor-pointer"
+                        className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium whitespace-nowrap hover:bg-black/5 transition-colors cursor-pointer"
                       >
                         {copiedEmail ? '已复制' : '复制'}
                       </button>
