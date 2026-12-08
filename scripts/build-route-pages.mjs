@@ -72,19 +72,30 @@ await writeFile(
     '\n</urlset>\n',
 );
 
+const safeCdata = (html) => String(html).replace(/\]\]>/g, ']]]]><![CDATA[>');
+
 const rssItems = articles
   .slice(0, 25)
   .map((a) => {
     const link = 'https://sencium.org/blogs/' + encodeURIComponent(a.slug);
     const pubDate = a.date ? new Date(a.date + 'T00:00:00Z').toUTCString() : new Date().toUTCString();
+    const category = a.category || '随笔';
+    const summary = a.summary || '';
+    const plainDesc = [category, a.date, summary].filter(Boolean).join(' · ');
+    const htmlBody = [
+      `<p><strong>${escape(category)}</strong>${a.date ? `｜${escape(a.date)}` : ''}｜文 / 申椿</p>`,
+      summary ? `<p>${escape(summary)}</p>` : '',
+      `<p><a href="${escape(link)}">阅读原文 →</a></p>`,
+    ].join('');
     return [
       '    <item>',
       '      <title>' + escape(a.title) + '</title>',
       '      <link>' + escape(link) + '</link>',
-      '      <guid>' + escape(link) + '</guid>',
+      '      <guid isPermaLink="true">' + escape(link) + '</guid>',
       '      <pubDate>' + escape(pubDate) + '</pubDate>',
-      '      <category>' + escape(a.category || '随笔') + '</category>',
-      '      <description>' + escape(a.summary || '') + '</description>',
+      '      <category>' + escape(category) + '</category>',
+      '      <description>' + escape(plainDesc) + '</description>',
+      '      <content:encoded><![CDATA[' + safeCdata(htmlBody) + ']]></content:encoded>',
       '    </item>',
     ].join('\n');
   })
@@ -92,12 +103,13 @@ const rssItems = articles
 
 const rssXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<rss version="2.0">',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
   '  <channel>',
   '    <title>申椿 Sencium · 随笔</title>',
   '    <link>https://sencium.org/blogs</link>',
-  '    <description>围绕生活季刊与现代经济学展开的公共写作归档。</description>',
+  '    <description>自由生长，认真求知，热爱生活。申椿研究长文、论文精读与阅读随笔归档。</description>',
   '    <language>zh-cn</language>',
+  '    <atom:link href="https://sencium.org/rss.xml" rel="self" type="application/rss+xml" />',
   rssItems,
   '  </channel>',
   '</rss>',

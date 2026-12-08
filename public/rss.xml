@@ -1,209 +1,235 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>申椿 Sencium · 随笔</title>
     <link>https://sencium.org/blogs</link>
-    <description>围绕生活季刊与现代经济学展开的公共写作归档。</description>
+    <description>自由生长，认真求知，热爱生活。申椿研究长文、论文精读与阅读随笔归档。</description>
     <language>zh-cn</language>
+    <atom:link href="https://sencium.org/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>ASSA 2027 健康经济学核心论文导览（56 篇）</title>
       <link>https://sencium.org/blogs/2026-12-01-assa-2027-healthecon-56-papers</link>
-      <guid>https://sencium.org/blogs/2026-12-01-assa-2027-healthecon-56-papers</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-12-01-assa-2027-healthecon-56-papers</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>整理自 ASSA 2027 Preliminary Program（2026 年 12 月 1 日官网快照），聚焦医疗服务、医保支付、医药、供给方行为与医疗 AI 等核心健康经济学论文，共收录 56 篇（已剔除 3 篇法务经济学医疗估值论文，并依官网页面补……</description>
+      <description>论文精读 · 2026-12-01 · 整理自 ASSA 2027 Preliminary Program（2026 年 12 月 1 日官网快照），聚焦医疗服务、医保支付、医药、供给方行为与医疗 AI 等核心健康经济学论文，共收录 56 篇（已剔除 3 篇法务经济学医疗估值论文，并依官网页面补……</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-12-01｜文 / 申椿</p><p>整理自 ASSA 2027 Preliminary Program（2026 年 12 月 1 日官网快照），聚焦医疗服务、医保支付、医药、供给方行为与医疗 AI 等核心健康经济学论文，共收录 56 篇（已剔除 3 篇法务经济学医疗估值论文，并依官网页面补……</p><p><a href="https://sencium.org/blogs/2026-12-01-assa-2027-healthecon-56-papers">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>如此健康三十年：健康经济学的发展</title>
       <link>https://sencium.org/blogs/2026-11-29-health-economics-thirty-years</link>
-      <guid>https://sencium.org/blogs/2026-11-29-health-economics-thirty-years</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-11-29-health-economics-thirty-years</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
       <category>如此健康三十年</category>
-      <description>以两版《健康经济学手册》及近十五年顶刊研究为坐标，沿“现实制度问题 × 实证识别演进”双线梳理不确定性、健康资本、医生决策、市场设计以及中国医改与医疗 AI 前沿。</description>
+      <description>如此健康三十年 · 2026-11-29 · 以两版《健康经济学手册》及近十五年顶刊研究为坐标，沿“现实制度问题 × 实证识别演进”双线梳理不确定性、健康资本、医生决策、市场设计以及中国医改与医疗 AI 前沿。</description>
+      <content:encoded><![CDATA[<p><strong>如此健康三十年</strong>｜2026-11-29｜文 / 申椿</p><p>以两版《健康经济学手册》及近十五年顶刊研究为坐标，沿“现实制度问题 × 实证识别演进”双线梳理不确定性、健康资本、医生决策、市场设计以及中国医改与医疗 AI 前沿。</p><p><a href="https://sencium.org/blogs/2026-11-29-health-economics-thirty-years">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>如此健康三十年 · 序章：健康经济学研究些什么？</title>
       <link>https://sencium.org/blogs/2026-11-28-what-is-health-economics-intro</link>
-      <guid>https://sencium.org/blogs/2026-11-28-what-is-health-economics-intro</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-11-28-what-is-health-economics-intro</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
       <category>如此健康三十年</category>
-      <description>在诊室里，决定一个人能不能好起来的，往往不只是化验单和手术刀。当医学回答完“这种病该怎么治”，紧接着的便是另一串同样棘手的问题：谁来付钱、医生为什么这样开药、新药值不值得研发、人为什么在健康这件事上屡屡算不清账。</description>
+      <description>如此健康三十年 · 2026-11-28 · 在诊室里，决定一个人能不能好起来的，往往不只是化验单和手术刀。当医学回答完“这种病该怎么治”，紧接着的便是另一串同样棘手的问题：谁来付钱、医生为什么这样开药、新药值不值得研发、人为什么在健康这件事上屡屡算不清账。</description>
+      <content:encoded><![CDATA[<p><strong>如此健康三十年</strong>｜2026-11-28｜文 / 申椿</p><p>在诊室里，决定一个人能不能好起来的，往往不只是化验单和手术刀。当医学回答完“这种病该怎么治”，紧接着的便是另一串同样棘手的问题：谁来付钱、医生为什么这样开药、新药值不值得研发、人为什么在健康这件事上屡屡算不清账。</p><p><a href="https://sencium.org/blogs/2026-11-28-what-is-health-economics-intro">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>罗纳德·H. 科斯（1991）：生产的制度结构</title>
       <link>https://sencium.org/blogs/2026-11-20-coase-1991-institutional-structure</link>
-      <guid>https://sencium.org/blogs/2026-11-20-coase-1991-institutional-structure</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-11-20-coase-1991-institutional-structure</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>科斯在这场演讲中沿着《企业的性质》和《社会成本问题》两篇文章，追溯自己如何从这个疑问走到交易成本，又为什么把注意力转向真实世界中的合同、产权和组织。</description>
+      <description>理解现代经济学 · 2026-11-20 · 科斯在这场演讲中沿着《企业的性质》和《社会成本问题》两篇文章，追溯自己如何从这个疑问走到交易成本，又为什么把注意力转向真实世界中的合同、产权和组织。</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-11-20｜文 / 申椿</p><p>科斯在这场演讲中沿着《企业的性质》和《社会成本问题》两篇文章，追溯自己如何从这个疑问走到交易成本，又为什么把注意力转向真实世界中的合同、产权和组织。</p><p><a href="https://sencium.org/blogs/2026-11-20-coase-1991-institutional-structure">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>2026 诺贝尔经济学奖：宏观经济稳定的微观基础</title>
       <link>https://sencium.org/blogs/2026-10-12-nobel-2026-microfoundations</link>
-      <guid>https://sencium.org/blogs/2026-10-12-nobel-2026-microfoundations</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-10-12-nobel-2026-microfoundations</guid>
       <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>北京时间2026年10月12日17时45分，瑞典皇家科学院宣布，将2026年瑞典央行纪念阿尔弗雷德·诺贝尔经济科学奖授予斯坦福大学罗伯特·E·霍尔（Robert E. Hall）与哥伦比亚大学迈克尔·伍德福德（Michael Woodford），奖金120……</description>
+      <description>理解现代经济学 · 2026-10-12 · 北京时间2026年10月12日17时45分，瑞典皇家科学院宣布，将2026年瑞典央行纪念阿尔弗雷德·诺贝尔经济科学奖授予斯坦福大学罗伯特·E·霍尔（Robert E. Hall）与哥伦比亚大学迈克尔·伍德福德（Michael Woodford），奖金120……</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-10-12｜文 / 申椿</p><p>北京时间2026年10月12日17时45分，瑞典皇家科学院宣布，将2026年瑞典央行纪念阿尔弗雷德·诺贝尔经济科学奖授予斯坦福大学罗伯特·E·霍尔（Robert E. Hall）与哥伦比亚大学迈克尔·伍德福德（Michael Woodford），奖金120……</p><p><a href="https://sencium.org/blogs/2026-10-12-nobel-2026-microfoundations">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>保罗·萨缪尔森（1938）：不依赖“效用”概念的消费者选择理论</title>
       <link>https://sencium.org/blogs/2026-09-21-samuelson-1938-revealed-preference</link>
-      <guid>https://sencium.org/blogs/2026-09-21-samuelson-1938-revealed-preference</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-09-21-samuelson-1938-revealed-preference</guid>
       <pubDate>Mon, 21 Sep 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>这是保罗·萨缪尔森（Paul Anthony Samuelson）1938年发表的一篇消费者理论论文，也是后来“显示偏好”（revealed preference，亦译“揭示偏好”）研究的早期奠基文献。</description>
+      <description>理解现代经济学 · 2026-09-21 · 这是保罗·萨缪尔森（Paul Anthony Samuelson）1938年发表的一篇消费者理论论文，也是后来“显示偏好”（revealed preference，亦译“揭示偏好”）研究的早期奠基文献。</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-09-21｜文 / 申椿</p><p>这是保罗·萨缪尔森（Paul Anthony Samuelson）1938年发表的一篇消费者理论论文，也是后来“显示偏好”（revealed preference，亦译“揭示偏好”）研究的早期奠基文献。</p><p><a href="https://sencium.org/blogs/2026-09-21-samuelson-1938-revealed-preference">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>罗纳德·科斯（1937）：企业的性质</title>
       <link>https://sencium.org/blogs/2026-09-17-coase-1937-nature-of-firm</link>
-      <guid>https://sencium.org/blogs/2026-09-17-coase-1937-nature-of-firm</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-09-17-coase-1937-nature-of-firm</guid>
       <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>这是罗纳德·科斯（Ronald Harry Coase）1937年发表的《企业的性质》。他从经济理论与日常经验之间的一个差别出发：理论通常用价格变化解释资源如何配置，企业内部却有大量活动由指令安排。工人从一个部门调往另一个部门，并不需要每次重新议价；</description>
+      <description>理解现代经济学 · 2026-09-17 · 这是罗纳德·科斯（Ronald Harry Coase）1937年发表的《企业的性质》。他从经济理论与日常经验之间的一个差别出发：理论通常用价格变化解释资源如何配置，企业内部却有大量活动由指令安排。工人从一个部门调往另一个部门，并不需要每次重新议价；</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-09-17｜文 / 申椿</p><p>这是罗纳德·科斯（Ronald Harry Coase）1937年发表的《企业的性质》。他从经济理论与日常经验之间的一个差别出发：理论通常用价格变化解释资源如何配置，企业内部却有大量活动由指令安排。工人从一个部门调往另一个部门，并不需要每次重新议价；</p><p><a href="https://sencium.org/blogs/2026-09-17-coase-1937-nature-of-firm">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>凯恩斯（1936）：就业、利息和货币通论</title>
       <link>https://sencium.org/blogs/2026-09-16-keynes-general-theory</link>
-      <guid>https://sencium.org/blogs/2026-09-16-keynes-general-theory</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-09-16-keynes-general-theory</guid>
       <pubDate>Wed, 16 Sep 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>这是凯恩斯（John Maynard Keynes）在《就业、利息和货币通论》出版后，为回应批评、澄清基本思想而写的一篇独立论文。</description>
+      <description>理解现代经济学 · 2026-09-16 · 这是凯恩斯（John Maynard Keynes）在《就业、利息和货币通论》出版后，为回应批评、澄清基本思想而写的一篇独立论文。</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-09-16｜文 / 申椿</p><p>这是凯恩斯（John Maynard Keynes）在《就业、利息和货币通论》出版后，为回应批评、澄清基本思想而写的一篇独立论文。</p><p><a href="https://sencium.org/blogs/2026-09-16-keynes-general-theory">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>计量经济学：测度、识别、估计、推断——从 Science 观鸟文章想到的</title>
       <link>https://sencium.org/blogs/2026-08-24-measurement-identification-inference</link>
-      <guid>https://sencium.org/blogs/2026-08-24-measurement-identification-inference</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-08-24-measurement-identification-inference</guid>
       <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
       <category>实证研究方法</category>
-      <description>2026 年 8 月，Zhang 等人在 Science 发表 China&apos;s Solar Expansion Policy Reduces Bird Diversity。</description>
+      <description>实证研究方法 · 2026-08-24 · 2026 年 8 月，Zhang 等人在 Science 发表 China&apos;s Solar Expansion Policy Reduces Bird Diversity。</description>
+      <content:encoded><![CDATA[<p><strong>实证研究方法</strong>｜2026-08-24｜文 / 申椿</p><p>2026 年 8 月，Zhang 等人在 Science 发表 China&apos;s Solar Expansion Policy Reduces Bird Diversity。</p><p><a href="https://sencium.org/blogs/2026-08-24-measurement-identification-inference">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>AI 时代的经济学研究：测量、估计与推断</title>
       <link>https://sencium.org/blogs/2026-07-31-nber-ai-measurement-inference</link>
-      <guid>https://sencium.org/blogs/2026-07-31-nber-ai-measurement-inference</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-31-nber-ai-measurement-inference</guid>
       <pubDate>Fri, 31 Jul 2026 00:00:00 GMT</pubDate>
       <category>实证研究方法</category>
-      <description>讲座回放见 YouTube 官方直播回放https://www.youtube.com/watch?v=VYzwB6JzYB0，课程议程与讲义见 NBER Methods Lecture 页面https://www.nber.org/conferences……</description>
+      <description>实证研究方法 · 2026-07-31 · 讲座回放见 YouTube 官方直播回放https://www.youtube.com/watch?v=VYzwB6JzYB0，课程议程与讲义见 NBER Methods Lecture 页面https://www.nber.org/conferences……</description>
+      <content:encoded><![CDATA[<p><strong>实证研究方法</strong>｜2026-07-31｜文 / 申椿</p><p>讲座回放见 YouTube 官方直播回放https://www.youtube.com/watch?v=VYzwB6JzYB0，课程议程与讲义见 NBER Methods Lecture 页面https://www.nber.org/conferences……</p><p><a href="https://sencium.org/blogs/2026-07-31-nber-ai-measurement-inference">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>2026 NBER Summer Institute 健康经济学专题综述</title>
       <link>https://sencium.org/blogs/2026-07-30-nber-si-health-economics</link>
-      <guid>https://sencium.org/blogs/2026-07-30-nber-si-health-economics</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-30-nber-si-health-economics</guid>
       <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>2026 年 NBER Summer Institute 的“健康经济学”（Economics of Health）专题于 7 月 29—30 日举行，两天各安排九篇论文，共十八篇。</description>
+      <description>论文精读 · 2026-07-30 · 2026 年 NBER Summer Institute 的“健康经济学”（Economics of Health）专题于 7 月 29—30 日举行，两天各安排九篇论文，共十八篇。</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-07-30｜文 / 申椿</p><p>2026 年 NBER Summer Institute 的“健康经济学”（Economics of Health）专题于 7 月 29—30 日举行，两天各安排九篇论文，共十八篇。</p><p><a href="https://sencium.org/blogs/2026-07-30-nber-si-health-economics">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>2026 NBER Summer Institute 产业组织专题综述</title>
       <link>https://sencium.org/blogs/2026-07-25-nber-si-industrial-organization</link>
-      <guid>https://sencium.org/blogs/2026-07-25-nber-si-industrial-organization</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-25-nber-si-industrial-organization</guid>
       <pubDate>Sat, 25 Jul 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>2026 年 NBER Summer Institute 的产业组织（Industrial Organization）专题于 7 月 23—24 日举行，共安排 11 篇论文。7 月 23 日为六篇产业组织专场报告；</description>
+      <description>论文精读 · 2026-07-25 · 2026 年 NBER Summer Institute 的产业组织（Industrial Organization）专题于 7 月 23—24 日举行，共安排 11 篇论文。7 月 23 日为六篇产业组织专场报告；</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-07-25｜文 / 申椿</p><p>2026 年 NBER Summer Institute 的产业组织（Industrial Organization）专题于 7 月 23—24 日举行，共安排 11 篇论文。7 月 23 日为六篇产业组织专场报告；</p><p><a href="https://sencium.org/blogs/2026-07-25-nber-si-industrial-organization">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>2026 NBER Summer Institute 数字经济与 AI 专题综述</title>
       <link>https://sencium.org/blogs/2026-07-24-nber-si-digital-ai</link>
-      <guid>https://sencium.org/blogs/2026-07-24-nber-si-digital-ai</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-24-nber-si-digital-ai</guid>
       <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>2026 年 7 月 22—24 日，NBER Summer Institute 的“数字经济学与人工智能”（Digital Economics and Artificial Intelligence）专题会议在马萨诸塞州剑桥举行。</description>
+      <description>论文精读 · 2026-07-24 · 2026 年 7 月 22—24 日，NBER Summer Institute 的“数字经济学与人工智能”（Digital Economics and Artificial Intelligence）专题会议在马萨诸塞州剑桥举行。</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-07-24｜文 / 申椿</p><p>2026 年 7 月 22—24 日，NBER Summer Institute 的“数字经济学与人工智能”（Digital Economics and Artificial Intelligence）专题会议在马萨诸塞州剑桥举行。</p><p><a href="https://sencium.org/blogs/2026-07-24-nber-si-digital-ai">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>经济学中的最优运输理论</title>
       <link>https://sencium.org/blogs/2026-07-17-optimal-transport-economics</link>
-      <guid>https://sencium.org/blogs/2026-07-17-optimal-transport-economics</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-17-optimal-transport-economics</guid>
       <pubDate>Fri, 17 Jul 2026 00:00:00 GMT</pubDate>
       <category>实证研究方法</category>
-      <description>给定两侧各自的分布，怎样安排它们之间的对应关系？劳动者与企业、患者与医院、居民与城市、消费者与产品，都可以从这个问题开始。</description>
+      <description>实证研究方法 · 2026-07-17 · 给定两侧各自的分布，怎样安排它们之间的对应关系？劳动者与企业、患者与医院、居民与城市、消费者与产品，都可以从这个问题开始。</description>
+      <content:encoded><![CDATA[<p><strong>实证研究方法</strong>｜2026-07-17｜文 / 申椿</p><p>给定两侧各自的分布，怎样安排它们之间的对应关系？劳动者与企业、患者与医院、居民与城市、消费者与产品，都可以从这个问题开始。</p><p><a href="https://sencium.org/blogs/2026-07-17-optimal-transport-economics">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>理解异质性 DID：现代观点</title>
       <link>https://sencium.org/blogs/2026-07-10-heterogeneous-did-modern-view</link>
-      <guid>https://sencium.org/blogs/2026-07-10-heterogeneous-did-modern-view</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-07-10-heterogeneous-did-modern-view</guid>
       <pubDate>Fri, 10 Jul 2026 00:00:00 GMT</pubDate>
       <category>实证研究方法</category>
-      <description>现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。</description>
+      <description>实证研究方法 · 2026-07-10 · 现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。</description>
+      <content:encoded><![CDATA[<p><strong>实证研究方法</strong>｜2026-07-10｜文 / 申椿</p><p>现代 DID 的任务，是先说明要估计什么，再说明哪些比较能够识别它，最后选择实现该参数的估计和推断方法。</p><p><a href="https://sencium.org/blogs/2026-07-10-heterogeneous-did-modern-view">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>AI 的最优医疗责任（Chan, 2026）</title>
       <link>https://sencium.org/blogs/2026-06-16-chan-optimal-medical-liability-for-ai</link>
-      <guid>https://sencium.org/blogs/2026-06-16-chan-optimal-medical-liability-for-ai</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-06-16-chan-optimal-medical-liability-for-ai</guid>
       <pubDate>Tue, 16 Jun 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>| 项目 | 内容 | |---|---| | 论文标题 | Optimal Medical Liability for AI | | 作者 | Alex Chan | | 版本 | NBER Working Paper No. 35321, June 2……</description>
+      <description>论文精读 · 2026-06-16 · | 项目 | 内容 | |---|---| | 论文标题 | Optimal Medical Liability for AI | | 作者 | Alex Chan | | 版本 | NBER Working Paper No. 35321, June 2……</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-06-16｜文 / 申椿</p><p>| 项目 | 内容 | |---|---| | 论文标题 | Optimal Medical Liability for AI | | 作者 | Alex Chan | | 版本 | NBER Working Paper No. 35321, June 2……</p><p><a href="https://sencium.org/blogs/2026-06-16-chan-optimal-medical-liability-for-ai">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>利用 AI 为结构估计提速</title>
       <link>https://sencium.org/blogs/2026-06-04-ai-accelerated-structural-estimation</link>
-      <guid>https://sencium.org/blogs/2026-06-04-ai-accelerated-structural-estimation</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-06-04-ai-accelerated-structural-estimation</guid>
       <pubDate>Thu, 04 Jun 2026 00:00:00 GMT</pubDate>
       <category>实证研究方法</category>
-      <description>我们提出了一种用于求解和估计动态均衡模型的全局方法。该方法将价格视为伪参数，将市场出清视为矩条件，并将估计时间从数天缩短到数分钟。我们的方法利用了 AI 算法、软件和硬件，并具有三个基本组成部分。</description>
+      <description>实证研究方法 · 2026-06-04 · 我们提出了一种用于求解和估计动态均衡模型的全局方法。该方法将价格视为伪参数，将市场出清视为矩条件，并将估计时间从数天缩短到数分钟。我们的方法利用了 AI 算法、软件和硬件，并具有三个基本组成部分。</description>
+      <content:encoded><![CDATA[<p><strong>实证研究方法</strong>｜2026-06-04｜文 / 申椿</p><p>我们提出了一种用于求解和估计动态均衡模型的全局方法。该方法将价格视为伪参数，将市场出清视为矩条件，并将估计时间从数天缩短到数分钟。我们的方法利用了 AI 算法、软件和硬件，并具有三个基本组成部分。</p><p><a href="https://sencium.org/blogs/2026-06-04-ai-accelerated-structural-estimation">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>不完全信息下的消费者搜索与偏好识别</title>
       <link>https://sencium.org/blogs/2026-05-24-discrete-choice-robust-search</link>
-      <guid>https://sencium.org/blogs/2026-05-24-discrete-choice-robust-search</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-05-24-discrete-choice-robust-search</guid>
       <pubDate>Sun, 24 May 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>这篇文章给出一组充分条件，说明即使消费者并不完全知道产品属性，仅凭选择数据也可以识别消费者偏好。其方法可用于检验完全信息假设，预测消费者在获得更多信息后会如何选择，并在消费者信息不完全时进行福利分析。</description>
+      <description>论文精读 · 2026-05-24 · 这篇文章给出一组充分条件，说明即使消费者并不完全知道产品属性，仅凭选择数据也可以识别消费者偏好。其方法可用于检验完全信息假设，预测消费者在获得更多信息后会如何选择，并在消费者信息不完全时进行福利分析。</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-05-24｜文 / 申椿</p><p>这篇文章给出一组充分条件，说明即使消费者并不完全知道产品属性，仅凭选择数据也可以识别消费者偏好。其方法可用于检验完全信息假设，预测消费者在获得更多信息后会如何选择，并在消费者信息不完全时进行福利分析。</p><p><a href="https://sencium.org/blogs/2026-05-24-discrete-choice-robust-search">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>医疗健康领域的 AI 应用</title>
       <link>https://sencium.org/blogs/2026-05-13-ai-in-healthcare-nber</link>
-      <guid>https://sencium.org/blogs/2026-05-13-ai-in-healthcare-nber</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-05-13-ai-in-healthcare-nber</guid>
       <pubDate>Wed, 13 May 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>Applications of Artificial Intelligence in Healthcare</description>
+      <description>论文精读 · 2026-05-13 · Applications of Artificial Intelligence in Healthcare</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-05-13｜文 / 申椿</p><p>Applications of Artificial Intelligence in Healthcare</p><p><a href="https://sencium.org/blogs/2026-05-13-ai-in-healthcare-nber">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>动态再分配机制设计：全科医生分配的经验证据（Huitfeldt 等）</title>
       <link>https://sencium.org/blogs/2026-05-13-huitfeldt-dynamic-reassignment</link>
-      <guid>https://sencium.org/blogs/2026-05-13-huitfeldt-dynamic-reassignment</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-05-13-huitfeldt-dynamic-reassignment</guid>
       <pubDate>Wed, 13 May 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>论文标题：Designing Dynamic Reassignment Mechanisms: Evidence from GP Allocation</description>
+      <description>论文精读 · 2026-05-13 · 论文标题：Designing Dynamic Reassignment Mechanisms: Evidence from GP Allocation</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-05-13｜文 / 申椿</p><p>论文标题：Designing Dynamic Reassignment Mechanisms: Evidence from GP Allocation</p><p><a href="https://sencium.org/blogs/2026-05-13-huitfeldt-dynamic-reassignment">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>当医生成为“说服者”：医保、激励与过度治疗</title>
       <link>https://sencium.org/blogs/2026-05-12-physicians-as-persuaders</link>
-      <guid>https://sencium.org/blogs/2026-05-12-physicians-as-persuaders</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-05-12-physicians-as-persuaders</guid>
       <pubDate>Tue, 12 May 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>这篇文章研究的是一个非常典型、也非常敏感的医疗经济学问题：当医生比患者掌握更多信息，同时又能从某些治疗方案中获得更高收入时，治疗选择会如何被改变？</description>
+      <description>论文精读 · 2026-05-12 · 这篇文章研究的是一个非常典型、也非常敏感的医疗经济学问题：当医生比患者掌握更多信息，同时又能从某些治疗方案中获得更高收入时，治疗选择会如何被改变？</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-05-12｜文 / 申椿</p><p>这篇文章研究的是一个非常典型、也非常敏感的医疗经济学问题：当医生比患者掌握更多信息，同时又能从某些治疗方案中获得更高收入时，治疗选择会如何被改变？</p><p><a href="https://sencium.org/blogs/2026-05-12-physicians-as-persuaders">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>道德风险，还是行为风险？</title>
       <link>https://sencium.org/blogs/2026-04-06-moral-vs-behavioral-hazard</link>
-      <guid>https://sencium.org/blogs/2026-04-06-moral-vs-behavioral-hazard</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-04-06-moral-vs-behavioral-hazard</guid>
       <pubDate>Mon, 06 Apr 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>标准道德风险模型的一个基本含义是：由于共付额（copay）低于成本，人们会过度使用低价值的医疗服务。在这些模型中，仅凭需求曲线就可以做出福利判断——大量实证研究正是依赖于这一事实。</description>
+      <description>论文精读 · 2026-04-06 · 标准道德风险模型的一个基本含义是：由于共付额（copay）低于成本，人们会过度使用低价值的医疗服务。在这些模型中，仅凭需求曲线就可以做出福利判断——大量实证研究正是依赖于这一事实。</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-04-06｜文 / 申椿</p><p>标准道德风险模型的一个基本含义是：由于共付额（copay）低于成本，人们会过度使用低价值的医疗服务。在这些模型中，仅凭需求曲线就可以做出福利判断——大量实证研究正是依赖于这一事实。</p><p><a href="https://sencium.org/blogs/2026-04-06-moral-vs-behavioral-hazard">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>急诊科医生和执业护士的生产率差异</title>
       <link>https://sencium.org/blogs/2026-04-04-ed-physicians-vs-np</link>
-      <guid>https://sencium.org/blogs/2026-04-04-ed-physicians-vs-np</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-04-04-ed-physicians-vs-np</guid>
       <pubDate>Sat, 04 Apr 2026 00:00:00 GMT</pubDate>
       <category>论文精读</category>
-      <description>David Chan (VA / UC Berkeley / NBER)</description>
+      <description>论文精读 · 2026-04-04 · David Chan (VA / UC Berkeley / NBER)</description>
+      <content:encoded><![CDATA[<p><strong>论文精读</strong>｜2026-04-04｜文 / 申椿</p><p>David Chan (VA / UC Berkeley / NBER)</p><p><a href="https://sencium.org/blogs/2026-04-04-ed-physicians-vs-np">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>经济学科史：从克拉克奖到诺贝尔经济学奖</title>
       <link>https://sencium.org/blogs/2026-04-02-clark-to-nobel-history</link>
-      <guid>https://sencium.org/blogs/2026-04-02-clark-to-nobel-history</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-04-02-clark-to-nobel-history</guid>
       <pubDate>Thu, 02 Apr 2026 00:00:00 GMT</pubDate>
       <category>理解现代经济学</category>
-      <description>诺贝尔经济学奖自1969年设立以来已颁发57届、授予99位学者，克拉克奖自1947年以来已授予47位40岁以下的经济学家。对两份完整的获奖记录进行了整理和交叉比对，有几个发现值得记录：</description>
+      <description>理解现代经济学 · 2026-04-02 · 诺贝尔经济学奖自1969年设立以来已颁发57届、授予99位学者，克拉克奖自1947年以来已授予47位40岁以下的经济学家。对两份完整的获奖记录进行了整理和交叉比对，有几个发现值得记录：</description>
+      <content:encoded><![CDATA[<p><strong>理解现代经济学</strong>｜2026-04-02｜文 / 申椿</p><p>诺贝尔经济学奖自1969年设立以来已颁发57届、授予99位学者，克拉克奖自1947年以来已授予47位40岁以下的经济学家。对两份完整的获奖记录进行了整理和交叉比对，有几个发现值得记录：</p><p><a href="https://sencium.org/blogs/2026-04-02-clark-to-nobel-history">阅读原文 →</a></p>]]></content:encoded>
     </item>
     <item>
       <title>鲁迅：娜拉走后怎样</title>
       <link>https://sencium.org/blogs/2026-03-28-luxun-after-nora-leaves</link>
-      <guid>https://sencium.org/blogs/2026-03-28-luxun-after-nora-leaves</guid>
+      <guid isPermaLink="true">https://sencium.org/blogs/2026-03-28-luxun-after-nora-leaves</guid>
       <pubDate>Sat, 28 Mar 2026 00:00:00 GMT</pubDate>
       <category>随想与书影</category>
-      <description>《娜（nuó）拉走后怎样》是鲁迅先生于一九二三年十二月二十六日在北京女子高等师范学校文艺会上的一篇演讲稿。后来收入他的杂文集《坟》。</description>
+      <description>随想与书影 · 2026-03-28 · 《娜（nuó）拉走后怎样》是鲁迅先生于一九二三年十二月二十六日在北京女子高等师范学校文艺会上的一篇演讲稿。后来收入他的杂文集《坟》。</description>
+      <content:encoded><![CDATA[<p><strong>随想与书影</strong>｜2026-03-28｜文 / 申椿</p><p>《娜（nuó）拉走后怎样》是鲁迅先生于一九二三年十二月二十六日在北京女子高等师范学校文艺会上的一篇演讲稿。后来收入他的杂文集《坟》。</p><p><a href="https://sencium.org/blogs/2026-03-28-luxun-after-nora-leaves">阅读原文 →</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

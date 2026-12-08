@@ -1,4 +1,5 @@
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, ChevronRight, Copy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { IN_PROGRESS_ITEMS, LIFE_RECENT_ISSUES, PROJECT_PRODUCTS, SENECON_PRODUCTS } from '../data/senciumData';
@@ -68,6 +69,18 @@ export function ProgressSection({ standalone = false }: { standalone?: boolean }
 }
 
 export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
+  const [copiedFeed, setCopiedFeed] = useState<'life' | 'blogs' | null>(null);
+
+  const handleCopyFeed = async (key: 'life' | 'blogs', url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedFeed(key);
+      window.setTimeout(() => setCopiedFeed(null), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission is unavailable
+    }
+  };
+
   return (
     <div className="bg-white text-[#1D1D1F]">
       {/* Manifesto & Study Photography */}
@@ -275,6 +288,48 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
               >
                 查看公众号二维码
               </button>
+            </div>
+
+            <div className="pt-5 mt-2 border-t border-black/[0.08] space-y-2.5">
+              <div className="text-[12.5px] font-semibold text-[#1D1D1F]">RSS 订阅</div>
+              {[
+                { key: 'life' as const, label: '生活季刊', url: `${SITE_CONFIG.urls.life}rss.xml` },
+                { key: 'blogs' as const, label: '主站随笔', url: 'https://sencium.org/rss.xml' },
+              ].map((feed) => (
+                <div
+                  key={feed.key}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F5F7] px-4 py-2.5 text-[13px]"
+                >
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <span className="font-medium text-[#1D1D1F] shrink-0">{feed.label}</span>
+                    <a
+                      href={feed.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono-tab text-[#1F4E5F] hover:text-[#163A47] truncate no-underline"
+                    >
+                      {feed.url}
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyFeed(feed.key, feed.url)}
+                    className="press-scale inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-[#1D1D1F] hover:bg-[#EBEBF0] text-[12px] font-medium cursor-pointer shrink-0 transition-colors"
+                  >
+                    {copiedFeed === feed.key ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#1F4E5F]" aria-hidden="true" />
+                        <span>已复制</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#515154]" aria-hidden="true" />
+                        <span>复制</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              ))}
             </div>
           </div>
 

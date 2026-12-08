@@ -91,6 +91,9 @@ export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
               <li>
                 <ExternalLinkItem href={`${SITE_CONFIG.urls.life}sections/economy`} label="经济" />
               </li>
+              <li>
+                <ExternalLinkItem href={`${SITE_CONFIG.urls.life}rss.xml`} label="季刊 RSS" />
+              </li>
             </ul>
           </div>
 
@@ -190,8 +193,14 @@ export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <a href="/rss.xml" className="hover:text-[#1D1D1F] transition-colors font-mono-tab text-[12.5px]">
-                  RSS 订阅
+                <a
+                  href="/rss.xml"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#1D1D1F] transition-colors"
+                >
+                  <span>随笔 RSS</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
                 </a>
               </li>
               {SITE_CONFIG.contactEmail && (
