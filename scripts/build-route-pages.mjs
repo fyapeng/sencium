@@ -10,10 +10,12 @@ const escape = (value) =>
 const urls = [];
 
 const primaryNav = [
-  ['/life', '岁年春秋 · Sencium Life'],
+  ['/life', '申椿生活季刊 · Sencium Life Quarterly'],
   ['/econ', '经济学研究 · Sencium Economics'],
+  ['/projects', '项目 · Sencium Projects'],
   ['/blogs', '随笔 · Blogs'],
   ['/about', '关于 · About Sencium'],
+  ['https://life.sencium.org/', '申椿生活季刊 · life.sencium.org'],
   ['https://ocw.sencium.org/', '申椿学堂 · Sencium OpenCourseWare'],
   ['https://med.sencium.org/', '申椿诊疗手册 · Sencium Medical Manual'],
 ];
@@ -46,7 +48,7 @@ async function render(path, canonical, [label, summary], article = false) {
   if (path === canonical) urls.push(url);
 }
 
-const canonicalRoutes = ['/', '/life', '/econ', '/blogs', '/about', '/progress', '/frontier'];
+const canonicalRoutes = ['/', '/life', '/econ', '/projects', '/blogs', '/about', '/progress', '/frontier'];
 for (const path of canonicalRoutes) {
   if (pages[path]) await render(path, path, pages[path]);
 }
@@ -94,7 +96,7 @@ const rssXml = [
   '  <channel>',
   '    <title>申椿 Sencium · 随笔</title>',
   '    <link>https://sencium.org/blogs</link>',
-  '    <description>围绕岁年春秋与现代经济学展开的公共写作归档。</description>',
+  '    <description>围绕生活季刊与现代经济学展开的公共写作归档。</description>',
   '    <language>zh-cn</language>',
   rssItems,
   '  </channel>',

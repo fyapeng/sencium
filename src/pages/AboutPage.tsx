@@ -1,7 +1,7 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { IN_PROGRESS_ITEMS, SENECON_PRODUCTS, SENLIFE_PRODUCTS } from '../data/senciumData';
+import { IN_PROGRESS_ITEMS, LIFE_RECENT_ISSUES, PROJECT_PRODUCTS, SENECON_PRODUCTS } from '../data/senciumData';
 import { SenciumMark } from '../components/SenciumMark';
 
 interface AboutPageProps {
@@ -12,91 +12,98 @@ interface AboutPageProps {
 export function ProgressSection({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? 'h1' : 'h2';
   return (
-    <section id="in-progress" className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 border-b border-[#141413]/10">
-      <div className="max-w-2xl mb-10 space-y-2">
-        <Heading className="font-editorial text-[32px] font-bold">近期工作</Heading>
-        <p className="text-[15px] leading-[1.75] text-[#575652]">
-          持续增补的课程讲义、学科观察与医学参考内容。
-        </p>
-      </div>
+    <section
+      id="in-progress"
+      className={`bg-white scroll-mt-16 ${standalone ? 'py-20 sm:py-24' : 'py-20 sm:py-24'}`}
+    >
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
+        <div className="max-w-2xl mb-10 space-y-2">
+          <Heading className="font-editorial text-[32px] sm:text-[38px] font-bold tracking-[-0.025em]">
+            近期工作
+          </Heading>
+          <p className="text-[15.5px] leading-[1.75] text-[#515154]">
+            正在持续编撰和增补中的讲义、文献观察与医学参考条目。
+          </p>
+        </div>
 
-      <div className="divide-y divide-[#141413]/10 border-t border-b border-[#141413]/10">
-        {IN_PROGRESS_ITEMS.map((item) => {
-          const inner = (
-            <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-[#F0EFEA]/60 px-3 transition-colors">
-              <div className="md:col-span-2 text-[13px] text-[#C96442] font-medium">
-                {item.stage}
+        <div className="divide-y divide-black/[0.08] border-t border-b border-black/[0.08]">
+          {IN_PROGRESS_ITEMS.map((item) => {
+            const inner = (
+              <div className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-[#F5F5F7]/70 px-3 -mx-3 rounded-xl transition-colors">
+                <div className="md:col-span-2 text-[13px] text-[#1F4E5F] font-semibold">
+                  {item.stage}
+                </div>
+                <div className="md:col-span-2 text-[13px] text-[#6E6E73]">{item.domain}</div>
+                <div className="md:col-span-7 space-y-1">
+                  <h3 className="font-editorial text-[19px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14px] leading-[1.75] text-[#515154]">{item.detail}</p>
+                </div>
+                <div className="hidden md:flex md:col-span-1 justify-end text-[#6E6E73] group-hover:text-[#1F4E5F] transition-colors">
+                  {item.external ? (
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </div>
               </div>
-              <div className="md:col-span-2 text-[13px] text-[#7A7872]">{item.domain}</div>
-              <div className="md:col-span-7 space-y-1">
-                <h3 className="font-editorial text-[19px] font-bold group-hover:text-[#C96442] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] leading-[1.75] text-[#575652]">{item.detail}</p>
-              </div>
-              <div className="md:col-span-1 md:text-right text-[#7A7872] group-hover:text-[#141413]">
-                {item.external ? (
-                  <ArrowUpRight className="w-4 h-4 inline" />
-                ) : (
-                  <ArrowRight className="w-4 h-4 inline" />
-                )}
-              </div>
-            </div>
-          );
+            );
 
-          return item.external ? (
-            <a key={item.id} href={item.href} target="_blank" rel="noreferrer" className="block">
-              {inner}
-            </a>
-          ) : (
-            <Link key={item.id} to={item.href} className="block">
-              {inner}
-            </Link>
-          );
-        })}
+            return item.external ? (
+              <a key={item.id} href={item.href} target="_blank" rel="noreferrer" className="block">
+                {inner}
+              </a>
+            ) : (
+              <Link key={item.id} to={item.href} className="block">
+                {inner}
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
 
 export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
-  const allProducts = [...SENLIFE_PRODUCTS, ...SENECON_PRODUCTS];
-
   return (
-    <div className="bg-[#FAF9F5] text-[#141413]">
+    <div className="bg-white text-[#1D1D1F]">
       {/* Manifesto & Study Photography */}
-      <section id="manifesto" className="max-w-[1320px] mx-auto px-6 sm:px-10 pt-16 pb-20 border-b border-[#141413]/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section id="manifesto" className="max-w-[1320px] mx-auto px-6 sm:px-10 pt-20 pb-20 sm:pt-24 sm:pb-24 scroll-mt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3">
-              <SenciumMark className="h-9 w-9 text-[#141413]" />
-              <span className="font-display-en text-[16px] italic text-[#C96442]">
-                About Sencium
+              <SenciumMark className="h-8 w-8 text-[#1D1D1F]" />
+              <span className="font-display-en text-[18px] italic text-[#1F4E5F]">
+                Sencium
               </span>
             </div>
 
-            <h1 className="font-editorial text-[28px] sm:text-[36px] [text-wrap:balance] font-bold leading-[1.2] tracking-[-0.02em]">
+            <h1 className="font-editorial text-[30px] sm:text-[40px] [text-wrap:balance] font-bold leading-[1.18] tracking-[-0.025em]">
               椿，一种生长迅速而无用的树木。
             </h1>
 
-            <div className="space-y-4 text-[16px] leading-[1.85] text-[#575652]">
+            <div className="space-y-4 text-[16px] leading-[1.85] text-[#515154]">
               <p>
-                申椿（Sencium）是一个面向青年学者与当代思考者的独立研究与知识组织。在求学与人生的早春，旺盛的生命力与自由的好奇心先于一切功利衡量——先去广泛地看、自由地想、迅速地成长，并始终保有对生活的热爱。
+                申椿（Sencium）面向青年学者与认真阅读的普通读者，是一个独立的研究与写作组织。在求学和人生的早春，旺盛的好奇心应当走在功利计算前面：先广泛地看、自由地想，迅速生长，同时守住对具体生活的热爱。
               </p>
               <p>
-                面对治学与世事的起伏，申椿秉持陶渊明式的平和与定力：「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」凡值得完成之事，全神贯注、竭尽全力；而后从容收笔，将余下的交给时间。
+                面对治学与世事的起伏，我们信奉陶渊明式的定力：「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」凡值得完成的事，全神贯注做到力所能及的最好；做完从容收笔，把余下的交给时间。
               </p>
               <p>
-                围绕「岁年春秋（SenLife）」与「经济学研究（SenEcon）」两条脉络，我们一方面提供开放课程、实证工具与健康经济学文献观察，一方面以医学参考、传统历术与跨学科读本照见具体的人间日常。
+                工作沿「申椿生活季刊」、「经济学研究」与「实用项目」三条线展开：既围绕科技、社会、经济、文化与日常出版季度深度读本，也维护开放课程讲义、计量方法、健康经济学文献观察，以及临床诊疗参考、数术与物理工具。
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl overflow-hidden border border-[#141413]/10 aspect-[16/10]">
+            <div className="rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] aspect-[16/10] bg-[#F5F5F7]">
               <img
                 src="/images/about-study.jpg"
                 alt="申椿书桌"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -104,38 +111,42 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Four Core Values */}
-      <section className="bg-[#F0EFEA] py-20 border-b border-[#141413]/10">
+      {/* Four Core Values — Open Editorial Columns on Cool Neutral Band */}
+      <section className="bg-[#F5F5F7] py-20 sm:py-24">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
           <div className="max-w-xl mb-12 space-y-2">
-            <h2 className="font-editorial text-[32px] font-bold">申椿的四个精神刻度</h2>
+            <h2 className="font-editorial text-[32px] sm:text-[36px] font-bold tracking-[-0.025em]">
+              申椿的四个精神刻度
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-black/[0.08]">
             {[
               {
                 title: '如椿生长',
-                desc: '让好奇心走在功利标尺之前，把年轻的岁月留给自由而丰沛的生长。',
+                desc: '让好奇心走在功利标尺之前，把早年的精力留给自由而丰沛的生长。',
               },
               {
                 title: '尽心而后释怀',
-                desc: '「应尽便须尽，无复独多虑。」对作品倾尽全力，对结果坦然放手。',
+                desc: '「应尽便须尽，无复独多虑。」对作品倾尽全力，做完以后坦然交由时间。',
               },
               {
                 title: '纵浪大化',
-                desc: '「纵浪大化中，不喜亦不惧。」在顺逆与喧嚣中保持温和而沉静的定力。',
+                desc: '「纵浪大化中，不喜亦不惧。」在顺逆与喧嚣里维持温和而安静的定力。',
               },
               {
                 title: '以理解赴生活',
-                desc: '严谨的学术训练与对具体人间日常的热爱，从不彼此冲突。',
+                desc: '严格的学术训练与对日常生活的关切并不冲突，它们互相照亮。',
               },
             ].map((v) => (
               <div
                 key={v.title}
-                className="rounded-2xl bg-[#FAF9F5] border border-[#141413]/10 p-7 space-y-3"
+                className="py-6 sm:py-4 lg:px-8 first:lg:pl-0 last:lg:pr-0 space-y-3"
               >
-                <h3 className="font-editorial text-[22px] font-bold">{v.title}</h3>
-                <p className="text-[14px] leading-[1.78] text-[#575652]">{v.desc}</p>
+                <h3 className="font-editorial text-[22px] font-bold tracking-[-0.015em] text-[#1D1D1F]">
+                  {v.title}
+                </h3>
+                <p className="text-[14.5px] leading-[1.8] text-[#515154]">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -145,66 +156,95 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
       {/* In Progress */}
       <ProgressSection />
 
-      {/* Product Index */}
-      <section id="ecosystem" className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 border-b border-[#141413]/10">
-        <div className="mb-10 space-y-2">
-          <h2 className="font-editorial text-[32px] font-bold">产品索引</h2>
-          <p className="text-[15px] text-[#575652]">
-            岁年春秋与经济学研究旗下的全部独立站点与项目入口。
-          </p>
-        </div>
+      {/* Product Index — Clean Grouped White Directories on Cool Neutral Band */}
+      <section id="ecosystem" className="bg-[#F5F5F7] py-20 sm:py-24 scroll-mt-16">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-12">
+          <div className="space-y-2">
+            <h2 className="font-editorial text-[32px] sm:text-[38px] font-bold tracking-[-0.025em]">
+              产品索引
+            </h2>
+            <p className="text-[15.5px] text-[#515154]">
+              按「生活季刊」「项目」与「经济学研究」分列全部公开站点与专栏入口。
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {allProducts.map((p) => {
-            const inner = (
-              <>
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-editorial text-[19px] font-bold group-hover:text-[#C96442] transition-colors">
-                    {p.name}
-                  </h3>
-                  <ArrowUpRight className="w-4 h-4 text-[#7A7872] group-hover:text-[#141413] shrink-0" />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {[
+              {
+                label: '生活季刊',
+                items: LIFE_RECENT_ISSUES.map((iss) => ({
+                  name: `${iss.issueNumber}：${iss.title}`,
+                  desc: iss.subtitle,
+                  href: iss.href,
+                  external: true,
+                })),
+              },
+              { label: '项目', items: PROJECT_PRODUCTS },
+              { label: '经济学研究', items: SENECON_PRODUCTS },
+            ].map((group) => (
+              <div key={group.label} className="space-y-4">
+                <h3 className="font-editorial text-[20px] font-bold text-[#1F4E5F]">
+                  {group.label}
+                </h3>
+                <div className="rounded-2xl bg-white shadow-[0_2px_16px_rgba(0,0,0,0.04)] divide-y divide-black/[0.06] overflow-hidden">
+                  {group.items.map((p) => {
+                    const rowInner = (
+                      <div className="p-6 space-y-1.5 group hover:bg-[#FAFAFC] transition-colors">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-editorial text-[18.5px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
+                            {p.name}
+                          </span>
+                          {p.external ? (
+                            <ArrowUpRight className="w-4 h-4 text-[#6E6E73] group-hover:text-[#1F4E5F] shrink-0" aria-hidden="true" />
+                          ) : (
+                            <ChevronRight className="w-4 h-4 text-[#6E6E73] group-hover:text-[#1F4E5F] shrink-0" aria-hidden="true" />
+                          )}
+                        </div>
+                        <p className="text-[13.5px] leading-[1.72] text-[#515154]">{p.desc}</p>
+                      </div>
+                    );
+
+                    return p.external ? (
+                      <a
+                        key={p.name}
+                        href={p.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block no-underline"
+                      >
+                        {rowInner}
+                      </a>
+                    ) : (
+                      <Link key={p.name} to={p.href} className="block no-underline">
+                        {rowInner}
+                      </Link>
+                    );
+                  })}
                 </div>
-                <p className="text-[13.5px] leading-[1.72] text-[#575652]">{p.desc}</p>
-              </>
-            );
-
-            return p.external ? (
-              <a
-                key={p.name}
-                href={p.href}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 p-6 space-y-2.5 hover:border-[#C96442] transition-colors group"
-              >
-                {inner}
-              </a>
-            ) : (
-              <Link
-                key={p.name}
-                to={p.href}
-                className="rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 p-6 space-y-2.5 hover:border-[#C96442] transition-colors group"
-              >
-                {inner}
-              </Link>
-            );
-          })}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Connect */}
-      <section id="connect" className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section id="connect" className="bg-white py-20 sm:py-24 scroll-mt-16">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="font-editorial text-[32px] font-bold">联系与同行</h2>
-            <p className="text-[15px] leading-[1.8] text-[#575652]">
-              教材勘误、词条纠错、文献荐读与学术交流，欢迎通过微信公众号「申椿」（ID：
-              <span className="font-mono-tab text-[#141413]"> {SITE_CONFIG.wechatId} </span>
-              ）或站内反馈面板联络。
+            <h2 className="font-editorial text-[32px] font-bold tracking-[-0.02em]">联系与同行</h2>
+            <p className="text-[15.5px] leading-[1.8] text-[#515154]">
+              教材勘误、词条纠错、文献荐读或学术交流，可通过微信公众号
+              <span className="whitespace-nowrap">「申椿」</span>（微信号：
+              <span className="font-mono-tab text-[#1D1D1F]">{SITE_CONFIG.wechatId}</span>
+              ）或站内反馈表单联系。
             </p>
             {SITE_CONFIG.contactEmail && (
-              <div className="text-[14px] text-[#575652]">
+              <div className="text-[14px] text-[#515154]">
                 电子邮箱：
-                <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-mono-tab text-[#141413] underline ml-1">
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="font-mono-tab text-[#1F4E5F] underline underline-offset-4 ml-1"
+                >
                   {SITE_CONFIG.contactEmail}
                 </a>
               </div>
@@ -213,14 +253,14 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
               <button
                 type="button"
                 onClick={onOpenFeedback}
-                className="px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] font-medium cursor-pointer hover:opacity-88"
+                className="press-scale px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white font-medium cursor-pointer hover:bg-[#333336] transition-colors"
               >
                 提交反馈
               </button>
               <button
                 type="button"
                 onClick={onOpenWechat}
-                className="px-5 py-2.5 rounded-full border border-[#141413]/20 font-medium cursor-pointer hover:bg-black/5"
+                className="press-scale px-5 py-2.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] font-medium cursor-pointer hover:bg-[#E8E8ED] transition-colors"
               >
                 查看公众号二维码
               </button>
@@ -228,10 +268,12 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl overflow-hidden border border-[#141413]/12 bg-[#0B0F14]">
+            <div className="rounded-2xl overflow-hidden shadow-[0_16px_44px_rgba(0,0,0,0.08)] bg-[#0B0C0E]">
               <img
                 src="/wechat-sencium.png"
                 alt="申椿 Sencium 微信公众号名片"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>

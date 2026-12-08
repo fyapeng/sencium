@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { ChunBreezeCanvas } from '../components/ChunBreezeCanvas';
 import { SITE_CONFIG } from '../config/siteConfig';
-import { LIFE_HALL_CARDS, SENECON_PRODUCTS, SENLIFE_PRODUCTS } from '../data/senciumData';
+import { LIFE_RECENT_ISSUES, PROJECT_PRODUCTS, SENECON_PRODUCTS } from '../data/senciumData';
 import {
   fetchArchiveIndex,
   prefetchArchiveArticle,
@@ -16,7 +16,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ onOpenFeedback }: HomePageProps) {
-  const [activeHallIdx, setActiveHallIdx] = useState(2);
+  const [activeIssueIdx, setActiveIssueIdx] = useState(0);
   const [recentBlogs, setRecentBlogs] = useState<ArchiveIndexItem[]>([]);
 
   useEffect(() => {
@@ -32,11 +32,14 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
   }, []);
 
   const issue = SITE_CONFIG.currentIssue;
+  const selectedSeason = LIFE_RECENT_ISSUES[activeIssueIdx];
+  const medProject = PROJECT_PRODUCTS[0];
+  const utilityProjects = PROJECT_PRODUCTS.slice(1);
 
   return (
-    <div className="bg-[#FAF9F5] text-[#141413]">
-      {/* 1. Hero */}
-      <section className="relative min-h-[80vh] lg:min-h-[calc(92vh-72px)] flex items-end overflow-hidden bg-[#101214]">
+    <div className="bg-white text-[#1D1D1F]">
+      {/* 1. Hero — Obsidian Gallery Canvas */}
+      <section className="relative min-h-[82vh] lg:min-h-[calc(92vh-56px)] flex items-end overflow-hidden bg-[#0B0C0E]">
         <ChunBreezeCanvas
           src="/images/hero-chun-tree.jpg"
           alt="微风中的大椿树影"
@@ -46,256 +49,327 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14,16,19,0.20) 0%, rgba(14,16,19,0.28) 40%, rgba(14,16,19,0.75) 78%, rgba(14,16,19,0.92) 100%)',
+              'linear-gradient(180deg, rgba(11,12,14,0.18) 0%, rgba(11,12,14,0.28) 42%, rgba(11,12,14,0.78) 80%, rgba(11,12,14,0.94) 100%)',
           }}
         />
 
         <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 pb-16 sm:pb-24 pt-28">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
             className="space-y-5"
           >
-            <div className="font-display-en text-[17px] italic text-[#FAF9F5]/80">
+            <div className="font-display-en text-[18px] italic text-white/75">
               Sencium
             </div>
 
-            <h1 className="font-editorial text-[clamp(24px,4vw,52px)] font-bold leading-[1.2] tracking-[-0.015em] text-[#FAF9F5] sm:whitespace-nowrap">
+            <h1 className="font-editorial text-[clamp(26px,4.2vw,54px)] font-bold leading-[1.16] tracking-[-0.025em] text-white sm:whitespace-nowrap [text-wrap:balance]">
               椿，一种生长迅速而无用的树木。
             </h1>
 
-            <p className="text-[15.5px] sm:text-[17px] leading-[1.75] text-[#FAF9F5]/82 max-w-2xl">
-              以现代经济学理解世界运转，于岁年春秋间关切生命与日常。
+            <p className="text-[16px] sm:text-[17.5px] leading-[1.75] text-white/82 max-w-2xl">
+              以现代经济学理解世界运转，以生活季刊关切生命与日常。
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 to={SITE_CONFIG.urls.lifeHub}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FAF9F5] text-[#141413] text-[14px] font-medium hover:bg-[#EAE6DC] transition-colors"
+                className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-[14px] font-medium hover:bg-[#F5F5F7] transition-colors"
               >
-                岁年春秋 <ArrowRight className="w-4 h-4" />
+                <span>生活季刊</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to={SITE_CONFIG.urls.econHub}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/32 text-[#FAF9F5] text-[14px] font-medium hover:bg-white/10 transition-colors"
+                className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/14 backdrop-blur-md border border-white/25 text-white text-[14px] font-medium hover:bg-white/22 transition-colors"
               >
                 经济学研究
+              </Link>
+              <Link
+                to={SITE_CONFIG.urls.projectsHub}
+                className="press-scale inline-flex items-center gap-2 px-5 py-3 rounded-full text-white/85 text-[14px] font-medium hover:text-white transition-colors"
+              >
+                项目
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. Quarterly Cover Feature */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 sm:py-24 border-b border-[#141413]/10">
-        <div className="rounded-3xl bg-[#F0EFEA] border border-[#141413]/10 p-7 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-5">
+      {/* 2. Quarterly Cover Feature — Unboxed Pure White Editorial Spread */}
+      <section className="bg-white py-20 sm:py-28">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-6">
             <Link
               to={`/blogs/${issue.slug}`}
               onMouseEnter={() => prefetchArchiveArticle(issue.slug)}
-              className="block rounded-2xl overflow-hidden border border-[#141413]/12 shadow-lg group aspect-[16/10] bg-[#141413]"
+              className="block rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] group aspect-[1280/544] bg-[#1D1D1F]"
             >
               <img
                 src={issue.cover}
                 alt={issue.title}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                className="w-full h-full object-cover group-hover:scale-[1.025] transition-transform duration-500 ease-out"
               />
             </Link>
           </div>
 
-          <div className="lg:col-span-7 space-y-5">
-            <div className="text-[13px] font-medium text-[#C96442]">
+          <div className="lg:col-span-6 space-y-5">
+            <div className="text-[13px] font-semibold text-[#1F4E5F]">
               {issue.season}
             </div>
 
-            <h2 className="font-editorial text-[26px] sm:text-[36px] font-bold leading-[1.22] tracking-[-0.02em]">
+            <h2 className="font-editorial text-[28px] sm:text-[38px] font-bold leading-[1.2] tracking-[-0.025em] text-[#1D1D1F] [text-wrap:balance]">
               <Link
                 to={`/blogs/${issue.slug}`}
                 onMouseEnter={() => prefetchArchiveArticle(issue.slug)}
-                className="hover:text-[#C96442] transition-colors"
+                className="hover:text-[#1F4E5F] transition-colors"
               >
                 {issue.title}
               </Link>
             </h2>
 
-            <p className="text-[15.5px] leading-[1.85] text-[#575652]">
+            <p className="text-[16px] leading-[1.82] text-[#515154]">
               {issue.subtitle}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            <div className="pt-2 flex flex-wrap items-center gap-5">
               <Link
                 to={`/blogs/${issue.slug}`}
                 onMouseEnter={() => prefetchArchiveArticle(issue.slug)}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13.5px] font-medium hover:opacity-88 transition-opacity"
+                className="press-scale inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[13.5px] font-medium hover:bg-[#333336] transition-colors"
               >
-                阅读全文 <ArrowRight className="w-4 h-4" />
+                <span>阅读全文</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <a
                 href={SITE_CONFIG.urls.healthecon}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#141413]/20 text-[13.5px] font-medium hover:bg-black/5 transition-colors"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4E5F] hover:text-[#163A47] transition-colors"
               >
-                健康经济学观察 <ArrowUpRight className="w-4 h-4" />
+                <span>健康经济学观察</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. SenLife Roadshow Showcase */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 sm:py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-          <div className="space-y-2">
-            <h2 className="font-editorial text-[28px] sm:text-[36px] font-bold tracking-[-0.02em]">
-              岁年春秋
-            </h2>
-            <p className="text-[15px] text-[#575652]">
-              关注诊疗常识、生老病死四季读本、传统数术与日常物理游艺。
-            </p>
+      {/* 3. Life Quarterly Showcase — Full-Bleed Cool Neutral Apple Band */}
+      <section className="bg-[#F5F5F7] py-20 sm:py-28">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <h2 className="font-editorial text-[30px] sm:text-[38px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+                申椿生活季刊
+              </h2>
+              <p className="text-[15.5px] text-[#515154]">
+                慢下来观察科技、社会与日常，留住经得起时间检验的长文。
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link
+                to={SITE_CONFIG.urls.lifeHub}
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#1F4E5F] hover:text-[#163A47] transition-colors"
+              >
+                <span>季刊概览</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={SITE_CONFIG.urls.life}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#1D1D1F] hover:text-[#1F4E5F] transition-colors"
+              >
+                <span>打开生活季刊</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-          <Link
-            to={SITE_CONFIG.urls.lifeHub}
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#575652] hover:text-[#141413] transition-colors"
-          >
-            岁年春秋概览 <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Medical Reference Roadshow Card */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#141413] text-[#FAF9F5] overflow-hidden flex flex-col justify-between">
-            <div className="aspect-[16/10] overflow-hidden relative">
-              <img
-                src="/images/life-bing.jpg"
-                alt="诊疗手册"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover opacity-85"
-              />
+          <div className="rounded-[24px] bg-white shadow-[0_2px_24px_rgba(0,0,0,0.04)] p-7 sm:p-10 space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.06] pb-5">
+              <div className="font-editorial text-[20px] font-bold text-[#1D1D1F]">
+                近期卷号
+              </div>
               <div
-                className="absolute inset-0"
-                style={{
-                  background: 'linear-gradient(180deg, rgba(20,20,19,0.05) 0%, #141413 100%)',
-                }}
-              />
-            </div>
-
-            <div className="p-8 sm:p-10 pt-4 flex flex-col justify-between gap-6 flex-1">
-              <div className="space-y-3">
-                <h3 className="font-editorial text-[26px] sm:text-[30px] font-bold leading-snug">
-                  诊疗手册
-                </h3>
-                <p className="text-[14.5px] leading-[1.82] text-[#FAF9F5]/78">
-                  {SENLIFE_PRODUCTS[0].desc}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/12">
-                <a
-                  href={SITE_CONFIG.urls.med}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FAF9F5] text-[#141413] text-[13px] font-medium hover:bg-[#EAE6DC] transition-colors"
-                >
-                  打开诊疗手册 <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <Link
-                  to={SITE_CONFIG.urls.lifeHub}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/25 text-[13px] text-[#FAF9F5] hover:bg-white/10 transition-colors"
-                >
-                  了解更多
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Four Seasons Reader + Traditional Rules & Billiards Labs */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div className="rounded-3xl bg-[#F0EFEA] border border-[#141413]/10 p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="font-editorial text-[21px] font-bold">
-                  四季读本
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {LIFE_HALL_CARDS.map((h, i) => (
+                role="tablist"
+                aria-label="近期卷号切换"
+                className="inline-flex items-center p-1 rounded-full bg-[#F5F5F7]"
+              >
+                {LIFE_RECENT_ISSUES.map((item, i) => {
+                  const active = activeIssueIdx === i;
+                  return (
                     <button
-                      key={h.key}
+                      key={item.id}
                       type="button"
-                      onClick={() => setActiveHallIdx(i)}
-                      className={`w-9 h-9 rounded-full font-editorial text-[15px] font-bold transition-colors cursor-pointer ${
-                        activeHallIdx === i
-                          ? 'bg-[#141413] text-[#FAF9F5]'
-                          : 'bg-[#FAF9F5] text-[#575652] hover:text-[#141413] border border-[#141413]/10'
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveIssueIdx(i)}
+                      className={`px-4 py-1.5 rounded-full font-editorial text-[14px] font-bold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-white text-[#1D1D1F] shadow-xs'
+                          : 'text-[#6E6E73] hover:text-[#1D1D1F]'
                       }`}
                     >
-                      {h.char}
+                      {item.seasonLabel}
                     </button>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
-
-              {(() => {
-                const activeHall = LIFE_HALL_CARDS[activeHallIdx];
-                return (
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-1">
-                    <div className="sm:col-span-5 rounded-2xl overflow-hidden aspect-[16/11] border border-[#141413]/10">
-                      <img
-                        src={activeHall.image}
-                        alt={activeHall.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="sm:col-span-7 space-y-2.5">
-                      <div className="text-[12.5px] font-medium text-[#C96442]">
-                        {activeHall.name}
-                      </div>
-                      <h4 className="font-editorial text-[21px] font-bold leading-snug">
-                        {activeHall.title}
-                      </h4>
-                      <p className="text-[13.5px] leading-[1.78] text-[#575652]">
-                        {activeHall.subtitle}
-                      </p>
-                      <div className="pt-1">
-                        <a
-                          href={activeHall.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#141413] hover:text-[#C96442] transition-colors"
-                        >
-                          阅读当季选篇 <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })()}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {SENLIFE_PRODUCTS.slice(2).map((lab) => (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5">
+                <a
+                  href={selectedSeason.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block rounded-2xl overflow-hidden aspect-[4/3] bg-[#1D1D1F] group"
+                >
+                  <img
+                    src={selectedSeason.image}
+                    alt={`${selectedSeason.issueNumber} · ${selectedSeason.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  />
+                </a>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-3 text-[13px] font-semibold text-[#1F4E5F]">
+                  <span>{selectedSeason.issueNumber}</span>
+                  <span className="font-mono-tab text-[#6E6E73] font-normal">{selectedSeason.seasonLabel}</span>
+                </div>
+
+                <h3 className="font-editorial text-[28px] sm:text-[34px] font-bold leading-tight tracking-[-0.02em] text-[#1D1D1F]">
+                  {selectedSeason.title}
+                </h3>
+
+                <p className="text-[15px] leading-[1.82] text-[#515154]">
+                  {selectedSeason.subtitle}
+                </p>
+
+                <div className="space-y-1.5 pt-3 border-t border-black/[0.06]">
+                  <div className="text-[12px] font-medium text-[#6E6E73]">封面故事</div>
+                  <div className="font-editorial text-[17px] font-bold text-[#1D1D1F]">
+                    {selectedSeason.coverStoryTitle}
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <a
+                    href={selectedSeason.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="press-scale inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[13.5px] font-medium hover:bg-[#333336] transition-colors"
+                  >
+                    <span>翻阅本期</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Standalone Projects Showcase — Pure White Gallery Band */}
+      <section className="bg-white py-20 sm:py-28">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <h2 className="font-editorial text-[30px] sm:text-[38px] font-bold tracking-[-0.025em] text-[#1D1D1F]">
+                项目
+              </h2>
+              <p className="text-[15.5px] text-[#515154]">
+                临床医学手册与轻量实用工具，打开浏览器即可直接查阅推演。
+              </p>
+            </div>
+            <Link
+              to={SITE_CONFIG.urls.projectsHub}
+              className="inline-flex items-center gap-1 text-[14px] font-medium text-[#1F4E5F] hover:text-[#163A47] transition-colors"
+            >
+              <span>全部项目</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Dark Photographic Feature Card for Medical Manual */}
+            <div className="lg:col-span-5 rounded-[24px] bg-[#111317] text-white overflow-hidden flex flex-col justify-between">
+              <div className="aspect-[16/10] overflow-hidden relative">
+                <img
+                  src="/images/life-bing.jpg"
+                  alt={medProject.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover opacity-88"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: 'linear-gradient(180deg, rgba(17,19,23,0.06) 0%, #111317 100%)',
+                  }}
+                />
+              </div>
+
+              <div className="p-8 sm:p-10 pt-3 flex flex-col justify-between gap-6 flex-1">
+                <div className="space-y-3">
+                  <h3 className="font-editorial text-[26px] sm:text-[30px] font-bold leading-snug tracking-[-0.02em]">
+                    {medProject.name}
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.82] text-white/76">
+                    {medProject.desc}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+                  <a
+                    href={medProject.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="press-scale inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#1D1D1F] text-[13px] font-medium hover:bg-[#F5F5F7] transition-colors"
+                  >
+                    <span>打开诊疗手册</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <Link
+                    to={SITE_CONFIG.urls.projectsHub}
+                    className="inline-flex items-center gap-1 px-4 py-2.5 rounded-full text-[13px] text-white/80 hover:text-white transition-colors"
+                  >
+                    <span>项目概览</span>
+                    <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Clean Utility Projects Stack */}
+            <div className="lg:col-span-7 rounded-[24px] bg-[#F5F5F7] divide-y divide-black/[0.06] overflow-hidden flex flex-col justify-between">
+              {utilityProjects.map((lab) => (
                 <a
                   key={lab.name}
                   href={lab.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 hover:border-[#C96442] p-5 flex flex-col justify-between gap-3 transition-colors no-underline"
+                  className="group p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#EBEBF0]/70 transition-colors no-underline flex-1"
                 >
-                  <div className="space-y-1.5">
-                    <h4 className="font-editorial text-[18px] font-bold text-[#141413] group-hover:text-[#C96442] transition-colors">
+                  <div className="space-y-1.5 max-w-lg">
+                    <h4 className="font-editorial text-[20px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
                       {lab.name}
                     </h4>
-                    <p className="text-[13px] leading-[1.68] text-[#575652]">
+                    <p className="text-[14px] leading-[1.75] text-[#515154]">
                       {lab.desc}
                     </p>
                   </div>
-                  <span className="text-[13px] font-medium text-[#141413] inline-flex items-center gap-1">
-                    {lab.ctaLabel} <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span className="text-[13.5px] font-semibold text-[#1F4E5F] inline-flex items-center gap-1 shrink-0">
+                    <span>{lab.ctaLabel}</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>
                 </a>
               ))}
@@ -304,49 +378,51 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. SenEcon Showcase */}
-      <section className="bg-[#0F1216] text-[#EDECE7] py-20 sm:py-24">
-        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-10">
+      {/* 4. SenEcon Showcase — Obsidian Gallery Band */}
+      <section className="bg-[#0B0C0E] text-white py-20 sm:py-28">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <h2 className="font-editorial text-[28px] sm:text-[36px] font-bold tracking-[-0.02em]">
+              <h2 className="font-editorial text-[30px] sm:text-[38px] font-bold tracking-[-0.025em]">
                 经济学研究
               </h2>
-              <p className="text-[15px] text-[#9E9B93]">
-                课程讲义、文献观察站与研究工具。
+              <p className="text-[15.5px] text-white/65">
+                从研究生讲义到每周工作论文，为严肃研究留出清晰底稿。
               </p>
             </div>
             <Link
               to={SITE_CONFIG.urls.econHub}
-              className="inline-flex items-center gap-1.5 text-[14px] text-[#B8B4AA] hover:text-[#EDECE7] transition-colors"
+              className="inline-flex items-center gap-1 text-[14px] text-[#7CB7C9] hover:text-white transition-colors"
             >
-              经济学研究概览 <ArrowRight className="w-4 h-4" />
+              <span>经济学研究概览</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Highlighted OpenCourseWare Card */}
-          <div className="rounded-3xl bg-[#161B22] border border-white/10 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Highlighted OpenCourseWare Stage */}
+          <div className="rounded-[24px] bg-[#14161A] border border-white/[0.08] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <h3 className="font-editorial text-[26px] sm:text-[32px] font-bold">
-                申椿学堂 · Sencium OpenCourseWare
+              <h3 className="font-editorial text-[28px] sm:text-[34px] font-bold tracking-[-0.02em]">
+                {SENECON_PRODUCTS[0].name}
               </h3>
-              <p className="text-[15px] leading-[1.82] text-[#B8B4AA] max-w-2xl">
-                整理《结构估计导论》与《最优运输理论》完整讲义文本，支持在线分章阅读与配套 Python、Julia 代码对照。
+              <p className="text-[15.5px] leading-[1.82] text-white/75 max-w-2xl">
+                {SENECON_PRODUCTS[0].desc}
               </p>
               <div className="pt-1">
                 <a
                   href={SITE_CONFIG.urls.ocw}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#EDECE7] text-[#0F1216] text-[13.5px] font-medium hover:bg-white transition-colors"
+                  className="press-scale inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-[#1D1D1F] text-[13.5px] font-medium hover:bg-[#F5F5F7] transition-colors"
                 >
-                  进入申椿学堂 <ArrowUpRight className="w-4 h-4" />
+                  <span>{SENECON_PRODUCTS[0].ctaLabel}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-5 grid grid-cols-2 gap-4 items-center">
-              <div className="rounded-xl overflow-hidden border border-white/12 bg-[#08131E] shadow-xl">
+              <div className="rounded-xl overflow-hidden bg-[#08131E]">
                 <img
                   src="/assets/structural-cover.webp"
                   alt="结构估计导论"
@@ -355,9 +431,9 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                   className="w-full h-auto block"
                 />
               </div>
-              <div className="rounded-xl overflow-hidden border border-white/12 bg-[#08131E] shadow-xl">
+              <div className="rounded-xl overflow-hidden bg-[#08131E]">
                 <img
-                  src="/assets/transport-set.webp"
+                  src="/assets/transport-cover.webp"
                   alt="最优运输理论"
                   loading="lazy"
                   decoding="async"
@@ -367,18 +443,18 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
             </div>
           </div>
 
-          {/* 3x2 Product Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Hairline-Divided Dark Editorial Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
             {SENECON_PRODUCTS.slice(1, 7).map((item) => {
               const cardBody = (
-                <div className="space-y-3">
+                <div className="py-6 border-t border-white/[0.10] space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-editorial text-[20px] font-bold text-[#EDECE7] group-hover:text-[#E89578] transition-colors">
+                    <h3 className="font-editorial text-[20px] font-bold text-white group-hover:text-[#7CB7C9] transition-colors">
                       {item.name}
                     </h3>
-                    <ArrowUpRight className="w-4 h-4 text-[#7A7872] group-hover:text-[#EDECE7] shrink-0 transition-colors" />
+                    <ArrowUpRight className="w-4 h-4 text-white/45 group-hover:text-[#7CB7C9] shrink-0 transition-colors" aria-hidden="true" />
                   </div>
-                  <p className="text-[14px] leading-[1.78] text-[#9E9B93]">{item.desc}</p>
+                  <p className="text-[14px] leading-[1.78] text-white/65">{item.desc}</p>
                 </div>
               );
 
@@ -388,7 +464,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group rounded-2xl bg-[#161B22] border border-white/10 hover:border-white/25 p-6 sm:p-7 transition-colors"
+                  className="group block no-underline"
                 >
                   {cardBody}
                 </a>
@@ -396,7 +472,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="group rounded-2xl bg-[#161B22] border border-white/10 hover:border-white/25 p-6 sm:p-7 transition-colors"
+                  className="group block no-underline"
                 >
                   {cardBody}
                 </Link>
@@ -406,84 +482,89 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. Recent Blogs */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 sm:py-24 border-b border-[#141413]/10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div className="space-y-1.5">
-            <h2 className="font-editorial text-[28px] sm:text-[34px] font-bold tracking-[-0.02em]">
-              近期随笔
-            </h2>
-            <p className="text-[15px] text-[#575652]">
-              论文精读、计量方法、思想史笔记与日常随想。
-            </p>
-          </div>
-          <Link
-            to="/blogs"
-            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#575652] hover:text-[#141413]"
-          >
-            全部随笔 <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="divide-y divide-[#141413]/10 border-t border-b border-[#141413]/10">
-          {recentBlogs.map((post) => (
+      {/* 5. Recent Blogs — Pure White Newsroom Index */}
+      <section className="bg-white py-20 sm:py-28 border-b border-black/[0.06]">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="space-y-1.5">
+              <h2 className="font-editorial text-[30px] sm:text-[36px] font-bold tracking-[-0.025em]">
+                近期随笔
+              </h2>
+              <p className="text-[15.5px] text-[#515154]">
+                围绕经济制度、计量方法与读书观影的长文札记，按时间顺次收录。
+              </p>
+            </div>
             <Link
-              key={post.slug}
-              to={`/blogs/${encodeURIComponent(post.slug)}`}
-              onMouseEnter={() => prefetchArchiveArticle(post.slug)}
-              className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#F0EFEA]/70 px-3 transition-colors group"
+              to="/blogs"
+              className="inline-flex items-center gap-1 text-[14px] font-medium text-[#1F4E5F] hover:text-[#163A47] transition-colors"
             >
-              <div className="md:col-span-2 font-mono-tab text-[13px] text-[#7A7872]">
-                {post.date}
-              </div>
-              <div className="md:col-span-2 text-[13px] text-[#C96442] font-medium">
-                {post.category}
-              </div>
-              <div className="md:col-span-6 space-y-1">
-                <div className="font-editorial text-[19px] font-bold group-hover:text-[#C96442] transition-colors">
-                  {post.title}
-                </div>
-                <p className="text-[13.5px] text-[#575652] line-clamp-1">{post.summary}</p>
-              </div>
-              <div className="md:col-span-2 md:text-right text-[13px] text-[#7A7872] group-hover:text-[#141413]">
-                阅读全文 →
-              </div>
+              <span>全部随笔</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-          ))}
+          </div>
+
+          <div className="divide-y divide-black/[0.07] border-t border-b border-black/[0.07]">
+            {recentBlogs.map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blogs/${encodeURIComponent(post.slug)}`}
+                onMouseEnter={() => prefetchArchiveArticle(post.slug)}
+                className="py-6 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-6 items-baseline hover:bg-[#F5F5F7]/70 px-3 -mx-3 rounded-xl transition-colors group"
+              >
+                <div className="md:col-span-2 font-mono-tab text-[13px] text-[#6E6E73]">
+                  {post.date}
+                </div>
+                <div className="md:col-span-2 text-[13px] text-[#1F4E5F] font-medium">
+                  {post.category}
+                </div>
+                <div className="md:col-span-7 space-y-1">
+                  <div className="font-editorial text-[19px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
+                    {post.title}
+                  </div>
+                  <p className="text-[13.5px] text-[#515154] line-clamp-1">{post.summary}</p>
+                </div>
+                <div className="hidden md:flex md:col-span-1 justify-end text-[#6E6E73] group-hover:text-[#1F4E5F] transition-colors">
+                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Closing Invitation */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-20 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      {/* 6. Closing Statement */}
+      <section className="bg-white py-20 sm:py-28">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <h2 className="font-editorial text-[28px] sm:text-[36px] font-bold leading-[1.3] tracking-[-0.02em]">
+            <h2 className="font-editorial text-[28px] sm:text-[38px] font-bold leading-[1.28] tracking-[-0.025em] text-[#1D1D1F]">
               「纵浪大化中，不喜亦不惧。
               <br />
               应尽便须尽，无复独多虑。」
             </h2>
-            <p className="text-[15.5px] leading-[1.82] text-[#575652] max-w-2xl">
-              申椿（Sencium）是一个面向青年学者与当代思考者的独立研究与知识组织。从经济学出发，关切岁年春秋与生老病死的真实境遇，倾力完成手头之事，而后与生活从容相逢。
+            <p className="text-[16px] leading-[1.82] text-[#515154] max-w-2xl">
+              申椿（Sencium）是一处独立的研究与写作据点。我们做严谨的经济学讲义与文献梳理，也关切具体人间的生老病死，尽力把眼前的事情写透、做好，剩下的交给时间。
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-5">
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-[#141413] underline underline-offset-4 decoration-[#141413]/30 hover:decoration-[#C96442]"
+                className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#1F4E5F] hover:text-[#163A47] transition-colors"
               >
-                关于申椿 <ArrowRight className="w-4 h-4" />
+                <span>关于申椿</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <button
                 type="button"
                 onClick={onOpenFeedback}
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#575652] hover:text-[#141413] cursor-pointer"
+                className="inline-flex items-center gap-1 text-[14px] font-medium text-[#515154] hover:text-[#1D1D1F] transition-colors cursor-pointer"
               >
-                联系与反馈 →
+                <span>联系与反馈</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden border border-[#141413]/10 aspect-[16/10]">
+            <div className="rounded-2xl overflow-hidden shadow-[0_16px_44px_rgba(0,0,0,0.08)] aspect-[16/10] bg-[#F5F5F7]">
               <img
                 src="/images/about-study.jpg"
                 alt="申椿书桌"

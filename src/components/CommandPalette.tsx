@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import {
   JMP_ENTRIES,
+  LIFE_RECENT_ISSUES,
+  PROJECT_PRODUCTS,
   SENECON_PRODUCTS,
-  SENLIFE_PRODUCTS,
   type ArticleEntry,
 } from '../data/senciumData';
 import { fetchArchiveIndex, type ArchiveIndexItem } from '../utils/archiveCache';
@@ -38,11 +38,18 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
 
   const allItems = useMemo<SearchRow[]>(() => {
     const channelRows: SearchRow[] = [
-      ...SENLIFE_PRODUCTS.map((p) => ({
-        id: 'life-' + p.name,
+      ...LIFE_RECENT_ISSUES.map((iss) => ({
+        id: 'issue-' + iss.id,
+        title: `《申椿生活季刊》${iss.issueNumber}：${iss.title}`,
+        subtitle: iss.subtitle,
+        badge: '生活季刊',
+        externalUrl: iss.href,
+      })),
+      ...PROJECT_PRODUCTS.map((p) => ({
+        id: 'project-' + p.name,
         title: p.name,
         subtitle: p.desc,
-        badge: '岁年春秋',
+        badge: '项目',
         ...(p.external ? { externalUrl: p.href } : { to: p.href }),
       })),
       ...SENECON_PRODUCTS.map((p) => ({
@@ -54,7 +61,7 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
       })),
       {
         id: 'nav-blogs',
-        title: '随笔 Blogs · 全部文章与专题合集',
+        title: '随笔合集与深度长文',
         subtitle: '如此健康三十年、论文精读、理解现代经济学、实证研究方法与书影随想',
         badge: '随笔',
         to: '/blogs',
@@ -142,80 +149,81 @@ export function CommandPalette({ open, onClose, onOpenArticle }: CommandPaletteP
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0B0F14]/50 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
-        >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="全局内容搜索"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl bg-[#FAF9F5] text-[#141413] border border-[#141413]/15 shadow-2xl overflow-hidden"
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4 overscroll-contain"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="全局内容搜索"
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-xl rounded-2xl bg-white/95 backdrop-blur-2xl text-[#1D1D1F] shadow-[0_24px_64px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06] overflow-hidden"
+      >
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-black/[0.07]">
+          <Search className="w-4 h-4 text-[#6E6E73] shrink-0" aria-hidden="true" />
+          <input
+            autoFocus
+            type="text"
+            aria-label="搜索全站内容"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜索申椿生活季刊、申椿学堂、诊疗手册、小六壬或随笔标题…"
+            className="w-full bg-transparent text-[15px] text-[#1D1D1F] placeholder-[#6E6E73] focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors cursor-pointer"
+            aria-label="关闭搜索"
           >
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#141413]/10">
-              <Search className="w-4 h-4 text-[#7A7872] shrink-0" />
-              <input
-                autoFocus
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜索岁年春秋、申椿学堂、诊疗手册、DID、科斯或随笔标题..."
-                className="w-full bg-transparent text-[15px] text-[#141413] placeholder-[#7A7872] focus:outline-none"
-              />
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="max-h-[55vh] overflow-y-auto overscroll-contain divide-y divide-black/[0.05]">
+          {filtered.length === 0 ? (
+            <div className="py-12 px-6 text-center space-y-3">
+              <p className="text-[14px] text-[#6E6E73]">
+                未找到匹配内容，试试搜索“健康”“学堂”“诊疗”“DID”或“科斯”。
+              </p>
               <button
                 type="button"
-                onClick={onClose}
-                className="p-1 text-[#7A7872] hover:text-[#141413] cursor-pointer"
-                aria-label="关闭搜索"
+                onClick={() => setQuery('')}
+                className="press-scale inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[12.5px] font-medium hover:bg-[#EBEBF0] transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                清空搜索词
               </button>
             </div>
-
-            <div className="max-h-[55vh] overflow-y-auto divide-y divide-[#141413]/[0.06]">
-              {filtered.length === 0 ? (
-                <div className="py-10 text-center text-[14px] text-[#7A7872]">
-                  未找到匹配内容，试试搜索 “健康”、“学堂”、“默克”、“DID” 或 “科斯”。
+          ) : (
+            filtered.map((row, idx) => (
+              <button
+                key={row.id}
+                type="button"
+                onClick={() => handleSelect(row)}
+                className={`w-full text-left px-5 py-3.5 flex items-center justify-between gap-4 cursor-pointer transition-colors ${
+                  idx === selectedIdx ? 'bg-[#F5F5F7]' : 'hover:bg-[#F5F5F7]/70'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="text-[14px] font-medium text-[#1D1D1F] truncate">
+                    {row.title}
+                  </div>
+                  <div className="text-[12.5px] text-[#6E6E73] truncate mt-0.5">
+                    {row.subtitle}
+                  </div>
                 </div>
-              ) : (
-                filtered.map((row, idx) => (
-                  <button
-                    key={row.id}
-                    type="button"
-                    onClick={() => handleSelect(row)}
-                    className={`w-full text-left px-5 py-3.5 flex items-center justify-between gap-4 cursor-pointer transition-colors ${
-                      idx === selectedIdx ? 'bg-[#EFECE4]' : 'hover:bg-[#F4F2EC]'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-medium text-[#141413] truncate">
-                        {row.title}
-                      </div>
-                      <div className="text-[12px] text-[#7A7872] truncate mt-0.5">
-                        {row.subtitle}
-                      </div>
-                    </div>
-                    <span className="font-mono-tab text-[11px] px-2 py-0.5 rounded bg-[#141413]/[0.06] text-[#575652] shrink-0">
-                      {row.badge}
-                    </span>
-                  </button>
-                ))
-              )}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+                <span className="text-[11.5px] font-medium px-2.5 py-0.5 rounded-full bg-[#1F4E5F]/[0.08] text-[#1F4E5F] shrink-0">
+                  {row.badge}
+                </span>
+              </button>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
   );
 }

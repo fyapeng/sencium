@@ -92,12 +92,12 @@ function CodeBlock({ children }: { children?: ReactNode }) {
       <button
         type="button"
         onClick={copyCode}
-        className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[#FAF9F5]/85 text-[11.5px] font-mono-tab opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+        className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white/85 text-[11.5px] font-mono-tab opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
       >
-        {copiedCode ? <Check className="w-3 h-3 text-[#A7D7B8]" /> : <Copy className="w-3 h-3" />}
+        {copiedCode ? <Check className="w-3 h-3 text-[#7CB7C9]" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
         <span>{copiedCode ? '已复制' : '复制'}</span>
       </button>
-      <pre className="bg-[#141413] text-[#FAF9F5] p-4 sm:p-5 rounded-2xl overflow-x-auto text-[13px] leading-[1.68]">
+      <pre className="bg-[#0F1115] text-[#F5F5F7] p-4 sm:p-5 rounded-2xl overflow-x-auto text-[13px] leading-[1.68]">
         {children}
       </pre>
     </div>
@@ -149,7 +149,6 @@ export function EssayDetailPage() {
     return normalizeBodyAndExtractToc(article.content);
   }, [article]);
 
-  // Reading progress & active heading spy
   useEffect(() => {
     const onScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -160,7 +159,7 @@ export function EssayDetailPage() {
         let current = toc[0].id;
         for (const h of toc) {
           const el = document.getElementById(h.id);
-          if (el && el.getBoundingClientRect().top <= 128) {
+          if (el && el.getBoundingClientRect().top <= 112) {
             current = h.id;
           }
         }
@@ -197,7 +196,6 @@ export function EssayDetailPage() {
     }
   };
 
-  // Map heading text + order back to deterministic toc IDs during render
   let renderHeadingIdx = 0;
   const nextHeadingId = () => {
     const item = toc[renderHeadingIdx];
@@ -208,27 +206,28 @@ export function EssayDetailPage() {
   const showToc = toc.length >= 3;
 
   return (
-    <div className="bg-[#FAF9F5] text-[#141413] min-h-screen">
+    <div className="bg-white text-[#1D1D1F] min-h-screen">
       {/* Top Reading Progress Bar */}
-      <div className="fixed top-[72px] left-0 right-0 h-[2px] z-30 bg-transparent pointer-events-none">
+      <div className="fixed top-14 left-0 right-0 h-[2px] z-30 bg-transparent pointer-events-none">
         <div
-          className="h-full bg-[#C96442] transition-[width] duration-150"
+          className="h-full bg-[#1F4E5F] transition-[width] duration-150"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       <div
         className={`mx-auto px-6 sm:px-10 pt-10 pb-24 ${
-          showToc ? 'max-w-[1240px]' : 'max-w-[840px]'
+          showToc ? 'max-w-[1240px]' : 'max-w-[820px]'
         }`}
       >
         {/* Top Utility Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#141413]/10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-black/[0.08]">
           <Link
             to="/blogs"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#575652] hover:text-[#141413] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#515154] hover:text-[#1D1D1F] transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> 返回随笔目录
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>返回随笔目录</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
@@ -236,9 +235,9 @@ export function EssayDetailPage() {
               <button
                 type="button"
                 onClick={() => setMobileTocOpen((v) => !v)}
-                className="xl:hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F0EFEA] hover:bg-[#E5E2D8] text-[12px] font-medium cursor-pointer"
+                className="press-scale xl:hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#EBEBF0] text-[12.5px] font-medium cursor-pointer transition-colors"
               >
-                <List className="w-3.5 h-3.5 text-[#C96442]" />
+                <List className="w-3.5 h-3.5 text-[#1F4E5F]" aria-hidden="true" />
                 <span>章节目录 ({toc.length})</span>
               </button>
             )}
@@ -246,12 +245,12 @@ export function EssayDetailPage() {
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F0EFEA] hover:bg-[#E5E2D8] text-[12px] font-medium cursor-pointer transition-colors"
+              className="press-scale inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#EBEBF0] text-[12.5px] font-medium cursor-pointer transition-colors"
             >
               {copied ? (
-                <Check className="w-3.5 h-3.5 text-[#4E6B58]" />
+                <Check className="w-3.5 h-3.5 text-[#1F4E5F]" aria-hidden="true" />
               ) : (
-                <Copy className="w-3.5 h-3.5" />
+                <Copy className="w-3.5 h-3.5 text-[#515154]" aria-hidden="true" />
               )}
               <span>{copied ? '已复制链接' : '复制文章链接'}</span>
             </button>
@@ -262,19 +261,19 @@ export function EssayDetailPage() {
         {showToc && mobileTocOpen && (
           <nav
             aria-label="文章章节目录"
-            className="xl:hidden mt-5 rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 p-5 max-h-80 overflow-y-auto space-y-1.5"
+            className="xl:hidden mt-5 rounded-2xl bg-[#F5F5F7] p-5 max-h-80 overflow-y-auto space-y-1"
           >
-            <div className="font-mono-tab text-[11px] uppercase tracking-wider text-[#C96442] mb-2">
-              CONTENTS · 章节跳转
+            <div className="text-[12px] font-semibold text-[#1F4E5F] mb-2">
+              章节目录
             </div>
             {toc.map((h) => (
               <button
                 key={h.id}
                 type="button"
                 onClick={() => scrollToHeading(h.id)}
-                className={`block w-full text-left py-1 text-[13px] leading-snug cursor-pointer ${
-                  h.level === 3 ? 'pl-4 text-[#575652]' : 'font-medium text-[#141413]'
-                } hover:text-[#C96442]`}
+                className={`block w-full text-left py-1.5 text-[13.5px] leading-snug cursor-pointer ${
+                  h.level === 3 ? 'pl-4 text-[#515154]' : 'font-medium text-[#1D1D1F]'
+                } hover:text-[#1F4E5F] transition-colors`}
               >
                 {h.text}
               </button>
@@ -283,15 +282,15 @@ export function EssayDetailPage() {
         )}
 
         {loading && (
-          <div className="py-24 text-center font-mono-tab text-[14px] text-[#7A7872]">
-            正在加载正文...
+          <div className="py-24 text-center text-[14px] text-[#6E6E73]">
+            正在加载正文…
           </div>
         )}
 
         {error && (
           <div className="py-24 text-center space-y-3">
-            <div className="text-[16px] font-semibold text-[#C96442]">未找到该随笔</div>
-            <div className="text-[13.5px] text-[#7A7872]">{error}</div>
+            <div className="text-[16px] font-semibold text-[#1F4E5F]">未找到该随笔</div>
+            <div className="text-[13.5px] text-[#6E6E73]">{error}</div>
           </div>
         )}
 
@@ -303,32 +302,32 @@ export function EssayDetailPage() {
           >
             {/* Main Monograph Column */}
             <article className={`${showToc ? 'xl:col-span-8' : ''} min-w-0 space-y-8`}>
-              <header className="space-y-4 pb-8 border-b border-[#141413]/10">
-                <div className="flex flex-wrap items-center gap-3 text-[12px] font-mono-tab text-[#7A7872]">
+              <header className="space-y-4 pb-8 border-b border-black/[0.08]">
+                <div className="flex flex-wrap items-center gap-4 text-[13px] text-[#6E6E73]">
                   <Link
                     to={`/blogs?category=${encodeURIComponent(article.category)}`}
-                    className="text-[#C96442] font-semibold hover:underline"
+                    className="text-[#1F4E5F] font-semibold hover:underline underline-offset-4"
                   >
                     {article.category}
                   </Link>
-                  <span>· {article.date}</span>
-                  <span className="inline-flex items-center gap-1">
-                    · <Clock className="w-3.5 h-3.5" /> 约 {article.readingMinutes} 分钟
+                  <span className="font-mono-tab">{article.date}</span>
+                  <span className="font-mono-tab inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" /> 约 {article.readingMinutes} 分钟
                   </span>
                 </div>
 
-                <h1 className="font-editorial text-[28px] sm:text-[36px] font-bold leading-[1.24] tracking-[-0.02em] [text-wrap:balance]">
+                <h1 className="font-editorial text-[30px] sm:text-[38px] font-bold leading-[1.22] tracking-[-0.025em] text-[#1D1D1F] [text-wrap:balance]">
                   {article.title}
                 </h1>
 
                 {article.summary && (
-                  <p className="text-[15px] leading-[1.82] text-[#575652] bg-[#F0EFEA] rounded-2xl p-5 border border-[#141413]/8">
+                  <p className="text-[15.5px] leading-[1.82] text-[#515154] bg-[#F5F5F7] rounded-2xl p-5 sm:p-6">
                     {article.summary}
                   </p>
                 )}
               </header>
 
-              <div className="prose prose-stone max-w-none overflow-x-hidden text-[16px] leading-[1.92] text-[#2A2927] [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-2 [&_h2]:scroll-mt-24 [&_h2]:font-editorial [&_h2]:text-[22px] sm:[&_h2]:text-[24px] [&_h2]:font-bold [&_h2]:mt-11 [&_h2]:mb-4 [&_h3]:scroll-mt-24 [&_h3]:font-editorial [&_h3]:text-[18px] sm:[&_h3]:text-[19px] [&_h3]:font-bold [&_h3]:mt-8 [&_h3]:mb-3 [&_blockquote]:border-l-2 [&_blockquote]:border-[#C96442] [&_blockquote]:pl-4 [&_blockquote]:py-1.5 [&_blockquote]:my-5 [&_blockquote]:text-[#575652] [&_blockquote]:bg-[#F0EFEA]/60 [&_blockquote]:rounded-r-xl [&_img]:rounded-2xl [&_img]:my-6 [&_img]:mx-auto [&_img]:max-h-[540px] [&_table]:block [&_table]:overflow-x-auto [&_table]:w-full [&_table]:text-[14px] [&_th]:bg-[#F0EFEA] [&_th]:p-2.5 [&_td]:p-2.5 [&_td]:border-t [&_td]:border-[#141413]/10 [&_a]:text-[#C96442] [&_a]:underline [&_code]:font-mono-tab [&_code]:text-[13.5px] [&_code]:bg-[#F0EFEA] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_pre_code]:bg-transparent [&_pre_code]:p-0">
+              <div className="prose prose-stone max-w-[68ch] overflow-x-hidden text-[16.5px] leading-[1.9] text-[#262629] [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-2 [&_h2]:scroll-mt-20 [&_h2]:font-editorial [&_h2]:text-[23px] sm:[&_h2]:text-[25px] [&_h2]:font-bold [&_h2]:text-[#1D1D1F] [&_h2]:mt-12 [&_h2]:mb-4 [&_h3]:scroll-mt-20 [&_h3]:font-editorial [&_h3]:text-[18.5px] sm:[&_h3]:text-[20px] [&_h3]:font-bold [&_h3]:text-[#1D1D1F] [&_h3]:mt-8 [&_h3]:mb-3 [&_blockquote]:border-l-2 [&_blockquote]:border-[#1F4E5F] [&_blockquote]:pl-5 [&_blockquote]:py-0.5 [&_blockquote]:my-6 [&_blockquote]:text-[#515154] [&_img]:rounded-2xl [&_img]:my-7 [&_img]:mx-auto [&_img]:max-h-[540px] [&_table]:block [&_table]:overflow-x-auto [&_table]:w-full [&_table]:text-[14px] [&_th]:bg-[#F5F5F7] [&_th]:p-3 [&_td]:p-3 [&_td]:border-t [&_td]:border-black/[0.08] [&_a]:text-[#1F4E5F] [&_a]:underline [&_a]:underline-offset-4 [&_code]:font-mono-tab [&_code]:text-[13.5px] [&_code]:bg-[#F5F5F7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_pre_code]:bg-transparent [&_pre_code]:p-0">
                 <Markdown
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeKatex]}
@@ -363,17 +362,18 @@ export function EssayDetailPage() {
               {(neighbors.prev || neighbors.next) && (
                 <nav
                   aria-label="上下篇随笔导航"
-                  className="pt-10 mt-12 border-t border-[#141413]/12 grid grid-cols-1 sm:grid-cols-2 gap-4"
+                  className="pt-10 mt-14 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-8"
                 >
                   {neighbors.prev ? (
                     <Link
                       to={`/blogs/${encodeURIComponent(neighbors.prev.slug)}`}
-                      className="rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 hover:border-[#C96442] p-5 space-y-1.5 transition-colors group"
+                      className="space-y-1.5 group no-underline"
                     >
-                      <div className="inline-flex items-center gap-1 font-mono-tab text-[11.5px] text-[#7A7872]">
-                        <ArrowLeft className="w-3.5 h-3.5" /> 较新一篇
+                      <div className="inline-flex items-center gap-1 text-[12px] text-[#6E6E73]">
+                        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>较新一篇</span>
                       </div>
-                      <div className="font-editorial text-[16px] font-bold group-hover:text-[#C96442] line-clamp-2">
+                      <div className="font-editorial text-[17px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors line-clamp-2">
                         {neighbors.prev.title}
                       </div>
                     </Link>
@@ -384,12 +384,13 @@ export function EssayDetailPage() {
                   {neighbors.next && (
                     <Link
                       to={`/blogs/${encodeURIComponent(neighbors.next.slug)}`}
-                      className="rounded-2xl bg-[#F0EFEA] border border-[#141413]/10 hover:border-[#C96442] p-5 space-y-1.5 sm:text-right transition-colors group"
+                      className="space-y-1.5 sm:text-right group no-underline"
                     >
-                      <div className="inline-flex items-center sm:justify-end gap-1 font-mono-tab text-[11.5px] text-[#7A7872]">
-                        较早一篇 <ArrowRight className="w-3.5 h-3.5" />
+                      <div className="inline-flex items-center sm:justify-end gap-1 text-[12px] text-[#6E6E73]">
+                        <span>较早一篇</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
-                      <div className="font-editorial text-[16px] font-bold group-hover:text-[#C96442] line-clamp-2">
+                      <div className="font-editorial text-[17px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors line-clamp-2">
                         {neighbors.next.title}
                       </div>
                     </Link>
@@ -400,9 +401,9 @@ export function EssayDetailPage() {
 
             {/* Desktop Sticky Table of Contents Sidebar */}
             {showToc && (
-              <aside className="hidden xl:block xl:col-span-4 sticky top-24 pl-6 border-l border-[#141413]/10 max-h-[calc(100vh-120px)] overflow-y-auto">
-                <div className="font-mono-tab text-[11px] tracking-[0.18em] uppercase text-[#C96442] mb-3">
-                  ON THIS PAGE · 章节目录
+              <aside className="hidden xl:block xl:col-span-4 sticky top-20 pl-6 border-l border-black/[0.08] max-h-[calc(100vh-110px)] overflow-y-auto">
+                <div className="text-[12px] font-semibold text-[#1F4E5F] mb-3">
+                  章节目录
                 </div>
                 <nav aria-label="桌面章节目录" className="space-y-1">
                   {toc.map((h) => {
@@ -416,8 +417,8 @@ export function EssayDetailPage() {
                           h.level === 3 ? 'pl-4 text-[12.5px]' : 'font-medium'
                         } ${
                           isActive
-                            ? 'text-[#C96442] font-semibold'
-                            : 'text-[#575652] hover:text-[#141413]'
+                            ? 'text-[#1F4E5F] font-semibold'
+                            : 'text-[#515154] hover:text-[#1D1D1F]'
                         }`}
                       >
                         {h.text}

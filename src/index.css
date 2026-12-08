@@ -4,25 +4,62 @@
   --font-serif-cn: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", Georgia, serif;
   --font-art-cn: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif;
   --font-serif-en: "Cormorant Garamond", Georgia, serif;
-  --font-sans-ui: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono-tab: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #F5F5F7;
+  --bg-elevated: #FFFFFF;
+  --bg-dark: #0B0C0E;
+  --bg-dark-elevated: #14161A;
+  --ink-primary: #1D1D1F;
+  --ink-secondary: #515154;
+  --ink-tertiary: #6E6E73;
+  --accent: #1F4E5F;
+  --accent-hover: #163A47;
+  --accent-soft: rgba(31, 78, 95, 0.08);
+  --accent-dark: #7CB7C9;
+  --hairline: rgba(29, 29, 31, 0.08);
+  --hairline-strong: rgba(29, 29, 31, 0.14);
+  --hairline-dark: rgba(255, 255, 255, 0.10);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans-ui);
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: #FAF9F5;
-    color: #141413;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    caret-color: var(--accent);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 }
 
 .font-editorial {
   font-family: var(--font-serif-cn);
+  font-feature-settings: "palt" 1;
 }
 
 .font-art {
@@ -38,6 +75,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Tactile press feedback for interactive controls */
+.press-scale {
+  transition: transform 140ms var(--ease-out);
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+}
+
 /* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
@@ -49,10 +95,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 20, 19, 0.16);
+  background: rgba(29, 29, 31, 0.16);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 20, 19, 0.28);
+  background: rgba(29, 29, 31, 0.30);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press-scale:active {
+    transform: none;
+  }
 }

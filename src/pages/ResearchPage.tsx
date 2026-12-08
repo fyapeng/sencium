@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { SENECON_PRODUCTS } from '../data/senciumData';
@@ -8,35 +8,35 @@ export function ResearchPage() {
   const others = SENECON_PRODUCTS.slice(1);
 
   return (
-    <div className="bg-[#FAF9F5] text-[#141413]">
+    <div className="bg-white text-[#1D1D1F]">
       {/* Roadshow Header */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 pt-16 pb-14 border-b border-[#141413]/10">
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 pt-20 pb-16 sm:pt-24 sm:pb-20">
         <div className="max-w-3xl space-y-4">
-          <h1 className="font-editorial text-[34px] sm:text-[46px] font-bold leading-[1.15] tracking-[-0.02em]">
+          <div className="font-display-en text-[19px] italic text-[#1F4E5F]">
+            Sencium Economics
+          </div>
+          <h1 className="font-editorial text-[36px] sm:text-[50px] font-bold leading-[1.12] tracking-[-0.025em] [text-wrap:balance]">
             经济学研究
           </h1>
-          <p className="font-display-en text-[20px] italic text-[#7A7872]">
-            Sencium Economics
-          </p>
-          <p className="text-[16.5px] leading-[1.82] text-[#575652]">
-            整理课程讲义、文献计量观察站、实证研究方法、经典原典导读与经济学前沿动态。
+          <p className="text-[17px] leading-[1.85] text-[#515154]">
+            面向研究者与高校师生，整理自编经济学课程讲义、主流计量方法、经典原典导读与每周前沿文献。
           </p>
         </div>
       </section>
 
       {/* Flagship Roadshow: 申椿学堂 */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 border-b border-[#141413]/10">
-        <div className="rounded-3xl bg-[#141413] text-[#FAF9F5] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 pb-20">
+        <div className="rounded-[24px] bg-[#0B0C0E] text-white p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <h2 className="font-editorial text-[28px] sm:text-[36px] font-bold tracking-tight">
+            <h2 className="font-editorial text-[28px] sm:text-[38px] font-bold tracking-[-0.02em]">
               {ocw.name}
             </h2>
             {ocw.nameEn && (
-              <p className="font-display-en text-[18px] italic text-[#FAF9F5]/65">
+              <p className="font-display-en text-[18px] italic text-white/60">
                 {ocw.nameEn}
               </p>
             )}
-            <p className="text-[15.5px] leading-[1.85] text-[#FAF9F5]/80 max-w-2xl">
+            <p className="text-[16px] leading-[1.85] text-white/78 max-w-2xl">
               {ocw.desc}
             </p>
             <div className="pt-2">
@@ -44,25 +44,30 @@ export function ResearchPage() {
                 href={ocw.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FAF9F5] text-[#141413] text-[14px] font-medium hover:bg-[#EAE6DC] transition-colors"
+                className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-[14px] font-medium hover:bg-[#F5F5F7] transition-colors"
               >
-                {ocw.ctaLabel} <ArrowUpRight className="w-4 h-4" />
+                <span>{ocw.ctaLabel}</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-4 items-center">
-            <div className="rounded-xl overflow-hidden border border-white/12 bg-[#08131E] shadow-xl">
+            <div className="rounded-xl overflow-hidden bg-[#08131E]">
               <img
                 src="/assets/structural-cover.webp"
                 alt="结构估计导论"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>
-            <div className="rounded-xl overflow-hidden border border-white/12 bg-[#08131E] shadow-xl">
+            <div className="rounded-xl overflow-hidden bg-[#08131E]">
               <img
-                src="/assets/transport-set.webp"
+                src="/assets/transport-cover.webp"
                 alt="最优运输理论"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto block"
               />
             </div>
@@ -70,9 +75,9 @@ export function ResearchPage() {
         </div>
       </section>
 
-      {/* Roadshow Product Grid */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Roadshow Editorial Directory — Hairline-Divided 2-Column Layout */}
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
           {others.map((item) => {
             const anchorId =
               item.href === SITE_CONFIG.urls.healthecon
@@ -87,18 +92,20 @@ export function ResearchPage() {
               <article
                 key={item.name}
                 id={anchorId}
-                className="scroll-mt-24 rounded-3xl bg-[#F0EFEA] border border-[#141413]/10 p-8 sm:p-9 flex flex-col justify-between gap-6 hover:border-[#141413]/25 transition-colors"
+                className="scroll-mt-20 py-9 border-t border-black/[0.08] flex flex-col justify-between gap-5"
               >
-                <div className="space-y-3">
-                  <h2 className="font-editorial text-[24px] font-bold tracking-tight">
-                    {item.name}
-                  </h2>
-                  {item.nameEn && (
-                    <div className="font-display-en text-[15px] italic text-[#7A7872]">
-                      {item.nameEn}
-                    </div>
-                  )}
-                  <p className="text-[15px] leading-[1.82] text-[#575652]">{item.desc}</p>
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <h2 className="font-editorial text-[24px] font-bold tracking-[-0.02em] text-[#1D1D1F]">
+                      {item.name}
+                    </h2>
+                    {item.nameEn && (
+                      <span className="font-display-en text-[15.5px] italic text-[#6E6E73]">
+                        {item.nameEn}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[15px] leading-[1.82] text-[#515154]">{item.desc}</p>
                 </div>
 
                 <div>
@@ -107,18 +114,18 @@ export function ResearchPage() {
                       href={item.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#141413] hover:text-[#C96442] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1F4E5F] hover:text-[#163A47] transition-colors"
                     >
                       <span>{item.ctaLabel}</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   ) : (
                     <Link
                       to={item.href}
-                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#141413] hover:text-[#C96442] transition-colors"
+                      className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#1F4E5F] hover:text-[#163A47] transition-colors"
                     >
                       <span>{item.ctaLabel}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -130,4 +137,5 @@ export function ResearchPage() {
     </div>
   );
 }
+
 export default ResearchPage;

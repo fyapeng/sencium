@@ -21,10 +21,11 @@ export const SITE_CONFIG = {
   urls: {
     lifeHub: '/life',
     econHub: '/econ',
+    projectsHub: '/projects',
+    life: 'https://life.sencium.org/',
     ocw: 'https://ocw.sencium.org/',
     med: 'https://med.sencium.org/',
     liuyao: 'https://liuyao.sencium.org/',
-    xliuren: 'https://xliuren.sencium.org/',
     liuren: 'https://liuren.sencium.org/',
     cuelab: 'https://cuelab.sencium.org/',
     healthecon: 'https://healthecon.sencium.org/',

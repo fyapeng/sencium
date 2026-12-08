@@ -191,7 +191,9 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
       };
 
       if (!response.ok || !payload.ok) {
-        setSubmitError(payload.error || '发送未能成功，你也可以复制文本后通过公众号发送。');
+        setSubmitError(
+          payload.error || '发送未成功，请稍后重试，或点击左下角「仅复制文本」通过公众号发给我们。',
+        );
         if (widgetIdRef.current && window.turnstile) {
           window.turnstile.reset(widgetIdRef.current);
           setTurnstileToken('');
@@ -251,8 +253,9 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0B0F14]/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain"
         >
           <motion.div
             role="dialog"
@@ -261,45 +264,45 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 8 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl bg-[#FAF9F5] text-[#141413] border border-[#141413]/15 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-xl rounded-2xl bg-white text-[#1D1D1F] shadow-[0_24px_64px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06] overflow-hidden max-h-[92vh] overflow-y-auto overscroll-contain"
           >
             <div className="p-6 sm:p-8 space-y-5">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#141413]/10">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-black/[0.08]">
                 <div>
-                  <h2 id="feedback-modal-title" className="font-editorial text-[24px] font-bold">
+                  <h2 id="feedback-modal-title" className="font-editorial text-[24px] font-bold tracking-[-0.02em]">
                     联系与反馈
                   </h2>
-                  <p className="text-[13.5px] text-[#575652] mt-1">
+                  <p className="text-[13.5px] text-[#515154] mt-1">
                     欢迎直接提交教材勘误、词条补充或研究交流建议。
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1.5 rounded-full text-[#7A7872] hover:text-[#141413] hover:bg-[#141413]/5 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors cursor-pointer press-scale"
                   aria-label="关闭窗口"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
               {/* Contact Channels */}
               <div className={`grid grid-cols-1 ${hasEmail ? 'sm:grid-cols-2' : ''} gap-3.5`}>
                 <div
-                  className={`rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col justify-between gap-2.5 ${
+                  className={`rounded-xl bg-[#F5F5F7] p-3.5 flex flex-col justify-between gap-2.5 ${
                     hasEmail ? '' : 'sm:flex-row sm:items-center sm:gap-3'
                   }`}
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652] whitespace-nowrap">
-                      <QrCode className="w-3.5 h-3.5 text-[#C96442] shrink-0" />
+                    <div className="inline-flex items-center gap-1.5 text-[12px] text-[#515154] whitespace-nowrap">
+                      <QrCode className="w-3.5 h-3.5 text-[#1F4E5F] shrink-0" aria-hidden="true" />
                       <span>微信公众号</span>
                     </div>
-                    <div className="font-editorial text-[15px] font-bold leading-snug">
-                      {SITE_CONFIG.wechatName} ·{' '}
-                      <span className="font-mono-tab text-[13.5px] font-normal">
+                    <div className="font-editorial text-[15px] font-bold leading-snug flex items-baseline gap-2">
+                      <span>{SITE_CONFIG.wechatName}</span>
+                      <span className="font-mono-tab text-[13px] font-normal text-[#6E6E73]">
                         {SITE_CONFIG.wechatId}
                       </span>
                     </div>
@@ -308,9 +311,9 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                     <button
                       type="button"
                       onClick={handleCopyWechat}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium whitespace-nowrap cursor-pointer hover:opacity-88 transition-opacity"
+                      className="press-scale inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#1D1D1F] text-white text-[12px] font-medium whitespace-nowrap cursor-pointer hover:bg-[#333336] transition-colors"
                     >
-                      {copiedWechat ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      {copiedWechat ? <Check className="w-3 h-3" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
                       <span>{copiedWechat ? '已复制' : '复制微信号'}</span>
                     </button>
                     <button
@@ -319,7 +322,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                         onClose();
                         onOpenWechat();
                       }}
-                      className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium whitespace-nowrap hover:bg-black/5 transition-colors cursor-pointer"
+                      className="press-scale px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] text-[12px] font-medium whitespace-nowrap hover:bg-[#E8E8ED] transition-colors cursor-pointer"
                     >
                       二维码
                     </button>
@@ -327,27 +330,27 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                 </div>
 
                 {hasEmail && (
-                  <div className="rounded-xl bg-[#F0EFEA] border border-[#141413]/8 p-3.5 flex flex-col justify-between gap-2.5">
+                  <div className="rounded-xl bg-[#F5F5F7] p-3.5 flex flex-col justify-between gap-2.5">
                     <div className="space-y-0.5 min-w-0">
-                      <div className="inline-flex items-center gap-1.5 text-[12px] text-[#575652] whitespace-nowrap">
-                        <Mail className="w-3.5 h-3.5 text-[#C96442] shrink-0" />
+                      <div className="inline-flex items-center gap-1.5 text-[12px] text-[#515154] whitespace-nowrap">
+                        <Mail className="w-3.5 h-3.5 text-[#1F4E5F] shrink-0" aria-hidden="true" />
                         <span>电子邮箱</span>
                       </div>
-                      <div className="font-mono-tab text-[13.5px] font-semibold leading-snug text-[#141413] break-all">
+                      <div className="font-mono-tab text-[13.5px] font-semibold leading-snug text-[#1D1D1F] break-all">
                         {SITE_CONFIG.contactEmail}
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={`mailto:${SITE_CONFIG.contactEmail}`}
-                        className="px-3 py-1.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[12px] font-medium whitespace-nowrap hover:opacity-88 transition-opacity"
+                        className="press-scale px-3 py-1.5 rounded-full bg-[#1D1D1F] text-white text-[12px] font-medium whitespace-nowrap hover:bg-[#333336] transition-colors"
                       >
                         发送邮件
                       </a>
                       <button
                         type="button"
                         onClick={handleCopyEmail}
-                        className="px-3 py-1.5 rounded-full border border-[#141413]/20 text-[12px] font-medium whitespace-nowrap hover:bg-black/5 transition-colors cursor-pointer"
+                        className="press-scale px-3 py-1.5 rounded-full bg-white text-[#1D1D1F] text-[12px] font-medium whitespace-nowrap hover:bg-[#E8E8ED] transition-colors cursor-pointer"
                       >
                         {copiedEmail ? '已复制' : '复制'}
                       </button>
@@ -360,13 +363,13 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-xl bg-[#EEF3ED] border border-[#2D6A4F]/25 p-5 space-y-3"
+                  className="rounded-xl bg-[#EEF4F2] border border-[#1F4E5F]/20 p-5 space-y-3"
                 >
-                  <div className="flex items-center gap-2 text-[#1B4332] font-editorial text-[19px] font-bold">
-                    <Check className="w-5 h-5" />
+                  <div className="flex items-center gap-2 text-[#163A47] font-editorial text-[19px] font-bold">
+                    <Check className="w-5 h-5" aria-hidden="true" />
                     <span>反馈已收到</span>
                   </div>
-                  <p className="text-[13.5px] text-[#2D4A3A] leading-relaxed">
+                  <p className="text-[13.5px] text-[#28424B] leading-relaxed">
                     已归档为「{receipt.topicLabel}」（编号{' '}
                     <span className="font-mono-tab font-semibold">{receipt.referenceId}</span>
                     ）。感谢你的勘误或建议，若留有回信方式将在阅后回复。
@@ -378,14 +381,14 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                         setReceipt(null);
                         openedAtRef.current = Date.now();
                       }}
-                      className="px-4 py-2 rounded-full bg-[#141413] text-[#FAF9F5] text-[12.5px] font-medium cursor-pointer hover:opacity-88"
+                      className="press-scale px-4 py-2 rounded-full bg-[#1D1D1F] text-white text-[12.5px] font-medium cursor-pointer hover:bg-[#333336]"
                     >
                       再写一条
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2 rounded-full border border-[#141413]/20 text-[12.5px] font-medium cursor-pointer hover:bg-black/5"
+                      className="press-scale px-4 py-2 rounded-full bg-white text-[#1D1D1F] text-[12.5px] font-medium cursor-pointer hover:bg-[#F5F5F7]"
                     >
                       关闭
                     </button>
@@ -400,8 +403,8 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                   className="space-y-4 pt-1"
                 >
                   <fieldset className="space-y-2 border-0 p-0 m-0">
-                    <legend className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#141413]">
-                      <MessageSquare className="w-3.5 h-3.5 text-[#C96442]" />
+                    <legend className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#1D1D1F]">
+                      <MessageSquare className="w-3.5 h-3.5 text-[#1F4E5F]" aria-hidden="true" />
                       <span>反馈类别</span>
                     </legend>
                     <div className="flex flex-wrap gap-2 pt-1">
@@ -412,8 +415,8 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                             key={t.id}
                             className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors cursor-pointer select-none ${
                               checked
-                                ? 'bg-[#141413] text-[#FAF9F5]'
-                                : 'bg-[#F0EFEA] text-[#575652] hover:text-[#141413]'
+                                ? 'bg-[#1D1D1F] text-white'
+                                : 'bg-[#F5F5F7] text-[#515154] hover:text-[#1D1D1F] hover:bg-[#EBEBF0]'
                             }`}
                           >
                             <input
@@ -434,7 +437,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                   <div className="space-y-1.5">
                     <label
                       htmlFor={pageInputId}
-                      className="block text-[12.5px] font-medium text-[#575652]"
+                      className="block text-[12.5px] font-medium text-[#515154]"
                     >
                       涉及页面或章节
                     </label>
@@ -443,19 +446,20 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                       name="pageRef"
                       type="text"
                       maxLength={240}
+                      autoComplete="off"
                       value={pageRef}
                       onChange={(e) => setPageRef(e.target.value)}
-                      placeholder="例如：/blogs 或《结构估计导论》第 14 章"
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#F0EFEA] border border-[#141413]/12 text-[14px] focus:outline-none focus:border-[#141413]/45"
+                      placeholder="例如：《结构估计导论》第 14 章或对应网址…"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-transparent text-[14px] text-[#1D1D1F] placeholder-[#6E6E73] focus:bg-white focus:border-[#1F4E5F] focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor={contentInputId}
-                      className="block text-[12.5px] font-medium text-[#575652]"
+                      className="block text-[12.5px] font-medium text-[#515154]"
                     >
-                      具体说明 <span aria-hidden="true" className="text-[#C96442]">*</span>
+                      具体说明 <span aria-hidden="true" className="text-[#1F4E5F]">*</span>
                     </label>
                     <textarea
                       ref={contentRef}
@@ -474,11 +478,11 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                         if (submitError) setSubmitError('');
                       }}
                       onKeyDown={handleTextareaKeyDown}
-                      placeholder="请简明描述发现的勘误、功能建议或交流事项（至少 4 个字，Ctrl+Enter 可发送）"
-                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F0EFEA] border text-[14px] leading-relaxed focus:outline-none resize-y ${
+                      placeholder="请简明描述发现的勘误、功能建议或交流事项（至少 4 个字，Ctrl+Enter 可发送）…"
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border text-[14px] text-[#1D1D1F] placeholder-[#6E6E73] leading-relaxed focus:bg-white focus:outline-none resize-y transition-colors ${
                         contentError
                           ? 'border-[#B42318] focus:border-[#B42318]'
-                          : 'border-[#141413]/12 focus:border-[#141413]/45'
+                          : 'border-transparent focus:border-[#1F4E5F]'
                       }`}
                     />
                     {contentError && (
@@ -487,7 +491,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                         role="alert"
                         className="flex items-center gap-1.5 text-[12.5px] text-[#B42318]"
                       >
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{contentError}</span>
                       </p>
                     )}
@@ -496,7 +500,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                   <div className="space-y-1.5">
                     <label
                       htmlFor={contactInputId}
-                      className="block text-[12.5px] font-medium text-[#575652]"
+                      className="block text-[12.5px] font-medium text-[#515154]"
                     >
                       回信方式（选填）
                     </label>
@@ -511,8 +515,8 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                       spellCheck={false}
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
-                      placeholder="邮箱或微信号，仅在需要回复时使用"
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#F0EFEA] border border-[#141413]/12 text-[14px] focus:outline-none focus:border-[#141413]/45"
+                      placeholder="邮箱或微信号，仅在需要回复时使用…"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F5F7] border border-transparent text-[14px] text-[#1D1D1F] placeholder-[#6E6E73] focus:bg-white focus:border-[#1F4E5F] focus:outline-none transition-colors"
                     />
                   </div>
 
@@ -536,11 +540,9 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                   {activeSiteKey && (
                     <div className="space-y-1.5">
                       <div ref={turnstileBoxRef} className="min-h-[2px]" />
-                      <div className="flex items-center gap-1.5 text-[11.5px] text-[#7A7872]">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#575652] shrink-0" />
-                        <span>
-                          已启用无感反垃圾校验（Turnstile + 频次保护）
-                        </span>
+                      <div className="flex items-center gap-1.5 text-[11.5px] text-[#6E6E73]">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#515154] shrink-0" aria-hidden="true" />
+                        <span>已启用自动防垃圾校验</span>
                       </div>
                     </div>
                   )}
@@ -550,7 +552,7 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                       role="alert"
                       className="rounded-xl bg-[#FEF3F2] border border-[#FECDCA] px-3.5 py-2.5 text-[13px] text-[#B42318] flex items-start gap-2"
                     >
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{submitError}</span>
                     </div>
                   )}
@@ -559,12 +561,12 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                     <button
                       type="button"
                       onClick={handleCopyFormatted}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#141413]/20 text-[12.5px] font-medium text-[#575652] hover:text-[#141413] hover:bg-black/5 transition-colors cursor-pointer"
+                      className="press-scale inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.14] text-[12.5px] font-medium text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors cursor-pointer"
                     >
                       {copiedFeedback ? (
-                        <Check className="w-3.5 h-3.5 text-[#2D6A4F]" />
+                        <Check className="w-3.5 h-3.5 text-[#1F4E5F]" aria-hidden="true" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                       )}
                       <span>{copiedFeedback ? '已复制文本' : '仅复制文本'}</span>
                     </button>
@@ -572,10 +574,10 @@ export function FeedbackModal({ open, onClose, onOpenWechat }: FeedbackModalProp
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#141413] text-[#FAF9F5] text-[13px] font-medium hover:opacity-88 disabled:opacity-55 transition-opacity cursor-pointer"
+                      className="press-scale inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#1D1D1F] text-white text-[13px] font-medium hover:bg-[#333336] disabled:opacity-55 transition-colors cursor-pointer"
                     >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>{submitting ? '正在发送...' : '发送反馈'}</span>
+                      <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{submitting ? '正在发送…' : '发送反馈'}</span>
                     </button>
                   </div>
                 </form>

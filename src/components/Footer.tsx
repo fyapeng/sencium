@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { SenciumMark } from './SenciumMark';
@@ -7,26 +8,40 @@ interface FooterProps {
   onOpenFeedback: () => void;
 }
 
+function ExternalLinkItem({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-1 text-[#515154] hover:text-[#1D1D1F] transition-colors duration-150"
+    >
+      <span>{label}</span>
+      <ArrowUpRight className="w-3.5 h-3.5 opacity-45" aria-hidden="true" />
+    </a>
+  );
+}
+
 export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
   return (
-    <footer className="bg-[#0B0F14] text-[#EDECE7] border-t border-white/10">
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+    <footer className="bg-[#F5F5F7] text-[#1D1D1F] border-t border-black/[0.06]">
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 sm:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-black/[0.08]">
           {/* Brand & Manifesto */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" className="inline-flex items-center gap-3 no-underline text-[#EDECE7]">
-              <SenciumMark className="h-8 w-8 text-[#EDECE7]" />
+            <Link to="/" className="inline-flex items-center gap-2.5 no-underline text-[#1D1D1F]">
+              <SenciumMark className="h-7 w-7 text-[#1D1D1F]" />
               <div>
-                <div className="font-editorial text-[22px] font-bold tracking-tight">
+                <div className="font-editorial text-[20px] font-bold tracking-[-0.02em]">
                   {SITE_CONFIG.brandZh}
                 </div>
-                <div className="font-display-en text-[12px] tracking-[0.22em] uppercase text-[#9E9B93]">
-                  SENCIUM.ORG
+                <div className="font-display-en text-[14px] italic text-[#6E6E73]">
+                  Sencium
                 </div>
               </div>
             </Link>
 
-            <p className="font-editorial text-[15.5px] leading-[1.82] text-[#B8B4AA] max-w-sm">
+            <p className="font-editorial text-[15px] leading-[1.82] text-[#515154] max-w-sm">
               「椿，一种生长迅速而无用的树木。」
               <br />
               「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」
@@ -36,198 +51,152 @@ export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
               <button
                 type="button"
                 onClick={onOpenWechat}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-[12.5px] text-[#EDECE7] transition-colors cursor-pointer"
+                className="press-scale inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#1D1D1F] text-[12.5px] font-medium shadow-xs hover:bg-[#EBEBF0] transition-colors cursor-pointer"
               >
                 微信公众号：{SITE_CONFIG.wechatId}
               </button>
               <button
                 type="button"
                 onClick={onOpenFeedback}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:bg-white/[0.06] text-[12.5px] text-[#B8B4AA] hover:text-[#EDECE7] transition-colors cursor-pointer"
+                className="press-scale inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/[0.12] hover:bg-black/[0.04] text-[12.5px] text-[#515154] hover:text-[#1D1D1F] transition-colors cursor-pointer"
               >
                 联系与反馈
               </button>
             </div>
           </div>
 
-          {/* Column 1: SenLife */}
-          <div className="lg:col-span-3 space-y-3.5 text-[14px]">
-            <div className="text-[12px] font-medium text-[#C96442]">
-              岁年春秋
+          {/* Column 1: Life Quarterly */}
+          <div className="lg:col-span-2 space-y-3.5 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">
+              生活季刊
             </div>
-            <ul className="space-y-2.5 text-[#B8B4AA]">
+            <ul className="space-y-2.5 text-[#515154]">
               <li>
-                <Link to={SITE_CONFIG.urls.lifeHub} className="hover:text-[#EDECE7] transition-colors">
-                  概览
+                <Link to={SITE_CONFIG.urls.lifeHub} className="hover:text-[#1D1D1F] transition-colors">
+                  季刊概览
                 </Link>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.med}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  诊疗手册 ↗
-                </a>
+                <ExternalLinkItem href={SITE_CONFIG.urls.life} label="当期封面" />
               </li>
               <li>
-                <Link to="/life#seasons" className="hover:text-[#EDECE7] transition-colors">
-                  四季读本
-                </Link>
+                <ExternalLinkItem href={`${SITE_CONFIG.urls.life}issues`} label="往期目录" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.liuyao}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  六爻排盘 ↗
-                </a>
+                <ExternalLinkItem href={`${SITE_CONFIG.urls.life}sections/cover`} label="封面故事" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.xliuren}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  小六壬详断 ↗
-                </a>
+                <ExternalLinkItem href={`${SITE_CONFIG.urls.life}sections/society`} label="社会" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.liuren}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  小六壬速查 ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE_CONFIG.urls.cuelab}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  台球物理实验室 ↗
-                </a>
+                <ExternalLinkItem href={`${SITE_CONFIG.urls.life}sections/economy`} label="经济" />
               </li>
             </ul>
           </div>
 
-          {/* Column 2: SenEcon */}
-          <div className="lg:col-span-3 space-y-3.5 text-[14px]">
-            <div className="text-[12px] font-medium text-[#C96442]">
+          {/* Column 2: Projects */}
+          <div className="lg:col-span-2 space-y-3.5 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">
+              项目
+            </div>
+            <ul className="space-y-2.5 text-[#515154]">
+              <li>
+                <Link to={SITE_CONFIG.urls.projectsHub} className="hover:text-[#1D1D1F] transition-colors">
+                  全部项目
+                </Link>
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.med} label="诊疗手册" />
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.liuren} label="小六壬" />
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.liuyao} label="六爻排盘" />
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.cuelab} label="台球物理实验室" />
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: SenEcon */}
+          <div className="lg:col-span-2 space-y-3.5 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">
               经济学研究
             </div>
-            <ul className="space-y-2.5 text-[#B8B4AA]">
+            <ul className="space-y-2.5 text-[#515154]">
               <li>
-                <Link to={SITE_CONFIG.urls.econHub} className="hover:text-[#EDECE7] transition-colors">
+                <Link to={SITE_CONFIG.urls.econHub} className="hover:text-[#1D1D1F] transition-colors">
                   概览
                 </Link>
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.ocw}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  申椿学堂 ↗
-                </a>
+                <ExternalLinkItem href={SITE_CONFIG.urls.ocw} label="申椿学堂" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.healthecon}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  健康经济学观察 ↗
-                </a>
+                <ExternalLinkItem href={SITE_CONFIG.urls.healthecon} label="健康经济学观察" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.methods}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  实证研究方法 ↗
-                </a>
+                <ExternalLinkItem href={SITE_CONFIG.urls.methods} label="实证研究方法" />
               </li>
               <li>
-                <a
-                  href={SITE_CONFIG.urls.ume}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-[#EDECE7] transition-colors"
-                >
-                  理解现代经济学 ↗
-                </a>
+                <ExternalLinkItem href={SITE_CONFIG.urls.ume} label="理解现代经济学" />
               </li>
               <li>
-                <Link to="/frontier" className="hover:text-[#EDECE7] transition-colors">
+                <Link to="/frontier" className="hover:text-[#1D1D1F] transition-colors">
                   经济学前沿
                 </Link>
               </li>
-              <li className="pt-0.5 text-[13px] space-x-2">
-                <a href={SITE_CONFIG.urls.senlab} target="_blank" rel="noreferrer" className="hover:text-[#EDECE7]">
-                  SenLab ↗
-                </a>
-                <span>·</span>
-                <a href={SITE_CONFIG.urls.nber} target="_blank" rel="noreferrer" className="hover:text-[#EDECE7]">
-                  NBER ↗
-                </a>
-                <span>·</span>
-                <a href={SITE_CONFIG.urls.top5papers} target="_blank" rel="noreferrer" className="hover:text-[#EDECE7]">
-                  Top 5 ↗
-                </a>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.senlab} label="SenLab 文献库" />
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.nber} label="NBER 每周论文" />
+              </li>
+              <li>
+                <ExternalLinkItem href={SITE_CONFIG.urls.top5papers} label="五大刊最新论文" />
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Blogs & Institution */}
-          <div className="lg:col-span-2 space-y-3.5 text-[14px]">
-            <div className="text-[12px] font-medium text-[#7A7872]">
+          {/* Column 4: Blogs & About */}
+          <div className="lg:col-span-2 space-y-3.5 text-[13.5px]">
+            <div className="text-[12px] font-semibold text-[#1D1D1F]">
               随笔与关于
             </div>
-            <ul className="space-y-2.5 text-[#B8B4AA]">
+            <ul className="space-y-2.5 text-[#515154]">
               <li>
-                <Link to="/blogs" className="hover:text-[#EDECE7] transition-colors">
+                <Link to="/blogs" className="hover:text-[#1D1D1F] transition-colors">
                   全部随笔
                 </Link>
               </li>
               <li>
                 <Link
                   to={`/blogs/${SITE_CONFIG.currentIssue.slug}`}
-                  className="hover:text-[#EDECE7] transition-colors"
+                  className="hover:text-[#1D1D1F] transition-colors"
                 >
-                  冬季选篇：如此健康三十年
+                  如此健康三十年
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#EDECE7] transition-colors">
+                <Link to="/about" className="hover:text-[#1D1D1F] transition-colors">
                   关于申椿
                 </Link>
               </li>
               <li>
-                <Link to="/about#in-progress" className="hover:text-[#EDECE7] transition-colors">
+                <Link to="/about#in-progress" className="hover:text-[#1D1D1F] transition-colors">
                   近期工作
                 </Link>
               </li>
               <li>
-                <a href="/rss.xml" className="hover:text-[#EDECE7] transition-colors font-mono-tab text-[13px]">
+                <a href="/rss.xml" className="hover:text-[#1D1D1F] transition-colors font-mono-tab text-[12.5px]">
                   RSS 订阅
                 </a>
               </li>
               {SITE_CONFIG.contactEmail && (
                 <li className="pt-1 text-[12.5px]">
-                  <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-mono-tab hover:text-[#EDECE7]">
+                  <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="font-mono-tab hover:text-[#1D1D1F] transition-colors">
                     {SITE_CONFIG.contactEmail}
                   </a>
                 </li>
@@ -236,9 +205,9 @@ export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[#7A7872]">
-          <span>© 2026 申椿 Sencium · Independent Research &amp; Cultural Collective</span>
-          <span className="font-mono-tab">SENCIUM.ORG</span>
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#6E6E73]">
+          <span>© 2026 申椿 Sencium</span>
+          <span className="font-mono-tab">sencium.org</span>
         </div>
       </div>
     </footer>

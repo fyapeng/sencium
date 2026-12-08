@@ -26,51 +26,140 @@ export interface SubProductItem {
   ctaLabel?: string;
 }
 
-export const SENLIFE_PRODUCTS: SubProductItem[] = [
+export interface LifeIssueSummary {
+  id: string;
+  issueNumber: string;
+  seasonLabel: string;
+  shortSeason: string;
+  title: string;
+  subtitle: string;
+  coverStoryTitle: string;
+  image: string;
+  href: string;
+}
+
+export interface LifeRubricItem {
+  id: string;
+  name: string;
+  desc: string;
+  href: string;
+}
+
+export const LIFE_RECENT_ISSUES: LifeIssueSummary[] = [
+  {
+    id: '2026-winter',
+    issueNumber: '总第 04 期',
+    seasonLabel: '2026 冬',
+    shortSeason: '冬',
+    title: '波动中的落脚点',
+    subtitle: '平台用工保障、留学流向改变、通胀选票与家庭成本交织的年末现场。',
+    coverStoryTitle: '一份工作应当提供什么',
+    image: '/images/life-si.jpg',
+    href: 'https://life.sencium.org/issues/2026-winter',
+  },
+  {
+    id: '2026-autumn',
+    issueNumber: '总第 03 期',
+    seasonLabel: '2026 秋',
+    shortSeason: '秋',
+    title: '安顿与注意力',
+    subtitle: '从现房交付、新人学徒期到数字成年年龄，追问人怎样才能真正安顿下来。',
+    coverStoryTitle: '交房之前，与一生租房',
+    image: '/images/life-lao.jpg',
+    href: 'https://life.sencium.org/issues/2026-autumn',
+  },
+  {
+    id: '2026-summer',
+    issueNumber: '总第 02 期',
+    seasonLabel: '2026 夏',
+    shortSeason: '夏',
+    title: '高度、速度与边界',
+    subtitle: '人类阔别五十四年再次绕月，地上却正围绕工时、电力与票价重新划线。',
+    coverStoryTitle: '再次望向月球',
+    image: '/images/life-bing.jpg',
+    href: 'https://life.sencium.org/issues/2026-summer',
+  },
+  {
+    id: '2026-spring',
+    issueNumber: '总第 01 期',
+    seasonLabel: '2026 春',
+    shortSeason: '春',
+    title: '风起与账本',
+    subtitle: '长护险三年实施方案、霍尔木兹油轮与家庭风险预算，看世界风波写进日常。',
+    coverStoryTitle: '一个家庭的照护日历',
+    image: '/images/life-sheng.jpg',
+    href: 'https://life.sencium.org/issues/2026-spring',
+  },
+];
+
+export const LIFE_RUBRICS: LifeRubricItem[] = [
+  {
+    id: 'cover',
+    name: '封面故事',
+    desc: '聚焦正在改变普通人日常的时代命题，拆解背后的运行机制与个人处境。',
+    href: 'https://life.sencium.org/sections/cover',
+  },
+  {
+    id: 'society',
+    name: '社会',
+    desc: '观察人群流动、教育分流、城市空间与老龄照护，记录公共制度的真实落点。',
+    href: 'https://life.sencium.org/sections/society',
+  },
+  {
+    id: 'economy',
+    name: '经济',
+    desc: '梳理技术周期、就业分化、平台规则与家庭账本，呈现普通人读得懂的经济观察。',
+    href: 'https://life.sencium.org/sections/economy',
+  },
+  {
+    id: 'culture',
+    name: '文化',
+    desc: '追踪书本、影像、建筑与媒介习惯的转向，在加速的屏幕时代留住慢读与定力。',
+    href: 'https://life.sencium.org/sections/culture',
+  },
+  {
+    id: 'living',
+    name: '生活',
+    desc: '回到睡眠、饮食、居住、体能与时间秩序，记录诚实而经得起推敲的日常经验。',
+    href: 'https://life.sencium.org/sections/living',
+  },
+  {
+    id: 'special',
+    name: '特刊',
+    desc: '收录深度长访谈、专题田野档案与年度长评，为跨领域观察留出从容篇幅。',
+    href: 'https://life.sencium.org/sections/special',
+  },
+];
+
+export const PROJECT_PRODUCTS: SubProductItem[] = [
   {
     name: '诊疗手册',
     nameEn: 'Sencium Medical Manual',
-    desc: '整理常见疾病的症状体征、检查诊断与常规治疗参考，附实验室正常参考值与医学换算检索。',
+    desc: '收录常见疾病的临床症状、检查路径与常规治疗方案，支持实验室参考值查阅。',
     href: SITE_CONFIG.urls.med,
     external: true,
     ctaLabel: '进入诊疗手册',
   },
   {
-    name: '四季读本',
-    nameEn: 'Sencium Life',
-    desc: '围绕生活、衰老、病痛与死亡四重命题，每季从自然、艺术、医学史与文学中选编图版与长文。',
-    href: `${SITE_CONFIG.urls.lifeHub}#seasons`,
-    external: false,
-    ctaLabel: '浏览四季读本',
+    name: '小六壬',
+    nameEn: 'Sencium Xiao Liu Ren',
+    desc: '支持按月将、日辰与时辰快速起课，直观展示三宫落位与简明断辞参考。',
+    href: SITE_CONFIG.urls.liuren,
+    external: true,
+    ctaLabel: '打开小六壬',
   },
   {
     name: '六爻排盘',
     nameEn: 'Sencium Liu Yao',
-    desc: '支持铜钱摇卦、时间起卦、数字起卦与手动录入，提供装卦、纳甲六亲与动变卦推演。',
+    desc: '支持铜钱、时间、数字与手动起卦，自动完成装卦并推演纳甲六亲与动变。',
     href: SITE_CONFIG.urls.liuyao,
     external: true,
     ctaLabel: '打开六爻排盘',
   },
   {
-    name: '小六壬详断',
-    nameEn: 'Sencium Liu Ren Studio',
-    desc: '结合真太阳时、时间与数字起课，提供三宫详断、分类断事与分层解读。',
-    href: SITE_CONFIG.urls.xliuren,
-    external: true,
-    ctaLabel: '打开小六壬详断',
-  },
-  {
-    name: '小六壬速查',
-    nameEn: 'Sencium Xiao Liu Ren',
-    desc: '轻量传统小六壬起课工具，快速得出月将日时三宫落位与基本吉凶提示。',
-    href: SITE_CONFIG.urls.liuren,
-    external: true,
-    ctaLabel: '打开小六壬速查',
-  },
-  {
     name: '台球物理实验室',
     nameEn: 'Sencium CueLab',
-    desc: '桌面刚体碰撞与旋转物理模拟，实时计算走位路线、进袋容错窗口与落点分布。',
+    desc: '模拟台球刚体碰撞与加塞旋转轨迹，实时演算走位线路、进袋容错与落点。',
     href: SITE_CONFIG.urls.cuelab,
     external: true,
     ctaLabel: '打开台球实验室',
@@ -81,7 +170,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '申椿学堂',
     nameEn: 'Sencium OpenCourseWare',
-    desc: '以完整教材文本为主干，收录《结构估计导论》与《最优运输理论》，附交互阅读与配套代码。',
+    desc: '面向研究生与青年学者的开放课程讲义，收录《结构估计导论》与《最优运输理论》及随章代码。',
     href: SITE_CONFIG.urls.ocw,
     external: true,
     ctaLabel: '进入申椿学堂',
@@ -89,7 +178,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '健康经济学观察',
     nameEn: 'Sencium Health Economics',
-    desc: '追踪五大期刊与 NBER 健康经济学研究脉络、方法演变与核心议题。',
+    desc: '梳理五大刊与 NBER 历年健康经济学文献，呈现学科议题与实证方法的演进。',
     href: SITE_CONFIG.urls.healthecon,
     external: true,
     ctaLabel: '访问观察站',
@@ -97,7 +186,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '实证研究方法',
     nameEn: 'Sencium Empirical Methods',
-    desc: '梳理主流计量方法的应用趋势、因果识别框架与计算程序。',
+    desc: '汇总主流微观计量与因果推断框架，对照经典文献说明识别假设与实现细节。',
     href: SITE_CONFIG.urls.methods,
     external: true,
     ctaLabel: '打开方法工具箱',
@@ -105,7 +194,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '理解现代经济学',
     nameEn: 'Understanding Modern Economics',
-    desc: '重读科斯、萨缪尔森、凯恩斯、Solow 与 Arrow 的奠基文献，溯源现代经济学核心观念。',
+    desc: '重读科斯、萨缪尔森、凯恩斯与 Arrow 等原典，梳理现代经济学的奠基论证。',
     href: SITE_CONFIG.urls.ume,
     external: true,
     ctaLabel: '阅读原典导读',
@@ -113,7 +202,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '经济学前沿',
     nameEn: 'Sencium Frontier',
-    desc: '整理美国经济学会年会（ASSA）、诺贝尔经济学奖、克拉克奖与名校博士求职论文。',
+    desc: '持续收录 ASSA 年会日程、诺奖与克拉克奖评述，以及名校博士求职论文。',
     href: '/frontier',
     external: false,
     ctaLabel: '查看前沿追踪',
@@ -121,7 +210,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: 'SenLab 文献库',
     nameEn: 'Sencium Literature Lab',
-    desc: '按主题、发表年份与引文脉络检索健康经济学与产业组织核心文献。',
+    desc: '按研究主题、发表年份与引文脉络检索文献，覆盖健康经济学与产业组织方向。',
     href: SITE_CONFIG.urls.senlab,
     external: true,
     ctaLabel: '打开文献库',
@@ -129,7 +218,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: 'NBER 每周论文',
     nameEn: 'Sencium NBER Weekly',
-    desc: '每周新发 NBER 工作论文分类中文导读与研究趋势速览。',
+    desc: '按周摘译 NBER 新发工作论文，整理学科分类、核心研究问题与实证结论。',
     href: SITE_CONFIG.urls.nber,
     external: true,
     ctaLabel: '浏览本周论文',
@@ -137,7 +226,7 @@ export const SENECON_PRODUCTS: SubProductItem[] = [
   {
     name: '五大刊最新论文',
     nameEn: 'Sencium Top 5 Economics Papers',
-    desc: '汇集 AER、JPE、QJE、REStud 与 Econometrica 最新上线论文摘要与识别策略。',
+    desc: '同步追踪五大经济学顶刊新上线论文，提炼研究问题、识别策略与主要发现。',
     href: SITE_CONFIG.urls.top5papers,
     external: true,
     ctaLabel: '浏览期刊速览',
@@ -153,45 +242,6 @@ export const BLOG_COLLECTIONS = [
   { key: '随想与书影', label: '随想与书影', desc: '治学心境、跨学科书单、鲁迅重读与观影随记' },
 ] as const;
 
-export const LIFE_HALL_CARDS = [
-  {
-    key: 'sheng',
-    char: '生',
-    name: '生活',
-    title: '海藻怎样在纸上留下影子',
-    subtitle: '从安娜·阿特金斯的蓝晒图版到韩愈早春绝句，保留对自然与日常节律的感知。',
-    image: '/images/life-sheng.jpg',
-    href: 'https://sheng.sencium.org/',
-  },
-  {
-    key: 'lao',
-    char: '老',
-    name: '衰老',
-    title: '七十岁，再画一次富士山',
-    subtitle: '葛饰北斋年过七旬的同幅对照，串联岁月变化与家庭照护的温和观察。',
-    image: '/images/life-lao.jpg',
-    href: 'https://lao.sencium.org/',
-  },
-  {
-    key: 'bing',
-    char: '病',
-    name: '病痛',
-    title: '病房外的两把圆扇',
-    subtitle: '从南丁格尔统计玫瑰图到临床诊疗参考，看见疾病背后的真实细节与制度边界。',
-    image: '/images/life-bing.jpg',
-    href: 'https://bing.sencium.org/',
-  },
-  {
-    key: 'si',
-    char: '死',
-    name: '死亡',
-    title: '人离开以后，桌上还剩什么',
-    subtitle: '从虚空派静物画、陶渊明挽歌到安宁照护四堂课，温和而清醒地直面有限。',
-    image: '/images/life-si.jpg',
-    href: 'https://si.sencium.org/',
-  },
-];
-
 export interface InProgressItem {
   id: string;
   title: string;
@@ -204,11 +254,20 @@ export interface InProgressItem {
 
 export const IN_PROGRESS_ITEMS: InProgressItem[] = [
   {
+    id: 'life-quarterly',
+    title: '《申椿生活季刊》',
+    stage: '按季出刊',
+    domain: '生活季刊',
+    detail: '围绕科技、社会、经济、文化与日常展开深度写作，在快新闻之外留住清晰机制分析与温和的生活质地。',
+    href: SITE_CONFIG.urls.life,
+    external: true,
+  },
+  {
     id: 'med-manual',
     title: '诊疗手册',
     stage: '持续增补',
-    domain: '岁年春秋',
-    detail: '系统整理常见疾病症状、诊断检查与标准治疗路径，为日常理解医学事实与医疗政策研究提供清晰参照。',
+    domain: '项目',
+    detail: '持续增补常见病症、检查与标准治疗条目，供日常查阅，也为医疗政策研究提供临床参照。',
     href: SITE_CONFIG.urls.med,
     external: true,
   },
@@ -217,7 +276,7 @@ export const IN_PROGRESS_ITEMS: InProgressItem[] = [
     title: '申椿学堂课程讲义',
     stage: '持续整理',
     domain: '经济学研究',
-    detail: '围绕《结构估计导论》与《最优运输理论》完善章节讲义与配套代码，提供在线研读体验。',
+    detail: '逐章打磨《结构估计导论》与《最优运输理论》正文推导，并补全随章代码示例。',
     href: SITE_CONFIG.urls.ocw,
     external: true,
   },
@@ -226,7 +285,7 @@ export const IN_PROGRESS_ITEMS: InProgressItem[] = [
     title: '《健康经济学讲义》与学科观察',
     stage: '长期编撰',
     domain: '健康经济学',
-    detail: '以《如此健康三十年》为导论，结合五大刊与 NBER 文献数据库整理制度直觉与实证识别脉络。',
+    detail: '以《如此健康三十年》为起点，结合五大刊与 NBER 文献梳理医疗制度与实证识别脉络。',
     href: '/blogs/2026-11-29-health-economics-thirty-years',
     external: false,
   },
@@ -235,7 +294,7 @@ export const IN_PROGRESS_ITEMS: InProgressItem[] = [
     title: '《理解现代经济学》原典导读',
     stage: '专题撰写',
     domain: '思想史与原典',
-    detail: '重返科斯、萨缪尔森、凯恩斯、Solow、哈耶克与 Arrow 经典文本，梳理现代经济学的核心观念演进。',
+    detail: '回到科斯、萨缪尔森、凯恩斯、Solow、哈耶克与 Arrow 原文，重述现代经济学的奠基论证。',
     href: SITE_CONFIG.urls.ume,
     external: true,
   },
