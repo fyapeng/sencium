@@ -69,7 +69,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
             </h1>
 
             <p className="text-[16px] sm:text-[17.5px] leading-[1.75] text-white/82 max-w-2xl">
-              以现代经济学理解世界运转，以生活季刊关切生命与日常。
+              自由生长，认真求知，热爱生活。
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
@@ -167,7 +167,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 申椿生活季刊
               </h2>
               <p className="text-[15.5px] text-[#515154]">
-                慢下来观察科技、社会与日常，留住经得起时间检验的长文。
+                在这里，好好生活。观察科技、社会与日常，留住经得起时间检验的长文。
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
@@ -287,7 +287,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 项目
               </h2>
               <p className="text-[15.5px] text-[#515154]">
-                临床医学手册与轻量实用工具，打开浏览器即可直接查阅推演。
+                把规则推演清楚，做成打开即用的临床参考与轻量工具。
               </p>
             </div>
             <Link
@@ -387,7 +387,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 经济学研究
               </h2>
               <p className="text-[15.5px] text-white/65">
-                从研究生讲义到每周工作论文，为严肃研究留出清晰底稿。
+                回到原典与识别，为严肃研究留出清晰底稿。
               </p>
             </div>
             <Link

@@ -249,7 +249,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           申椿生活季刊
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          慢下来观察科技、社会与日常，留住值得几年后重读的长文。
+                          在这里，好好生活。记录时代机制与普通人的日常。
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-6">
@@ -337,7 +337,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           经济学研究
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          面向严肃研究的课程讲义、计量方法、经典原典与文献追踪。
+                          回到原典与识别，为严肃研究留出清晰底稿。
                         </p>
                       </div>
                       <Link
@@ -457,7 +457,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           项目
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          服务日常查阅与推演的诊疗手册、传统数术与台球物理工具。
+                          把规则推演清楚，做成打开即用的趁手器物。
                         </p>
                       </div>
                       <Link

@@ -18,7 +18,7 @@ export function ProjectsPage() {
             项目
           </h1>
           <p className="text-[17px] leading-[1.85] text-[#515154]">
-            围绕临床参考、传统数术推演与台球物理模拟，打磨一组打开即可使用的独立轻量应用与查阅工具。
+            把规则推演清楚，做成打开即用的趁手器物。涵盖临床诊疗手册、传统数术起课与台球物理模拟。
           </p>
         </div>
       </section>

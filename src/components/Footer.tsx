@@ -42,7 +42,7 @@ export function Footer({ onOpenWechat, onOpenFeedback }: FooterProps) {
             </Link>
 
             <p className="font-editorial text-[15px] leading-[1.82] text-[#515154] max-w-sm">
-              「椿，一种生长迅速而无用的树木。」
+              自由生长，认真求知，热爱生活。
               <br />
               「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」
             </p>
