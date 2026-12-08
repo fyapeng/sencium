@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { SENECON_PRODUCTS } from '../data/senciumData';
+import { noWidow } from '../utils/typography';
 
 export function ResearchPage() {
   const ocw = SENECON_PRODUCTS[0];
@@ -19,7 +20,7 @@ export function ResearchPage() {
             经济学研究
           </h1>
           <p className="text-[17px] leading-[1.85] text-[#515154]">
-            回到原典与识别，为严肃研究留出清晰底稿。涵盖开放课程讲义、主流计量方法、经典原典导读与每周前沿文献。
+            {noWidow('回到原典与识别，为严肃研究留出清晰底稿。涵盖开放课程讲义、主流计量方法、经典原典导读与每周前沿文献。')}
           </p>
         </div>
       </section>
@@ -37,7 +38,7 @@ export function ResearchPage() {
               </p>
             )}
             <p className="text-[16px] leading-[1.85] text-white/78 max-w-2xl">
-              {ocw.desc}
+              {noWidow(ocw.desc)}
             </p>
             <div className="pt-2">
               <a
@@ -105,7 +106,7 @@ export function ResearchPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-[15px] leading-[1.82] text-[#515154]">{item.desc}</p>
+                  <p className="text-[15px] leading-[1.82] text-[#515154]">{noWidow(item.desc)}</p>
                 </div>
 
                 <div>

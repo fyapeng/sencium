@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide
 import { SITE_CONFIG } from '../config/siteConfig';
 import { BLOG_COLLECTIONS } from '../data/senciumData';
 import { SenciumMark } from './SenciumMark';
+import { noWidow } from '../utils/typography';
 
 type CurtainKey = 'life' | 'econ' | 'projects' | 'blogs' | 'about';
 
@@ -249,7 +250,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           申椿生活季刊
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          在这里，好好生活。记录时代机制与普通人的日常。
+                          {noWidow('在这里，好好生活。记录时代机制与普通人的日常。')}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-6">
@@ -337,7 +338,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           经济学研究
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          回到原典与识别，为严肃研究留出清晰底稿。
+                          {noWidow('回到原典与识别，为严肃研究留出清晰底稿。')}
                         </p>
                       </div>
                       <Link
@@ -457,7 +458,7 @@ export function Navbar({ onOpenSearch, onOpenWechat, onOpenFeedback }: NavbarPro
                           项目
                         </h3>
                         <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                          把规则推演清楚，做成打开即用的趁手器物。
+                          {noWidow('把规则推演清楚，做成打开即用的趁手器物。')}
                         </p>
                       </div>
                       <Link

@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { PROJECT_PRODUCTS } from '../data/senciumData';
+import { noWidow } from '../utils/typography';
 
 export function ProjectsPage() {
   const medManual = PROJECT_PRODUCTS[0];
@@ -18,7 +19,7 @@ export function ProjectsPage() {
             项目
           </h1>
           <p className="text-[17px] leading-[1.85] text-[#515154]">
-            把规则推演清楚，做成打开即用的趁手器物。涵盖临床诊疗手册、传统数术起课与台球物理模拟。
+            {noWidow('把规则推演清楚，做成打开即用的趁手器物。涵盖临床诊疗手册、传统数术起课与台球物理模拟。')}
           </p>
         </div>
       </section>
@@ -41,7 +42,7 @@ export function ProjectsPage() {
               {medManual.name}
             </h2>
             <p className="text-[16px] leading-[1.85] text-[#515154] max-w-2xl">
-              {medManual.desc}
+              {noWidow(medManual.desc)}
             </p>
             <div className="pt-2">
               <a
@@ -89,7 +90,7 @@ export function ProjectsPage() {
                     </div>
                   )}
                   <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                    {item.desc}
+                    {noWidow(item.desc)}
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1F4E5F] pt-2">

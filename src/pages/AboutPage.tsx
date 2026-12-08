@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { IN_PROGRESS_ITEMS, LIFE_RECENT_ISSUES, PROJECT_PRODUCTS, SENECON_PRODUCTS } from '../data/senciumData';
 import { SenciumMark } from '../components/SenciumMark';
+import { noWidow } from '../utils/typography';
 
 interface AboutPageProps {
   onOpenWechat: () => void;
@@ -38,7 +39,7 @@ export function ProgressSection({ standalone = false }: { standalone?: boolean }
                   <h3 className="font-editorial text-[19px] font-bold text-[#1D1D1F] group-hover:text-[#1F4E5F] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-[14px] leading-[1.75] text-[#515154]">{item.detail}</p>
+                  <p className="text-[14px] leading-[1.75] text-[#515154]">{noWidow(item.detail)}</p>
                 </div>
                 <div className="hidden md:flex md:col-span-1 justify-end text-[#6E6E73] group-hover:text-[#1F4E5F] transition-colors">
                   {item.external ? (
@@ -90,13 +91,19 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
 
             <div className="space-y-4 text-[16px] leading-[1.85] text-[#515154]">
               <p>
-                申椿（Sencium）面向青年学者与认真阅读的普通读者。在求学和人生的早春，好奇心应当走在功利计算前面——先广泛地看、自由地想，把早年的精力留给真正感兴趣的问题，同时守住对具体生活的热爱。
+                {noWidow(
+                  '申椿（Sencium）面向青年学者与认真阅读的普通读者。在求学和人生的早春，好奇心应当走在功利计算前面——先广泛地看、自由地想，把早年的精力留给真正感兴趣的问题，同时守住对具体生活的热爱。',
+                )}
               </p>
               <p>
-                面对治学与世事的起伏，我们信奉陶渊明的诗句：「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」凡值得动笔和动手的事，倾力做到力所能及的最好；做完以后从容收笔，把余下的交给时间。
+                {noWidow(
+                  '面对治学与世事的起伏，我们信奉陶渊明的诗句：「纵浪大化中，不喜亦不惧。应尽便须尽，无复独多虑。」凡值得动笔和动手的事，倾力做到力所能及的最好；做完以后从容收笔，把余下的交给时间。',
+                )}
               </p>
               <p>
-                沿着这份心意，申椿一面编印《申椿生活季刊》，与普通读者一起把世界看明白、把日常过踏实；一面持续整理开放课程讲义、实证方法、经典原典与医学、数术、物理等实用工具。
+                {noWidow(
+                  '沿着这份心意，申椿一面编印《申椿生活季刊》，与普通读者一起把世界看明白、把日常过踏实；一面持续整理开放课程讲义、实证方法、经典原典与医学、数术、物理等实用工具。',
+                )}
               </p>
             </div>
           </div>
@@ -150,7 +157,7 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
                 <h3 className="font-editorial text-[22px] font-bold tracking-[-0.015em] text-[#1D1D1F]">
                   {v.title}
                 </h3>
-                <p className="text-[14.5px] leading-[1.8] text-[#515154]">{v.desc}</p>
+                <p className="text-[14.5px] leading-[1.8] text-[#515154]">{noWidow(v.desc)}</p>
               </div>
             ))}
           </div>
@@ -204,7 +211,7 @@ export function AboutPage({ onOpenWechat, onOpenFeedback }: AboutPageProps) {
                             <ChevronRight className="w-4 h-4 text-[#6E6E73] group-hover:text-[#1F4E5F] shrink-0" aria-hidden="true" />
                           )}
                         </div>
-                        <p className="text-[13.5px] leading-[1.72] text-[#515154]">{p.desc}</p>
+                        <p className="text-[13.5px] leading-[1.72] text-[#515154]">{noWidow(p.desc)}</p>
                       </div>
                     );
 

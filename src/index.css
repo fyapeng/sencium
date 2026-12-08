@@ -55,6 +55,22 @@
   button {
     touch-action: manipulation;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  blockquote,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
 }
 
 .font-editorial {

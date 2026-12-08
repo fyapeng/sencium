@@ -10,6 +10,7 @@ import {
   prefetchArchiveArticle,
   type ArchiveIndexItem,
 } from '../utils/archiveCache';
+import { noWidow } from '../utils/typography';
 
 interface HomePageProps {
   onOpenFeedback: () => void;
@@ -132,7 +133,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
             </h2>
 
             <p className="text-[16px] leading-[1.82] text-[#515154]">
-              {issue.subtitle}
+              {noWidow(issue.subtitle)}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-5">
@@ -167,7 +168,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 申椿生活季刊
               </h2>
               <p className="text-[15.5px] text-[#515154]">
-                在这里，好好生活。观察科技、社会与日常，留住经得起时间检验的长文。
+                {noWidow('在这里，好好生活。观察科技、社会与日常，留住经得起时间检验的长文。')}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5">
@@ -251,7 +252,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 </h3>
 
                 <p className="text-[15px] leading-[1.82] text-[#515154]">
-                  {selectedSeason.subtitle}
+                  {noWidow(selectedSeason.subtitle)}
                 </p>
 
                 <div className="space-y-1.5 pt-3 border-t border-black/[0.06]">
@@ -287,7 +288,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 项目
               </h2>
               <p className="text-[15.5px] text-[#515154]">
-                把规则推演清楚，做成打开即用的临床参考与轻量工具。
+                {noWidow('把规则推演清楚，做成打开即用的临床参考与轻量工具。')}
               </p>
             </div>
             <Link
@@ -324,7 +325,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                     {medProject.name}
                   </h3>
                   <p className="text-[14.5px] leading-[1.82] text-white/76">
-                    {medProject.desc}
+                    {noWidow(medProject.desc)}
                   </p>
                 </div>
 
@@ -364,7 +365,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                       {lab.name}
                     </h4>
                     <p className="text-[14px] leading-[1.75] text-[#515154]">
-                      {lab.desc}
+                      {noWidow(lab.desc)}
                     </p>
                   </div>
                   <span className="text-[13.5px] font-semibold text-[#1F4E5F] inline-flex items-center gap-1 shrink-0">
@@ -406,7 +407,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                 {SENECON_PRODUCTS[0].name}
               </h3>
               <p className="text-[15.5px] leading-[1.82] text-white/75 max-w-2xl">
-                {SENECON_PRODUCTS[0].desc}
+                {noWidow(SENECON_PRODUCTS[0].desc)}
               </p>
               <div className="pt-1">
                 <a
@@ -454,7 +455,7 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
                     </h3>
                     <ArrowUpRight className="w-4 h-4 text-white/45 group-hover:text-[#7CB7C9] shrink-0 transition-colors" aria-hidden="true" />
                   </div>
-                  <p className="text-[14px] leading-[1.78] text-white/65">{item.desc}</p>
+                  <p className="text-[14px] leading-[1.78] text-white/65">{noWidow(item.desc)}</p>
                 </div>
               );
 
@@ -542,7 +543,9 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
               应尽便须尽，无复独多虑。」
             </h2>
             <p className="text-[16px] leading-[1.82] text-[#515154] max-w-2xl">
-              申椿（Sencium）是一处独立的研究与写作据点。我们做严谨的经济学讲义与文献梳理，也关切具体人间的生老病死，尽力把眼前的事情写透、做好，剩下的交给时间。
+              {noWidow(
+                '申椿（Sencium）是一处独立的研究与写作据点。我们做严谨的经济学讲义与文献梳理，也关切具体人间的生老病死，尽力把眼前的事情写透、做好，剩下的交给时间。',
+              )}
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link

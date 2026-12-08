@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { LIFE_RECENT_ISSUES, LIFE_RUBRICS } from '../data/senciumData';
+import { noWidow } from '../utils/typography';
 
 export function SenLifePage() {
   return (
@@ -16,7 +17,7 @@ export function SenLifePage() {
               申椿生活季刊
             </h1>
             <p className="text-[17px] leading-[1.85] text-[#515154]">
-              在这里，好好生活。在即时资讯的喧嚣之外，以清醒的机制分析与温和的长文，记录科技、社会、经济与普通人的日常。
+              {noWidow('在这里，好好生活。在即时资讯的喧嚣之外，以清醒的机制分析与温和的长文，记录科技、社会、经济与普通人的日常。')}
             </p>
           </div>
 
@@ -91,7 +92,7 @@ export function SenLifePage() {
                   </div>
 
                   <p className="text-[14px] leading-[1.75] text-[#515154]">
-                    {issue.subtitle}
+                    {noWidow(issue.subtitle)}
                   </p>
                 </div>
 
@@ -133,7 +134,7 @@ export function SenLifePage() {
                   <ArrowUpRight className="w-4 h-4 text-[#6E6E73] group-hover:text-[#1F4E5F] shrink-0 transition-colors" aria-hidden="true" />
                 </div>
                 <p className="text-[14.5px] leading-[1.8] text-[#515154]">
-                  {rubric.desc}
+                  {noWidow(rubric.desc)}
                 </p>
               </a>
             ))}
