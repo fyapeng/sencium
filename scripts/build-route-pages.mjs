@@ -1,5 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 const read = (path) => readFile(path, 'utf8');
 const pages = JSON.parse(await read('src/data/routeMeta.json'));
@@ -20,10 +26,24 @@ const primaryNav = [
   ['https://med.sencium.org/', '申椿诊疗手册 · Sencium Medical Manual'],
 ];
 
-async function render(path, canonical, [label, summary], article = false) {
+async function render(path, canonical, [label, summary], article = null) {
   const title = article ? `${label} · 申椿` : label;
   const url = 'https://sencium.org' + canonical;
-  const fallback = `<main class="sr-only"><h1>${escape(label)}</h1><p>${escape(summary)}</p><nav>${primaryNav
+  let content = `<p>${escape(summary)}</p>`;
+  if (article) {
+    const { content: body } = JSON.parse(await read(`public/archive/articles/${article.slug}.json`));
+    const rendered = renderToStaticMarkup(createElement(Markdown, {
+      remarkPlugins: [remarkGfm, remarkMath],
+      rehypePlugins: [rehypeKatex],
+      components: { h1: 'h2', img: ({ alt }) => alt || null },
+    }, body));
+    content = `<article><time>${escape(article.date)}</time>${rendered}</article>`;
+  } else if (canonical === '/blogs') {
+    content += '<ul>' + articles.map(a =>
+      `<li><a href="/blogs/${encodeURIComponent(a.slug)}">${escape(a.title)}</a></li>`
+    ).join('') + '</ul>';
+  }
+  const fallback = `<main class="${article ? 'max-w-3xl mx-auto p-6' : 'sr-only'}"><h1>${escape(label)}</h1>${content}<nav>${primaryNav
     .map(([href, text]) => `<a href="${escape(href)}">${escape(text)}</a>`)
     .join('')}</nav></main>`;
   const html = template
@@ -53,16 +73,12 @@ for (const path of canonicalRoutes) {
   if (pages[path]) await render(path, path, pages[path]);
 }
 await render('/research', '/econ', pages['/econ']);
-await render('/notes', '/blogs', pages['/blogs']);
-await render('/blog', '/blogs', pages['/blogs']);
 
 for (const article of articles) {
   if (!/^[\p{L}\p{N}_-]+$/u.test(article.slug)) throw Error('Invalid article slug: ' + article.slug);
   const canonical = '/blogs/' + article.slug;
   const meta = [article.title, article.summary];
-  await render(canonical, canonical, meta, true);
-  await render('/notes/' + article.slug, canonical, meta, true);
-  await render('/blog/' + article.slug, canonical, meta, true);
+  await render(canonical, canonical, meta, article);
 }
 
 await writeFile(
