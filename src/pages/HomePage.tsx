@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { JinFilm } from '../components/JinFilm';
 import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
-import { ChunBreezeCanvas } from '../components/ChunBreezeCanvas';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { LIFE_RECENT_ISSUES, PROJECT_PRODUCTS, SENECON_PRODUCTS } from '../data/senciumData';
 import {
@@ -39,64 +39,48 @@ export function HomePage({ onOpenFeedback }: HomePageProps) {
 
   return (
     <div className="bg-white text-[#1D1D1F]">
-      {/* 1. Hero — Obsidian Gallery Canvas */}
-      <section className="relative min-h-[82vh] lg:min-h-[calc(92vh-56px)] flex items-end overflow-hidden bg-[#0B0C0E]">
-        <ChunBreezeCanvas
-          src="/images/hero-chun-tree.jpg"
-          alt="微风中的大椿树影"
-          className="absolute inset-0 w-full h-full"
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(11,12,14,0.18) 0%, rgba(11,12,14,0.28) 42%, rgba(11,12,14,0.78) 80%, rgba(11,12,14,0.94) 100%)',
-          }}
-        />
+      <JinFilm>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
+          className="space-y-5"
+        >
+          <div className="font-display-en text-[18px] italic text-white/75">
+            Sencium
+          </div>
 
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-10 pb-16 sm:pb-24 pt-28">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
-            className="space-y-5"
-          >
-            <div className="font-display-en text-[18px] italic text-white/75">
-              Sencium
-            </div>
+          <h1 className="font-editorial font-bold leading-[1.22] tracking-[-0.025em]">
+            椿，一种生长迅速<br />而无用的树木。
+          </h1>
 
-            <h1 className="font-editorial text-[clamp(26px,4.2vw,54px)] font-bold leading-[1.16] tracking-[-0.025em] text-white sm:whitespace-nowrap [text-wrap:balance]">
-              椿，一种生长迅速而无用的树木。
-            </h1>
+          <p className="text-[16px] sm:text-[17.5px] leading-[1.75] text-white/82 max-w-2xl">
+            自由生长，认真求知，热爱生活。
+          </p>
 
-            <p className="text-[16px] sm:text-[17.5px] leading-[1.75] text-white/82 max-w-2xl">
-              自由生长，认真求知，热爱生活。
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <Link
-                to={SITE_CONFIG.urls.lifeHub}
-                className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-[14px] font-medium hover:bg-[#F5F5F7] transition-colors"
-              >
-                <span>生活季刊</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to={SITE_CONFIG.urls.econHub}
-                className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/14 backdrop-blur-md border border-white/25 text-white text-[14px] font-medium hover:bg-white/22 transition-colors"
-              >
-                经济学研究
-              </Link>
-              <Link
-                to={SITE_CONFIG.urls.projectsHub}
-                className="press-scale inline-flex items-center gap-2 px-5 py-3 rounded-full text-white/85 text-[14px] font-medium hover:text-white transition-colors"
-              >
-                项目
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+          <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            <Link
+              to={SITE_CONFIG.urls.lifeHub}
+              className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-[14px] font-medium hover:bg-[#F5F5F7] transition-colors"
+            >
+              <span>生活季刊</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to={SITE_CONFIG.urls.econHub}
+              className="press-scale inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/14 backdrop-blur-md border border-white/25 text-white text-[14px] font-medium hover:bg-white/22 transition-colors"
+            >
+              经济学研究
+            </Link>
+            <Link
+              to={SITE_CONFIG.urls.projectsHub}
+              className="press-scale inline-flex items-center gap-2 px-5 py-3 rounded-full text-white/85 text-[14px] font-medium hover:text-white transition-colors"
+            >
+              项目
+            </Link>
+          </div>
+        </motion.div>
+      </JinFilm>
 
       {/* 2. Quarterly Cover Feature — Unboxed Pure White Editorial Spread */}
       <section className="bg-white py-20 sm:py-28">
