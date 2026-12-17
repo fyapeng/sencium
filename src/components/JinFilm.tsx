@@ -17,6 +17,7 @@ export function JinFilm({ children }: { children: ReactNode }) {
     let started = false;
     let visible = false;
     let fallback = false;
+    const hints: HTMLLinkElement[] = [];
     const shouldPlay = () => visible && !document.hidden && !disposed;
 
     function play() {
@@ -49,6 +50,22 @@ export function JinFilm({ children }: { children: ReactNode }) {
         play();
         return;
       }
+      // On long routes the round trip alone can consume most of a 3 s segment.
+      // Overlap the first nine seconds with player startup on those routes.
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      const distant = av1 && navigation && navigation.responseStart - navigation.requestStart > 1000;
+      if (distant) {
+        for (const part of ['00', '01', '02']) {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'fetch';
+          link.crossOrigin = 'anonymous';
+          link.href = base + 'a1-' + part + '.m4s';
+          link.fetchPriority = part === '00' ? 'high' : 'low';
+          document.head.append(link);
+          hints.push(link);
+        }
+      }
       const { default: Hls } = await import('hls.js/light');
       if (disposed || fallback) return;
       if (!Hls.isSupported()) return useFile();
@@ -63,14 +80,14 @@ export function JinFilm({ children }: { children: ReactNode }) {
       const mbps = bundle && bundle.responseEnd > bundle.responseStart
         ? bundle.transferSize * 0.008 / (bundle.responseEnd - bundle.responseStart)
         : connection?.downlink;
-      const low = compact || (mbps ?? 10) < 3;
+      const low = distant || compact || (mbps ?? 10) < 3;
       player = new Hls({
         xhrSetup(xhr, url) {
           const header = __FILM_HEADERS__[new URL(url, location.href).pathname];
           if (header) xhr.open('GET', header);
         },
         startLevel: low ? 0 : 1,
-        capLevelToPlayerSize: true,
+        capLevelToPlayerSize: !distant,
         maxDevicePixelRatio: compact ? 1 : 2,
         lowLatencyMode: false,
         maxBufferLength: 12,
@@ -79,6 +96,17 @@ export function JinFilm({ children }: { children: ReactNode }) {
         abrBandWidthFactor: 0.8,
         abrBandWidthUpFactor: 0.65,
       });
+      if (distant) {
+        // Do not mistake cache hits for a fast connection. Sample the first
+        // non-preloaded segment before letting the player raise quality.
+        player.autoLevelCapping = 0;
+        player.on(Hls.Events.FRAG_BUFFERED, (_, { frag }) => {
+          if (player && frag.sn === 3 && !player.capLevelToPlayerSize) {
+            player.autoLevelCapping = -1;
+            player.capLevelToPlayerSize = true;
+          }
+        });
+      }
       let failedSegments = 0;
       player.on(Hls.Events.FRAG_LOADED, () => { failedSegments = 0; });
       player.on(Hls.Events.ERROR, (_, data) => {
@@ -115,6 +143,7 @@ export function JinFilm({ children }: { children: ReactNode }) {
     return () => {
       disposed = true;
       observer.disconnect();
+      hints.forEach(link => link.remove());
       document.removeEventListener('visibilitychange', sync);
       clip.removeEventListener('error', useFile);
       clip.pause();
