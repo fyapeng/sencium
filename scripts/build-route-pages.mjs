@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -55,7 +55,18 @@ async function render(path, canonical, [label, summary], article = null) {
     .replace('<div id="root"></div>', () => `<div id="root">${fallback}</div>`);
 
   if (path === '/') {
-    await writeFile('dist/index.html', html);
+    // Overlap player startup with the main bundle, only on the film homepage.
+    const player = (await readdir('dist/assets')).find(name => /^hls\.light-.*\.js$/.test(name));
+    const hints = [
+      player && `<link rel="modulepreload" crossorigin href="/assets/${player}">`,
+      '<link rel="preload" as="image" media="(width <= 812px)" href="/brand/jin/compact.webp">',
+      '<link rel="preload" as="image" media="(width > 812px)" href="/brand/jin/wide.webp">',
+    ].filter(Boolean).join('\n    ');
+    const home = html
+      .replace('</head>', hints + '\n  </head>')
+      .replace(/<link\s+href="https:\/\/fonts\.googleapis\.com\/css2[^"]+"\s+rel="stylesheet"/,
+        tag => tag + ` media="print" onload="this.media='all';this.onload=null"`);
+    await writeFile('dist/index.html', home);
   } else {
     const fileHtml = join('dist', path.slice(1) + '.html');
     await mkdir(dirname(fileHtml), { recursive: true });
