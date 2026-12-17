@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { appendFile, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { validateFeedbackPayload } from './src/server/feedbackCore';
 
@@ -66,7 +67,21 @@ function localFeedbackPreviewPlugin(): Plugin {
   };
 }
 
+// Inline the small HLS indexes and decoder headers to avoid three serial
+// requests before the first frame. Native HLS uses the same files on disk.
+const filmPath = '/brand/jin/v7/';
+const filmHeaders = Object.fromEntries(
+  readdirSync('public' + filmPath)
+    .filter(name => name.endsWith('.m3u8') || name.endsWith('-init.mp4'))
+    .map(name => {
+      const mime = name.endsWith('.m3u8') ? 'application/vnd.apple.mpegurl' : 'video/mp4';
+      const data = readFileSync('public' + filmPath + name).toString('base64');
+      return [filmPath + name, 'data:' + mime + ';base64,' + data];
+    }),
+);
+
 export default defineConfig({
+  define: { __FILM_HEADERS__: JSON.stringify(filmHeaders) },
   plugins: [react(), tailwindcss(), localFeedbackPreviewPlugin()],
   base: '/',
   build: {
